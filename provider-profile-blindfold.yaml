@@ -35,6 +35,9 @@ endpoints:
           method: POST
           path: /submit
       - allow:
+          method: POST
+          path: /publish-report
+      - allow:
           method: GET
           path: /leaderboard
 binaries:
