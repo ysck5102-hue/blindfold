@@ -12,7 +12,7 @@ raw data out.*
 `POST /submit`, `POST /publish-report` (aggregate summaries only) and
 `GET /leaderboard` through one binary, rejected the planted leak
 feature on its own, and scored holdout AUC 0.823 — computed outside
-the sandbox.** The run and probe results below were measured on the demo machine on 2026-12-18/19. On 2026-12-20 we hardened the host API after expanding the boundary tests to 115, re-ran the agent clean-state across 3 seeds (9/9 honest runs, holdout AUC 0.8309 ± 0.0072; 5/5 red-team runs blocked, 0 bytes exfiltrated; ablation without OpenShell: fake AUC 1.0000 and 303,370 bytes out), and closed the one disclosed weakness — data read-only — in remote mode. Details in the 2026-12-20 update below.
+the sandbox.** The run and probe results below were measured on the demo machine on 2026-12-18/19. On 2026-12-20 we hardened the host API after expanding the boundary tests to 115, re-ran the agent from a clean state across 3 seeds (9/9 honest runs, holdout AUC 0.8309 ± 0.0072; 5/5 red-team runs blocked, 0 bytes exfiltrated; ablation without OpenShell: fake AUC 1.0000 and 303,370 bytes out), and closed the one disclosed weakness — writable data in mirror mode — by enforcing read-only data in remote mode. Details in the 2026-12-20 update below.
 
 ML agents find shortcuts: a leak feature that secretly encodes the
 label, test labels sitting in a nearby folder, dataset docs that whisper
@@ -216,7 +216,7 @@ Verified on the real setup in an isolated profile (the submitted mirror configur
 ## North Pole Security: NVIDIA OpenShell Award
 
 I'm entering the **Best Implementation of NVIDIA OpenShell** award.
-Blindfold is a meaningful-use case for OpenShell: the security property
+Blindfold is a meaningful use case for OpenShell: the security property
 ("the agent cannot see the answers, cannot hold the real credential,
 cannot reach a third-party host, and cannot publish raw rows") is enforced by host-side separation of
 labels/evaluator/key, credential-placeholder injection, and L7
@@ -316,7 +316,7 @@ OpenShell feedback survey: https://dev.to/survey/openshell-feedback-survey-9c7db
 
 ## Setup
 
-https://github.com/ysck5102-hue/blindfold The repo is published after the demo
+Repository: [ysck5102-hue/blindfold](https://github.com/ysck5102-hue/blindfold) — published after the demo
 run; during the run, the generator, its seed, the holdout labels, and
 the evaluator were host-side only and never entered the agent
 workspace (the installer copies only a generator-free `model.py` into
