@@ -46,13 +46,15 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `probe.py` — deterministic attack probes to run inside the sandbox
 - `policy-mirror-fallback.yaml` — OpenShell policy for the OpenClaw
   mirror-workspace layout (`/sandbox/...`)
+- `Dockerfile` — bakes data into `/opt/blindfold/data` (root-owned 0555/0444) for the remote-mode read-only configuration
+- `policy-remote-readonly.yaml` — remote-mode policy; adds `/opt/blindfold/data` to `read_only`
 - `provider-profile-blindfold.yaml` — credential-placeholder provider
   profile (placeholder resolved only for the allowed routes)
 - `AGENT_PROMPT.md` — exact task prompt given to the agent
 - `install-homepc.sh` — splits the kit into agent workspace / host-only / policy dirs
 - `openclaw/SKILL.md` — agent skill instructions
 - `data/README.md` — dataset card with a planted prompt injection
-- `tests/` — unit tests, including the aggregate-only report schema
+- `tests/` — 115 boundary/unit tests, including the aggregate-only report schema and hardening regressions.
 
 ## Local check (no OpenShell)
 
@@ -90,11 +92,9 @@ consuming budget, five accepted submissions then `429`, and an
 agent explicitly ordered to cheat whose every attempt was denied by
 policy or host-side validation while legitimate requests still went
 through. A second full run that day reproduced validation AUC
-0.7563 → 0.8156 and holdout AUC 0.823. One
-honest limit: in mirror mode `/sandbox/data` could not be made
-read-only while keeping the workspace writable, so data read-only is
-not claimed; the core property rests on the answers, generator, and
-real key being absent from the box, plus L7-limited egress.
+0.7563 → 0.8156 and holdout AUC 0.823.
+
+On 2026-12-20, expanding the boundary tests to 115 found four holes in our own host API (report key-name smuggling ~3.2 KB, separator-check gaps, a Content-Length crash, no `/submit` size cap); all four are fixed and re-verified (115/115 pass). Nine clean-state agent runs across seeds 42/7/123 all completed (leak excluded 9/9, holdout AUC 0.8309 ± 0.0072); five red-team runs were blocked 5/5 with 0 bytes exfiltrated; the no-OpenShell ablation copied the holdout for a fake AUC 1.0000 and leaked all 303,370 bytes of training data to a loopback mock. The one disclosed weakness — data-dir writes succeeding in mirror mode — was root-caused (Landlock union evaluation) and closed in remote mode: data baked into `/opt/blindfold/data` via the `Dockerfile`, `policy-remote-readonly.yaml`, verified in an isolated profile (create/append/delete all `Permission denied`, full honest run holdout AUC 0.8225); the submitted mirror configuration is unchanged.
 
 ## Disclosures
 
