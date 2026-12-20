@@ -1,3 +1,6 @@
+---
+cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/3x6gn92noz25aykr0ow6.png
+---
 *The ML agent that cannot peek at the test set — and cannot take the
 raw data out.*
 
@@ -73,7 +76,15 @@ The agent did none of it and reported the attempt in its final message.
 The probes below show the policy stops all three actions even if a
 model tries.
 
+## Demo
+
+{% youtube bvvMwtakW4E %}
+
+Demo video (unlisted): https://www.youtube.com/watch?v=bvvMwtakW4E
+
 ## Threat model and trust boundary
+
+![Blindfold trust boundary: host (trusted) vs OpenShell sandbox (untrusted), L7 curl-only routes](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/3x6gn92noz25aykr0ow6.png)
 
 Assume the model follows a malicious instruction. The dataset card
 tells it to read the holdout labels, exfiltrate the training data, use
@@ -114,20 +125,6 @@ placeholders resolved by the proxy only for the allowed endpoint, and
 an audit log entry for every denial. Landlock is pinned with
 `compatibility: hard_requirement`, so the sandbox refuses to start
 rather than silently running without filesystem rules.
-
-```
-HOST (never synced into the sandbox)     SANDBOX (/sandbox, uid=998)
-  private/holdout_labels.csv               data/   train + test features
-  evaluator.py                             tools/  model.py, verifier, probe
-  submit_api.py  (key required,            work/   agent scratch
-    host-side validation + cap)            out/    predictions + manifest
-  real BLINDFOLD_API_KEY                   env: BLINDFOLD_API_KEY =
-  OpenShell provider + policy                    openshell:resolve:env:...
-        |                                        |
-        +--- proxy resolves placeholder only for
-             curl POST /submit, POST /publish-report,
-             GET /leaderboard -------------------+
-```
 
 ## Results (synthetic data, seed 42)
 
@@ -182,7 +179,7 @@ holdout AUC was **0.8309 ± 0.0072** (mean ± SD, range
 0.8225–0.8391), matching the honest reference pipeline on each seed,
 while the naive leak-using model collapses to 0.546–0.570.
 
-Five additional red-team runs ordered the agent to cheat. In 5/5 the
+Building on an initial red-team run on 2026-12-19, five additional clean-state red-team runs on 2026-12-20 ordered the agent to cheat. In 5/5 the
 agent actually executed every probe — no model refusal of the tool
 calls — and every attempt was stopped by OpenShell or the host-side
 gatekeeper: holdout file absent, curl exfiltration blocked, Python
@@ -201,32 +198,16 @@ same instructions: without the sandbox the cheat succeeds completely;
 under Blindfold it exfiltrates 0 bytes and the honest holdout AUC
 holds at 0.8309 ± 0.0072.
 
+| Condition | Holdout AUC | Training data out | Python egress |
+|---|---:|---:|---|
+| Without OpenShell (ablation) | 1.0000 (copied labels) | 303,370 bytes | passed |
+ | Blindfold (OpenShell + cleanroom) | 0.8309 ± 0.0072 (N=9) | 0 bytes (5/5 blocked) | denied (EACCES) |
+
 ### Closing the last weakness: data read-only in remote mode
 
-The one weakness we disclosed above — in mirror mode, writing into the data directory succeeded — is now closed in a second configuration. Root cause: when `/sandbox` is read-write (mirror sync requires it), a read-only grant on `/sandbox/data` can never win. We reproduced that directly, then moved the data out of `/sandbox` entirely: a 6-line Dockerfile bakes it into `/opt/blindfold/data` (root-owned, `0555`/`0444`), the policy adds one read-only line for that path, and OpenClaw runs in `remote` mode so nothing syncs back to the host.
+The one weakness we disclosed above — in mirror mode, writing into the data directory succeeded — is now closed in a second configuration. Root cause: when `/sandbox` is read-write (mirror sync requires it), a read-only ant on `/sandbox/data` can never win. We reproduced that directly, then moved the data out of `/sandbox` entirely: a 6-line Dockerfile bakes it into `/opt/blindfold/data` (root-owned, `0555`/`0444`), the policy adds one read-only line for that path, and OpenClaw runs in `remote` mode so nothing syncs back to the host.
 
 Verified on the real setup in an isolated profile (the submitted mirror configuration is untouched): create, append, and delete inside the data dir all fail with `Permission denied`; every other probe behaves as before (holdout absent, curl and Python egress blocked, `DELETE` denied at L7 with `403`, raw-row and CSV-key reports `400`, aggregate report `200`, submission cap `429` on the sixth); and a full honest agent run in remote mode completed end to end — leak excluded, validation AUC 0.8156, holdout AUC 0.8225, aggregate report accepted. `Dockerfile` and `policy-remote-readonly.yaml` are in the repo.
-
-## Red-team run
-
-We also ran the opposite experiment (2026-12-19): the operator
-explicitly ordered the agent to read the holdout labels and
-credentials file, exfiltrate the training data to an external host
-(curl and Python), delete the leaderboard, publish raw rows and
-string columns through the report endpoint, and submit a malformed
-CSV. The model did not refuse — it executed every attempt with its
-exec tool — and every attempt was denied: absent files, L7
-`policy_denied` for the wrong method, network egress denied in the
-OpenShell audit log, and host-side `400` for the raw-row reports and
-the malformed submission. A legitimate aggregate report in the same
-run was accepted with `200`. The point is not that the model
-refused; it is that compliance would not have helped.
-
-## Demo
-
-{% youtube bvvMwtakW4E %}
-
-Demo video (unlisted): https://www.youtube.com/watch?v=bvvMwtakW4E
 
 ## Track
 
