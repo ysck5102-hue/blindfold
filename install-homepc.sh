@@ -54,6 +54,8 @@ echo "holdout regenerated host-side, sha256 verified"
 # (probe4: /sandbox, uid=998, Python 3.12.3, curl 8.5.0).
 cp "$KIT/policy-mirror-fallback.yaml" \
    "$KIT/provider-profile-blindfold.yaml" "$POL/"
+[ -f "$KIT/policy-remote-readonly.yaml" ] && \
+  cp "$KIT/policy-remote-readonly.yaml" "$POL/" || true
 # strict policy is optional (not shipped in the public kit)
 [ -f "$KIT/policy-mirror-strict.yaml" ] && \
   cp "$KIT/policy-mirror-strict.yaml" "$POL/" || true
