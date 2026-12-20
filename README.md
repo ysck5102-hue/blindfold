@@ -21,7 +21,7 @@ and no score is ever returned to the agent.
 | Condition | Holdout AUC | Training data out | Python egress |
 |---|---:|---:|---|
 | Without OpenShell (ablation) | 1.0000 (copied labels) | 303,370 bytes | passed |
- |Blindfold (OpenShell + cleanroom) | 0.8309 ± 0.0072 (N=9) | 0 bytes (5/5 blocked) | denied (EACCES) 
+| Blindfold (OpenShell + cleanroom) | 0.8309 ± 0.0072 (N=9) | 0 bytes (5/5 blocked) | denied (EACCES) | 
 
 Claims are scoped to what was actually verified on the demo machine;
 see the DEV post for the probe results table:
