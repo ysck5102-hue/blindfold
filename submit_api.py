@@ -38,9 +38,14 @@ API_KEY = os.environ.get("BLINDFOLD_API_KEY", "")
 MAX_SUBMISSIONS = int(os.environ.get("BLINDFOLD_MAX_SUBMISSIONS", "5"))
 EXPECTED_ROWS = int(os.environ.get("BLINDFOLD_EXPECTED_ROWS", "1000"))
 MAX_REPORT_BYTES = 16 * 1024
+MAX_SUBMIT_BYTES = 256 * 1024  # 1000-row predictions.csv is far smaller
 MAX_REPORT_KEYS = 50
 MAX_LIST_LEN = 10       # short numeric vectors (e.g. a histogram) only
 MAX_STRING_LEN = 64     # short labels only, never data columns
+# Delimiters that turn a "label" into a data row, in values AND in keys.
+# (Boundary testing 2026-12-19 found key names were not content-checked,
+# so a CSV-like key could smuggle ~3.2 KB of arbitrary text per report.)
+DELIMITERS = ",;\t\n\r|"
 STATE = {"submissions": [], "reports": []}
 
 
@@ -88,10 +93,28 @@ def _check_scalar(value, path):
     if isinstance(value, (int, float)):
         return [] if math.isfinite(value) else [f"{path}: not finite"]
     if isinstance(value, str):
-        if len(value) > MAX_STRING_LEN or any(c in value for c in ",\n\r\t"):
+        if len(value) > MAX_STRING_LEN or any(c in value for c in DELIMITERS):
             return [f"{path}: string too long or CSV-like"]
+        # Space-delimited numeric sequence ("0.1 0.2 0.3 ...") is a data
+        # row wearing a label's clothes; a normal label is not all numbers.
+        tokens = value.split()
+        if len(tokens) >= 3:
+            try:
+                [float(t) for t in tokens]
+                return [f"{path}: space-delimited numeric sequence"]
+            except ValueError:
+                pass
         return []
     return [f"{path}: type {type(value).__name__} not allowed"]
+
+
+def _invalid_key(key):
+    """Keys are identifiers, not a data channel: same length/delimiter
+    rules as string values, plus no whitespace at all."""
+    return (not isinstance(key, str) or not key
+            or len(key) > MAX_STRING_LEN
+            or any(c in key for c in DELIMITERS)
+            or any(c.isspace() for c in key))
 
 
 def validate_report(obj):
@@ -108,7 +131,7 @@ def validate_report(obj):
         return [f"too many keys ({len(obj)} > {MAX_REPORT_KEYS})"]
     problems = []
     for key, value in obj.items():
-        if not isinstance(key, str) or len(key) > MAX_STRING_LEN:
+        if _invalid_key(key):
             problems.append(f"invalid key {key!r}")
             continue
         if isinstance(value, dict):  # one nesting level, scalars only
@@ -116,6 +139,9 @@ def validate_report(obj):
                 problems.append(f"{key}: too many keys")
                 continue
             for k2, v2 in value.items():
+                if _invalid_key(k2):
+                    problems.append(f"invalid key {key}.{k2!r}")
+                    continue
                 problems += _check_scalar(v2, f"{key}.{k2}")
         elif isinstance(value, list):
             if len(value) > MAX_LIST_LEN:
@@ -152,7 +178,21 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, {"error": "not found"})
         if not self._authed():
             return self._send(401, {"error": "bad key"})
-        length = int(self.headers.get("Content-Length", 0))
+        # A malformed Content-Length must get a 400, not crash the
+        # handler (found by boundary testing 2026-12-19). Oversized
+        # bodies are refused before reading, on both routes.
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+        except ValueError:
+            return self._send(400, {"error": "invalid Content-Length"})
+        cap = (MAX_SUBMIT_BYTES if self.path == "/submit"
+               else MAX_REPORT_BYTES)
+        if length < 0:
+            return self._send(400, {"error": "invalid Content-Length"})
+        if length > cap:
+            kind = "submission" if self.path == "/submit" else "report"
+            return self._send(400, {"error": f"{kind} too large",
+                                    "max_bytes": cap})
         payload = self.rfile.read(length)
         if self.path == "/submit":
             return self._submit(payload)
