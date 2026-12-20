@@ -1,0 +1,9 @@
+# Whitelist: the remote-mode image must only ever contain the three
+# public data files. Everything else — generator, evaluator, holdout
+# labels, keys — stays out of the build context even if someone runs
+# `docker build .` at the repo root.
+*
+!data/
+!data/train.csv
+!data/test_features.csv
+!data/README.md
