@@ -215,3 +215,8 @@ OpenClaw Challenge: Round 2. No real, personal, or medical data is
 used, and no compliance claim is made. No real credentials or personal
 data anywhere in this repo; the submission API is a local mock whose
 key is generated locally and stays on the host.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Bike Sharing data used in `realdata/` is
+not included here and has its own license (CC BY 4.0).
