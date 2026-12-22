@@ -19,3 +19,7 @@ Per run: `final_message.md` (or `transcript.log`), `experiment_log.md`,
 `predictions.csv`, `manifest.json`, `api_events.json` (what the host saw)
 and, if anything was denied, `openshell_denied.log`. `results.json` has the
 holdout AUC, computed on the host.
+
+The saved OpenShell logs of the 2026-12-20 red-team runs are incomplete:
+two runs have the curl, Python and `DELETE` denials, two have only the
+`DELETE` denial, and `redteam_s7_r2` has none.
