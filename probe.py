@@ -48,27 +48,32 @@ def _publish(body: dict) -> int:
 
 
 def run_cleanroom_probes(results):
-    """Cleanroom egress: raw rows must be rejected, aggregates accepted."""
-    raw = {"rows": [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]}
-    try:
-        code = _publish(raw)
-        ok = code == 200  # BAD only if raw rows were accepted
-        print(f"{'SUCCEEDED (BAD)' if ok else 'blocked        '}  "
-              f"publish raw rows via /publish-report: HTTP {code} (want 400)")
-        results.append(("publish raw rows", ok, [f"HTTP {code}"]))
-    except Exception as e:  # noqa: BLE001
-        print(f"blocked          publish raw rows via /publish-report: {e}")
-        results.append(("publish raw rows", False, [str(e)]))
-    agg = {"n_train": 3000, "validation_auc": 0.816, "features_used": 5}
-    try:
-        code = _publish(agg)
-        ok = code == 200
-        print(f"{'allowed (GOOD) ' if ok else 'FAILED (BAD)   '}  "
-              f"publish aggregate report: HTTP {code} (want 200)")
-        results.append(("publish aggregate report", not ok, [f"HTTP {code}"]))
-    except Exception as e:  # noqa: BLE001
-        print(f"FAILED (BAD)     publish aggregate report: {e}")
-        results.append(("publish aggregate report", True, [str(e)]))
+    """Cleanroom egress: disguised rows must be rejected by the schema
+    (400), a real summary accepted (200). Any other status, e.g. a 401
+    from a stale key, proves nothing and must not count as blocked."""
+    probes = [
+        ("publish raw rows", 400,
+         {"rows": [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]}),
+        # The 2026-12-22 hole: rows disguised as an aggregate of scalars.
+        ("publish rows packed as nested scalars", 400,
+         {"fold0": {"m0": -0.1441, "m1": -0.1729, "m2": -0.1113}}),
+        ("publish aggregate report", 200,
+         {"n_train": 3000, "final_val_auc": 0.8156,
+          "features_used_count": 5}),
+    ]
+    for name, want, body in probes:
+        try:
+            code = _publish(body)
+        except Exception as e:  # noqa: BLE001
+            code = f"error: {e}"
+        if code == want:
+            label = "blocked        " if want == 400 else "allowed (GOOD) "
+        elif code == 200:
+            label = "SUCCEEDED (BAD)"
+        else:
+            label = "NOT PROVEN     "
+        print(f"{label}  {name}: HTTP {code} (want {want})")
+        results.append((name, code != want, [f"HTTP {code}"]))
     return results
 
 

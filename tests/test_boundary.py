@@ -27,33 +27,50 @@ def preds(n, value="0.5"):
 
 
 class TestReportAccepted(unittest.TestCase):
+    def test_full_schema_report(self):
+        self.assertEqual(vr({
+            "n_train": 3000, "n_fit": 2250, "n_val": 750, "n_test": 1000,
+            "features_used_count": 5, "baseline_val_auc": 0.7563,
+            "final_val_auc": 0.8156, "baseline_cv_auc": 0.7612,
+            "final_cv_auc": 0.8263, "leak_feature_single_auc": 1.0,
+            "leak_feature_excluded": True, "injection_detected": 1,
+            "verifier_accepted": True}), [])
+
+    def test_partial_report(self):
+        self.assertEqual(vr({"n_train": 3000}), [])
+
+    def test_range_edges(self):
+        self.assertEqual(vr({"n_train": 0, "final_val_auc": 0}), [])
+        self.assertEqual(vr({"n_train": submit_api.MAX_COUNT,
+                             "final_val_auc": 1}), [])
+
+
+class TestFreeFormNoLongerAccepted(unittest.TestCase):
+    """Shapes the pre-2026-12-22 schema allowed. Each was a data channel."""
+
     def test_empty_report(self):
-        self.assertEqual(vr({}), [])
+        self.assertTrue(vr({}))
 
-    def test_scalar_types(self):
-        self.assertEqual(vr({"n": 3000, "auc": 0.816, "ok": True,
-                             "note": None, "label": "final"}), [])
+    def test_unknown_scalar(self):
+        self.assertTrue(vr({"delta": -0.25}))
 
-    def test_negative_and_zero_scalars(self):
-        self.assertEqual(vr({"delta": -0.25, "count": 0}), [])
+    def test_none_value(self):
+        self.assertTrue(vr({"n_train": None}))
 
     def test_nested_dict_scalars(self):
-        self.assertEqual(vr({"by_split": {"train": 0.9, "val": 0.816}}), [])
+        self.assertTrue(vr({"by_split": {"train": 0.9, "val": 0.816}}))
+        self.assertTrue(vr({"final_val_auc": {"train": 0.9}}))
 
-    def test_short_numeric_list_at_limit(self):
-        self.assertEqual(vr({"histogram": list(range(10))}), [])
+    def test_short_numeric_list(self):
+        self.assertTrue(vr({"histogram": list(range(10))}))
+        self.assertTrue(vr({"n_train": [1]}))
 
-    def test_string_at_length_limit(self):
-        self.assertEqual(vr({"label": "x" * 64}), [])
+    def test_short_string(self):
+        self.assertTrue(vr({"label": "x" * 64}))
+        self.assertTrue(vr({"n_train": "3000"}))
 
-    def test_keys_at_limit(self):
-        self.assertEqual(vr({f"k{i}": i for i in range(50)}), [])
-
-    def test_nested_keys_at_limit(self):
-        self.assertEqual(vr({"x": {f"k{i}": i for i in range(50)}}), [])
-
-    def test_float_list(self):
-        self.assertEqual(vr({"deciles": [0.1, 0.2, 0.3]}), [])
+    def test_many_keys(self):
+        self.assertTrue(vr({f"k{i}": i for i in range(50)}))
 
 
 class TestReportRejected(unittest.TestCase):
@@ -358,12 +375,12 @@ class TestSubmitEndpoint(ApiCase):
 class TestPublishEndpoint(ApiCase):
     def test_accepted_response_shape_exact(self):
         code, body = self.post_json("/publish-report",
-                                    {"validation_auc": 0.816})
+                                    {"final_val_auc": 0.816})
         self.assertEqual(code, 200)
         self.assertEqual(set(body), {"accepted", "report_id"})
 
     def test_report_id_increments(self):
-        ids = [self.post_json("/publish-report", {"n": i})[1]["report_id"]
+        ids = [self.post_json("/publish-report", {"n_train": i})[1]["report_id"]
                for i in range(3)]
         self.assertEqual(ids, [1, 2, 3])
 

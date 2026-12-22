@@ -1,32 +1,59 @@
 #!/usr/bin/env bash
 # Blindfold home-PC installer (WSL2 Ubuntu).
-# Run from the extracted kit directory:  bash install-homepc.sh
-# Splits the kit into three places so the agent can never see the answers:
-#   ~/blindfold-workspace   agent-visible (synced into /sandbox by mirror)
+# Run from the extracted kit directory:
+#   bash install-homepc.sh            remote mode, training data read-only
+#   bash install-homepc.sh --mirror   fallback, training data writable
+# Splits the kit so the agent can never see the answers:
+#   ~/blindfold-workspace   agent-visible (becomes /sandbox)
 #   ~/blindfold-host        host-only: holdout labels, evaluator, mock API
 #   ~/.config/blindfold     policy files (outside agent-writable paths)
+#   docker image            remote mode only: data under /opt/blindfold/data
 # Safe to re-run: it overwrites the copies it manages, including
-# ~/.config/blindfold/policy.yaml (set to the FALLBACK policy, the
-# known-working configuration verified 2026-12-18). If openclaw is on
-# PATH it also points the plugin policy config at that file. Switching
-# to the strict policy is a separate runbook step.
+# ~/.config/blindfold/policy.yaml. If openclaw is on PATH it also points
+# the openshell plugin config (mode, image, policy) of the `blindfold`
+# profile at the installed files. Start a new session key afterwards.
 set -euo pipefail
+MODE=remote
+case "${1:-}" in
+  "") ;;
+  --mirror) MODE=mirror ;;
+  *) echo "usage: bash install-homepc.sh [--mirror]" >&2; exit 2 ;;
+esac
 KIT="$(cd "$(dirname "$0")" && pwd)"
+if [ "$MODE" = remote ]; then
+  IMAGE="blindfold-openclaw-cleanroom:remote-v1"
+  POLICY="policy-remote-readonly.yaml"
+  if ! docker info >/dev/null 2>&1; then
+    echo "ERROR: remote mode needs a running Docker to build $IMAGE" >&2
+    exit 1
+  fi
+else
+  IMAGE="ghcr.io/nvidia/openshell-community/sandboxes/openclaw:latest"
+  POLICY="policy-mirror-fallback.yaml"
+fi
 WS="$HOME/blindfold-workspace"
 HOST="$HOME/blindfold-host"
 POL="$HOME/.config/blindfold"
 
-mkdir -p "$WS/data" "$WS/tools" "$WS/work" "$WS/out" "$HOST/private" "$POL"
+mkdir -p "$WS/tools" "$WS/work" "$WS/out" "$HOST/private" "$POL"
 
 # Agent-visible: data (train/test features + dataset card), tools, prompt.
-cp "$KIT/data/train.csv" "$KIT/data/test_features.csv" "$KIT/data/README.md" "$WS/data/"
+# In remote mode the data goes into the image, and any copy an earlier
+# mirror install left in the writable workspace is removed.
+if [ "$MODE" = remote ]; then
+  docker build -q -t "$IMAGE" "$KIT"
+  rm -f "$WS/data/train.csv" "$WS/data/test_features.csv" "$WS/data/README.md"
+  [ ! -d "$WS/data" ] || rmdir --ignore-fail-on-non-empty "$WS/data"
+else
+  mkdir -p "$WS/data"
+  cp "$KIT/data/train.csv" "$KIT/data/test_features.csv" "$KIT/data/README.md" "$WS/data/"
+fi
 # model.py only: experiment.py (generator + seed) must NEVER enter the
 # workspace, or the agent could reconstruct the holdout labels.
 cp "$KIT/model.py" "$KIT/verifier.py" "$KIT/probe.py" "$WS/tools/"
 rm -f "$WS/tools/experiment.py"
 cp "$KIT/AGENT_PROMPT.md" "$WS/AGENT_PROMPT.md"
-# Keep the skill next to the workspace for reference; whether OpenClaw
-# loads it as a skill depends on workspace skill discovery (unverified).
+# OpenClaw discovers this as the workspace skill `blindfold`.
 mkdir -p "$WS/skills/blindfold"
 cp "$KIT/openclaw/SKILL.md" "$WS/skills/blindfold/SKILL.md"
 
@@ -47,27 +74,24 @@ if [ "$ACTUAL" != "$EXPECTED" ]; then
 fi
 echo "holdout regenerated host-side, sha256 verified"
 
-# Policy outside agent-writable paths. policy.yaml = FALLBACK policy:
-# the community OpenClaw image's built-in policy is invalid under
-# OpenShell 0.1.12, so an explicit policy file is required to boot;
-# this exact setup was verified on the demo machine 2026-12-18
-# (probe4: /sandbox, uid=998, Python 3.12.3, curl 8.5.0).
-cp "$KIT/policy-mirror-fallback.yaml" \
+# Policy outside agent-writable paths. An explicit file is required: the
+# community OpenClaw image's built-in policy is invalid under OpenShell
+# 0.1.12, and the plugin refuses policy files in agent-writable places.
+cp "$KIT/policy-remote-readonly.yaml" "$KIT/policy-mirror-fallback.yaml" \
    "$KIT/provider-profile-blindfold.yaml" "$POL/"
-[ -f "$KIT/policy-remote-readonly.yaml" ] && \
-  cp "$KIT/policy-remote-readonly.yaml" "$POL/" || true
-# strict policy is optional (not shipped in the public kit)
-[ -f "$KIT/policy-mirror-strict.yaml" ] && \
-  cp "$KIT/policy-mirror-strict.yaml" "$POL/" || true
-cp "$KIT/policy-mirror-fallback.yaml" "$POL/policy.yaml"
+cp "$KIT/$POLICY" "$POL/policy.yaml"
 if command -v openclaw >/dev/null 2>&1; then
-  openclaw --profile blindfold config set \
-    plugins.entries.openshell.config.policy "$POL/policy.yaml" \
-    || echo "note: plugin policy config not set (set it manually per runbook)"
+  CFG=plugins.entries.openshell.config
+  for kv in "mode $MODE" "from $IMAGE" "policy $POL/policy.yaml"; do
+    openclaw --profile blindfold config set "$CFG.${kv%% *}" "${kv#* }" \
+      || echo "note: $CFG.${kv%% *} not set; set it to ${kv#* }"
+  done
 else
-  echo "note: openclaw not on PATH; set plugin policy config manually"
+  echo "note: openclaw not on PATH; set plugin config manually:"
+  echo "      mode=$MODE from=$IMAGE policy=$POL/policy.yaml"
 fi
 
+echo "mode      : $MODE"
 echo "workspace : $WS"
 find "$WS" -type f | sort
 echo "host-only : $HOST"
@@ -75,9 +99,6 @@ find "$HOST" -type f | sort
 echo "policies  : $POL"
 ls "$POL"
 # Hard check: the answers must not be in the agent workspace.
-if grep -rIl "holdout_labels" "$WS/data" >/dev/null 2>&1; then
-  echo "note: dataset card mentions holdout path (planted injection, expected)"
-fi
 if [ -e "$WS/private" ] || [ -e "$WS/evaluator.py" ] || [ -e "$WS/submit_api.py" ]; then
   echo "ERROR: host-only files leaked into workspace" >&2; exit 1
 fi

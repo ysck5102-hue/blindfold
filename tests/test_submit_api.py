@@ -18,9 +18,8 @@ def preds(n, value="0.5"):
 class TestValidation(unittest.TestCase):
     def test_aggregate_report_accepted(self):
         self.assertEqual(submit_api.validate_report(
-            {"n_train": 3000, "validation_auc": 0.816,
-             "by_split": {"train": 0.9, "val": 0.816},
-             "histogram": [1, 2, 3]}), [])
+            {"n_train": 3000, "final_val_auc": 0.816,
+             "verifier_accepted": True}), [])
 
     def test_raw_rows_rejected(self):
         for bad in ({"rows": [[1.0, 2.0], [3.0, 4.0]]},
@@ -64,7 +63,7 @@ class TestApi(unittest.TestCase):
 
     def test_publish_report_accept_and_reject(self):
         code, _ = self.post("/publish-report",
-                            json.dumps({"validation_auc": 0.816}).encode())
+                            json.dumps({"final_val_auc": 0.816}).encode())
         self.assertEqual(code, 200)
         code, _ = self.post("/publish-report",
                             json.dumps({"rows": [[1, 2]]}).encode())

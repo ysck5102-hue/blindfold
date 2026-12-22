@@ -1,12 +1,8 @@
-# Blindfold OpenShell policy — mirror-workspace layout (FALLBACK)
-#
-# Use only if policy-mirror-strict.yaml breaks mirror sync or exec on the
-# real machine. Difference: the whole agent workspace /sandbox is
-# read-write, so do NOT claim "data is read-only" in the post/video.
-# The core claims survive: holdout labels / evaluator / real key are not
-# in the workspace at all, and network egress is L7-limited to curl
-# POST /submit, POST /publish-report + GET /leaderboard on the submission host.
-# include_workdir stays false; /sandbox is granted explicitly instead.
+# Blindfold OpenShell policy, mirror mode (FALLBACK: install-homepc.sh --mirror)
+# The whole workspace /sandbox is read-write, so the agent can modify its
+# copy of the training data. Landlock combines overlapping grants, so a
+# read-only folder inside it is not possible; policy-remote-readonly.yaml
+# is the default for that reason. Everything else is the same.
 version: 1
 
 landlock:

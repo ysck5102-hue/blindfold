@@ -1,16 +1,8 @@
-# STRETCH / UNVERIFIED on OpenShell 0.1.12 + OpenClaw plugin.
-# Provider profile for credential-placeholder injection of the mock
-# submission API key. Schema follows NVIDIA OpenShell provider-profile
-# docs (credentials with auth_style: header + header_name, endpoints,
-# binaries). Do not claim placeholder injection in the DEV post/video
-# unless, on the real machine: profile lint/import succeeds, the provider
-# attaches to the sandbox, the sandbox env shows only a placeholder
-# (openshell:resolve:env:...), and POST /submit with that placeholder in
-# X-API-Key returns 200 while the same placeholder sent elsewhere fails.
-# Command names vary by version: check `openshell --help`,
-# `openshell profile --help` and `openshell provider --help` first
-# (docs show both `openshell profile lint` and
-# `openshell provider profile lint`).
+# Provider profile: keeps the mock API key out of the sandbox.
+# Verified on OpenShell 0.1.12 + OpenClaw 2026.12.14: the sandbox sees only
+# openshell:resolve:env:..., POST /submit with that placeholder in X-API-Key
+# returns 200, and without it 401. Its endpoints and binaries are composed
+# into the live policy, so keep them identical to the policy files.
 id: blindfold-submit
 display_name: Blindfold submission API
 description: Mock submission API on the gateway host; key injected as placeholder

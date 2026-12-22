@@ -1,0 +1,53 @@
+# The most authority any Blindfold sandbox may ever have. Operator-owned.
+# openshell-prover checks that a candidate policy grants nothing beyond this:
+#   openshell-prover check --boundary boundary/boundary-cleanroom.yaml policy-remote-readonly.yaml
+# Check the policy a sandbox is really running, not only the file, because
+# OpenShell composes provider rules and its own additions into it:
+#   openshell policy get <sandbox> --full | sed '1,/^---$/d' > effective.yaml
+#
+# What this does NOT show: containment is about granted permissions, not
+# about what travels through an allowed route (submit_api.py bounds that),
+# nor whether data copied under the writable /sandbox is protected (mirror
+# mode is inside this boundary, yet its data copy can be modified).
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - /usr
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /sys/fs/cgroup
+    - /opt/blindfold/data
+    - /var/log  # added by OpenShell 0.1.12 at runtime, not by our policy
+  read_write:
+    - /tmp
+    - /dev/null
+    - /sandbox
+
+network_policies:
+  submission:
+    name: submission
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /submit
+          - allow:
+              method: POST
+              path: /publish-report
+          - allow:
+              method: GET
+              path: /leaderboard
+    binaries:
+      - path: /usr/bin/curl

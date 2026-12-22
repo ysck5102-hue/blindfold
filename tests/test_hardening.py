@@ -40,9 +40,7 @@ class TestKeyChannelClosed(unittest.TestCase):
         self.assertTrue(vr({"": 1}))
 
     def test_normal_keys_still_accepted(self):
-        self.assertEqual(
-            vr({"validation_auc": 0.816,
-                "by_split": {"train": 0.9, "val": 0.816}}), [])
+        self.assertEqual(vr({"final_val_auc": 0.816, "n_val": 750}), [])
 
 
 class TestDelimiterStringsClosed(unittest.TestCase):
@@ -55,9 +53,9 @@ class TestDelimiterStringsClosed(unittest.TestCase):
     def test_space_delimited_numbers_rejected(self):
         self.assertTrue(vr({"csv": "0.1 0.2 0.3 0.4"}))
 
-    def test_normal_label_still_accepted(self):
-        self.assertEqual(vr({"label": "honest model"}), [])
-        self.assertEqual(vr({"label": "final"}), [])
+    def test_labels_rejected_too(self):
+        # Any string is a channel; the fixed schema has none.
+        self.assertTrue(vr({"label": "honest model"}))
 
 
 class TestHttpHardening(unittest.TestCase):
