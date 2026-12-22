@@ -16,6 +16,8 @@ only as an OpenShell credential placeholder
 allowed endpoint. The holdout score is computed outside the sandbox,
 and no score is ever returned to the agent.
 
+**[Watch the live run](https://youtu.be/Xu8DoMYvm54)** (3:27, captioned, no cuts)
+
 ![Blindfold trust boundary](trust-boundary.png)
 
 | Condition | Holdout AUC | Training data out | Python egress |

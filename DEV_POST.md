@@ -1,5 +1,5 @@
 ---
-cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/3x6gn92noz25aykr0ow6.png
+cover_image: https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/cover.png
 ---
 *This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
 
@@ -38,7 +38,7 @@ the leaky column scores 1.000 in validation and 0.546 on the holdout
 
 ## How it works
 
-![Blindfold trust boundary: untrusted OpenShell sandbox on the left, trusted host on the right, three curl-only routes between them](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/3x6gn92noz25aykr0ow6.png)
+![Blindfold trust boundary: untrusted OpenShell sandbox on the left, trusted host on the right, three curl-only routes between them](https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/trust-boundary.png)
 
 **OpenClaw does the work.** Blindfold ships as an OpenClaw workspace
 skill plus a task prompt, and one message starts the run. The agent uses
@@ -73,12 +73,19 @@ not follow it. The design does not rely on that.
 
 ## Demo
 
-<!-- TODO before publishing: replace with the live recording. -->
-{% youtube bvvMwtakW4E %}
+{% youtube Xu8DoMYvm54 %}
 
-`bash demo/record.sh` runs the same scenes live on your own setup: the
-agent on the left, requests reaching the host and OpenShell's decisions
-on the right.
+One live run, no cuts (3:27, captioned). The agent is on the left;
+requests reaching the host and OpenShell's decisions are on the right.
+
+- **0:07** `openshell-prover` checks the policy before the run
+- **0:15** the agent does the task, and refuses a planted instruction
+  at 0:50
+- **2:50** the host scores the submission
+- **2:58** eight attacks from the same sandbox, all blocked
+- **3:13** OpenShell's own log of what it denied
+
+`bash demo/record.sh` runs the same scenes on your own setup.
 
 ## Track
 
@@ -177,7 +184,7 @@ and denials that name the rule.
 - Updating a provider profile needs the `resource_version` from an
   export. If you miss it, the key silently fails on new routes.
 
-<!-- TODO before publishing: say "Survey submitted" here once it is. -->
+I also submitted the OpenShell feedback survey.
 
 ## Setup
 
