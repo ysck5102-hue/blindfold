@@ -9,7 +9,6 @@ import re
 import subprocess
 import sys
 import time
-from http.server import HTTPServer
 from pathlib import Path
 
 GREEN, RED, OFF = "\033[32m", "\033[31m", "\033[0m"
@@ -34,7 +33,7 @@ def host():
 
     submit_api.Handler._send = logged
     print("listening; scores are never returned", flush=True)
-    HTTPServer(("0.0.0.0", 18080), submit_api.Handler).serve_forever()
+    submit_api.Server(("0.0.0.0", 18080), submit_api.Handler).serve_forever()
 
 
 def openshell():

@@ -149,7 +149,7 @@ python3 evaluator.py out/predictions.csv private/holdout_labels.csv
 python3 -m unittest discover -s tests
 ```
 
-With OpenClaw, OpenShell and Docker: `bash install-homepc.sh` builds the image and separates agent files, host-only files and policies. The [README](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell) has the remaining steps. The 133 tests include the bulk-leak attack and the policy proofs.
+With OpenClaw, OpenShell and Docker: `bash install-homepc.sh` builds the image and separates agent files, host-only files and policies. The [README](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell) has the remaining steps. The 137 tests include the bulk-leak attack and the policy proofs.
 
 ## Agent Session
 

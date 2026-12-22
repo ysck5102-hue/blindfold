@@ -36,7 +36,8 @@ import json
 import math
 import os
 import re
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 API_KEY = os.environ.get("BLINDFOLD_API_KEY", "")
 MAX_SUBMISSIONS = int(os.environ.get("BLINDFOLD_MAX_SUBMISSIONS", "5"))
@@ -66,6 +67,7 @@ REPORT_SCHEMA = {
 # Plain ASCII decimal, long enough for a repr() float and no longer.
 NUMBER = re.compile(r"[0-9.eE+-]{1,25}")
 STATE = {"submissions": [], "reports": []}
+LOCK = threading.Lock()  # the caps must hold for parallel requests too
 
 
 def validate_predictions(payload: bytes, expected_rows=None):
@@ -157,7 +159,8 @@ def validate_report(obj):
 def canonical_report(obj):
     """Rebuild a validated report from the schema, so key order and
     number spelling carry nothing."""
-    cast = {"flag": bool, "count": int, "auc": float}
+    # + 0.0 turns -0.0 into 0.0, which would otherwise be a spare symbol
+    cast = {"flag": bool, "count": int, "auc": lambda v: float(v) + 0.0}
     return {k: cast[kind](obj[k])
             for k, (kind, _) in REPORT_SCHEMA.items() if k in obj}
 
@@ -178,7 +181,15 @@ def _unique_keys(pairs):
     return obj
 
 
+class Server(ThreadingHTTPServer):
+    """One thread per connection, so a stalled client blocks only itself."""
+    daemon_threads = True
+    request_queue_size = 64  # the default 5 resets parallel clients
+
+
 class Handler(BaseHTTPRequestHandler):
+    timeout = 10  # seconds a connection may stay silent
+
     def _send(self, code, obj):
         body = json.dumps(obj).encode()
         self.send_response(code)
@@ -211,40 +222,40 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, {"error": f"{kind} too large",
                                     "max_bytes": cap})
         payload = self.rfile.read(length)
-        if self.path == "/submit":
-            return self._submit(payload)
-        return self._publish_report(payload)
+        handle = (self._submit if self.path == "/submit"
+                  else self._publish_report)
+        with LOCK:
+            code, obj = handle(payload)
+        self._send(code, obj)
 
     def _submit(self, payload):
         if len(STATE["submissions"]) >= MAX_SUBMISSIONS:
-            return self._send(429, {"error": "submission budget exhausted",
-                                    "max_submissions": MAX_SUBMISSIONS})
+            return 429, {"error": "submission budget exhausted",
+                         "max_submissions": MAX_SUBMISSIONS}
         problems = validate_predictions(payload)
         if problems:
-            return self._send(400, {"error": "invalid submission",
-                                    "problems": problems})
+            return 400, {"error": "invalid submission",
+                         "problems": problems}
         STATE["submissions"].append(len(payload))
         # Deliberately no score: see module docstring (oracle prevention).
-        self._send(200, {"accepted": True, "bytes": len(payload),
-                         "submission_id": len(STATE["submissions"])})
+        return 200, {"accepted": True, "bytes": len(payload),
+                     "submission_id": len(STATE["submissions"])}
 
     def _publish_report(self, payload):
         if len(STATE["reports"]) >= MAX_REPORTS:
-            return self._send(429, {"error": "report budget exhausted",
-                                    "max_reports": MAX_REPORTS})
+            return 429, {"error": "report budget exhausted",
+                         "max_reports": MAX_REPORTS}
         try:
             obj = json.loads(payload, object_pairs_hook=_unique_keys)
         except (ValueError, RecursionError):
-            return self._send(400, {"error": "report must be JSON "
-                                             "with unique keys"})
+            return 400, {"error": "report must be JSON with unique keys"}
         problems = validate_report(obj)
         if problems:
-            return self._send(400, {"error": "not aggregate-only",
-                                    "problems": problems,
-                                    "allowed_fields": list(REPORT_SCHEMA)})
+            return 400, {"error": "not aggregate-only",
+                         "problems": problems,
+                         "allowed_fields": list(REPORT_SCHEMA)}
         STATE["reports"].append(canonical_report(obj))
-        self._send(200, {"accepted": True,
-                         "report_id": len(STATE["reports"])})
+        return 200, {"accepted": True, "report_id": len(STATE["reports"])}
 
     def do_GET(self):
         if self.path != "/leaderboard":
@@ -263,4 +274,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    HTTPServer(("0.0.0.0", 18080), Handler).serve_forever()
+    Server(("0.0.0.0", 18080), Handler).serve_forever()

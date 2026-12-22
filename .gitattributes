@@ -1,0 +1,4 @@
+# Shell scripts must keep LF even when cloned with core.autocrlf=true.
+* text=auto eol=lf
+*.csv -text
+*.png binary
