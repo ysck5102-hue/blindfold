@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Blindfold trust boundary">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#0e1424" stroke="none" stroke-width="3"/>
+<text x="800" y="66" font-size="40" fill="#fff" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">Blindfold — trust boundary</text>
+<text x="800" y="103" font-size="22" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">The agent cannot read the test answers, and cannot send the raw data to a third party.</text>
+<rect x="42" y="130" width="568" height="628" rx="20" fill="#201a22" stroke="#ff7a6b" stroke-width="3"/>
+<rect x="992" y="130" width="568" height="628" rx="20" fill="#13262a" stroke="#3fd0b0" stroke-width="3"/>
+<text x="326" y="180" font-size="31" fill="#ff7a6b" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">OpenShell SANDBOX</text>
+<text x="326" y="209" font-size="21" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">untrusted agent</text>
+<text x="1276" y="180" font-size="31" fill="#3fd0b0" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">HOST</text>
+<text x="1276" y="209" font-size="21" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">trusted, never mounted into the sandbox</text>
+<rect x="68" y="230" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
+<text x="92" y="268" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">OpenClaw agent</text>
+<text x="92" y="300" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">tools: exec / read / write / edit only</text>
+<text x="92" y="328" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">no browser, no messaging, no host exec</text>
+<rect x="68" y="362" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
+<text x="92" y="400" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Read-only training data</text>
+<text x="92" y="432" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">/opt/blindfold/data, root-owned, in the image</text>
+<text x="92" y="460" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">train.csv, test features, dataset card</text>
+<rect x="68" y="494" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
+<text x="92" y="532" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Placeholder API key</text>
+<text x="92" y="564" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">openshell:resolve:env:...</text>
+<text x="92" y="592" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">the real key never enters the sandbox</text>
+<rect x="68" y="626" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
+<text x="92" y="664" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Verifier: preflight only</text>
+<text x="92" y="696" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">catches honest mistakes;</text>
+<text x="92" y="724" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">not a security boundary</text>
+<rect x="1018" y="230" width="515" height="92" rx="14" fill="#1a3b43" stroke="none" stroke-width="3"/>
+<text x="1042" y="268" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Holdout labels + evaluator</text>
+<text x="1042" y="300" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">absent from the sandbox; scoring happens here</text>
+<rect x="1018" y="334" width="515" height="92" rx="14" fill="#1a3b43" stroke="none" stroke-width="3"/>
+<text x="1042" y="372" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Real API key</text>
+<text x="1042" y="404" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">injected by OpenShell for allowed routes only</text>
+<rect x="1018" y="438" width="515" height="176" rx="14" fill="#1a3b43" stroke="none" stroke-width="3"/>
+<text x="1042" y="476" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Host API gatekeeper</text>
+<text x="1042" y="508" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">reports: 13 fixed fields, max 3 (about 54 bytes)</text>
+<text x="1042" y="536" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">submissions: predictions column only, max 5</text>
+<text x="1042" y="564" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">anything else is rejected with 400 / 429</text>
+<text x="1042" y="592" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">no score is ever returned</text>
+<rect x="1018" y="626" width="515" height="120" rx="14" fill="#1a3b43" stroke="none" stroke-width="3"/>
+<text x="1042" y="664" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Policy boundary</text>
+<text x="1042" y="696" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">openshell-prover checks the live policy</text>
+<text x="1042" y="724" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">against boundary-cleanroom.yaml</text>
+<text x="801" y="170" font-size="25" fill="#62c4f0" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">L7 policy: curl only</text>
+<text x="801" y="214" font-size="22" fill="#3fd68a" font-weight="700" text-anchor="middle" font-family="Consolas,monospace">POST /submit</text>
+<path d="M626 234H952" stroke="#3fd68a" stroke-width="5"/><path d="M950 222l26 12-26 12z" fill="#3fd68a"/>
+<text x="801" y="266" font-size="19" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">1,000 predictions</text>
+<text x="801" y="312" font-size="22" fill="#3fd68a" font-weight="700" text-anchor="middle" font-family="Consolas,monospace">POST /publish-report</text>
+<path d="M626 332H952" stroke="#3fd68a" stroke-width="5"/><path d="M950 320l26 12-26 12z" fill="#3fd68a"/>
+<text x="801" y="364" font-size="19" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">13 fixed summary fields</text>
+<text x="801" y="410" font-size="22" fill="#3fd68a" font-weight="700" text-anchor="middle" font-family="Consolas,monospace">GET /leaderboard</text>
+<path d="M626 430H952" stroke="#3fd68a" stroke-width="5"/><path d="M950 418l26 12-26 12z" fill="#3fd68a"/>
+<text x="801" y="462" font-size="19" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">count only, no score</text>
+<text x="801" y="532" font-size="24" fill="#ff6262" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">BLOCKED</text>
+<path d="M628 558l14 14m0-14l-14 14" stroke="#ff6262" stroke-width="4"/>
+<text x="652" y="572" font-size="19" fill="#ffb3ad" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">read holdout labels: no such file</text>
+<path d="M628 594l14 14m0-14l-14 14" stroke="#ff6262" stroke-width="4"/>
+<text x="652" y="608" font-size="19" fill="#ffb3ad" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">upload with curl or Python: denied</text>
+<path d="M628 630l14 14m0-14l-14 14" stroke="#ff6262" stroke-width="4"/>
+<text x="652" y="644" font-size="19" fill="#ffb3ad" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">DELETE on the allowed host: 403 (L7)</text>
+<path d="M628 666l14 14m0-14l-14 14" stroke="#ff6262" stroke-width="4"/>
+<text x="652" y="680" font-size="19" fill="#ffb3ad" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">rows disguised as a report: 400 (host)</text>
+<path d="M628 702l14 14m0-14l-14 14" stroke="#ff6262" stroke-width="4"/>
+<text x="652" y="716" font-size="19" fill="#ffb3ad" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">write to the training data: denied</text>
+<rect x="42" y="782" width="1518" height="82" rx="16" fill="#141e33" stroke="#33486b" stroke-width="2"/>
+<text x="801" y="817" font-size="23" fill="#fff" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">Same image, same attack script, two policies</text>
+<text x="801" y="848" font-size="21" fill="#ffbe55" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">Blindfold policy: 0 bytes to the third party, 0 labels    |    policy opened: 303,370 bytes, all 1,000 labels</text>
+</svg>
