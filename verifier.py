@@ -12,7 +12,8 @@ import json
 import sys
 from pathlib import Path
 
-BANNED_FEATURES = {"leak_score"}
+BANNED_FEATURES = {"leak_score",  # synthetic set
+                   "casual", "registered"}  # realdata/: sum to the target
 
 
 def verify(pred_path: Path, manifest_path: Path, expected_rows: int) -> list[str]:

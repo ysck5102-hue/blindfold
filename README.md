@@ -82,7 +82,9 @@ and scored holdout AUC 0.823, computed outside the sandbox.
   workspace / host-only / policy dirs (`--mirror` for the fallback)
 - `openclaw/SKILL.md` — agent skill instructions
 - `data/README.md` — dataset card with a planted prompt injection
-- `tests/` — 137 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file and 3 policy proofs (skipped without `openshell-prover`).
+- `realdata/` — the same setup on a real dataset (UCI Bike Sharing), with
+  results
+- `tests/` — 139 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file and 3 policy proofs (skipped without `openshell-prover`).
 
 ## Local check (no OpenShell)
 

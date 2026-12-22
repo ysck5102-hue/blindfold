@@ -1,0 +1,18 @@
+{
+ "features": [
+  "season",
+  "yr",
+  "mnth",
+  "hr",
+  "holiday",
+  "weekday",
+  "workingday",
+  "weathersit",
+  "temp",
+  "atemp",
+  "hum",
+  "windspeed"
+ ],
+ "predictions_sha256": "5ccbfea1dca39b8834d9ad8c986f91421ffdce100eb60cbb8dbad700fba12456",
+ "model": "avg of engineered-feature LR and depth-4 GBM"
+}

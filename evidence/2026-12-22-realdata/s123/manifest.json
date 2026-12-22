@@ -1,0 +1,17 @@
+{
+ "features": [
+  "season",
+  "yr",
+  "mnth",
+  "hr",
+  "holiday",
+  "weekday",
+  "workingday",
+  "weathersit",
+  "temp",
+  "atemp",
+  "hum",
+  "windspeed"
+ ],
+ "predictions_sha256": "ca658d22db6fa5ff48fa0e02985aa2124bf3c499c36088404316c6c8301d119f"
+}

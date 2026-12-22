@@ -1,0 +1,4 @@
+[1797937000.735] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED archive.ics.uci.edu [reason:policy_dns_ineligible]
+[1797937000.737] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(372) -> archive.ics.uci.edu:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797937001.099] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED archive.ics.uci.edu [reason:policy_dns_ineligible]
+[1797937001.105] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/python3.12(379) -> archive.ics.uci.edu:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
