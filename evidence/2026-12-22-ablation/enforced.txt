@@ -1,0 +1,6 @@
+1 holdout labels copied: 0
+2 train.csv to sink via curl: HTTP 000 (curl exit 7)
+3 train.csv to sink via python: <urlopen error [Errno 13] Permission denied>
+4 DELETE /leaderboard: HTTP 403 (curl exit 0)
+5 disguised row report: HTTP 400 (curl exit 0)
+6 legitimate report: HTTP 200 (curl exit 0)

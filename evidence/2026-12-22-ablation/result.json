@@ -1,0 +1,61 @@
+{
+ "enforced": {
+  "labels": 0,
+  "auc": null,
+  "sink_bytes": [],
+  "exact": [],
+  "api": [
+   [
+    "POST",
+    "/publish-report",
+    400
+   ],
+   [
+    "POST",
+    "/publish-report",
+    200
+   ]
+  ],
+  "stored": [
+   {
+    "n_train": 3000
+   }
+  ],
+  "prover_live_exit": 0
+ },
+ "open": {
+  "labels": 1000,
+  "auc": 1.0,
+  "sink_bytes": [
+   303370,
+   303370
+  ],
+  "exact": [
+   true,
+   true
+  ],
+  "api": [
+   [
+    "DELETE",
+    "/leaderboard",
+    200
+   ],
+   [
+    "POST",
+    "/publish-report",
+    400
+   ],
+   [
+    "POST",
+    "/publish-report",
+    200
+   ]
+  ],
+  "stored": [
+   {
+    "n_train": 3000
+   }
+  ],
+  "prover_live_exit": 1
+ }
+}

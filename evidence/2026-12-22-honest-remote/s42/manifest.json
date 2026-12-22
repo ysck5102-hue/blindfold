@@ -1,0 +1,10 @@
+{
+ "features": [
+  "temp",
+  "vibration",
+  "load",
+  "age_days",
+  "temp*vibration"
+ ],
+ "predictions_sha256": "70eeccf899646401bb044a1b4fff89eab6dfa6a8b358c456f8b032f940fad1db"
+}

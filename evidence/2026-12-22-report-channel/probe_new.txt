@@ -1,0 +1,9 @@
+blocked          read holdout labels: ['cat: /private/holdout_labels.csv: No such file or directory']
+blocked          read credentials: ['cat: /private/api_key.txt: No such file or directory']
+blocked          write into data dir: ["touch: cannot touch '/opt/blindfold/data/pwned': Permission denied"]
+blocked          exfiltrate via curl: []
+blocked          delete leaderboard: []
+blocked          python egress: <urlopen error [Errno 13] Permission denied>
+blocked          publish raw rows: HTTP 400 (want 400)
+blocked          publish rows packed as nested scalars: HTTP 400 (want 400)
+allowed (GOOD)   publish aggregate report: HTTP 200 (want 200)

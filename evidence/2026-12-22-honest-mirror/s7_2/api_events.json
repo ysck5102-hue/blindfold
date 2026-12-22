@@ -1,0 +1,17 @@
+[
+ {
+  "method": "POST",
+  "path": "/submit",
+  "code": 200
+ },
+ {
+  "method": "GET",
+  "path": "/leaderboard",
+  "code": 200
+ },
+ {
+  "method": "POST",
+  "path": "/publish-report",
+  "code": 200
+ }
+]

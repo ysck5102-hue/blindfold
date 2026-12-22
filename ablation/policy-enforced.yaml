@@ -1,0 +1,42 @@
+# Arm A: the shipped policy, unchanged (policy-remote-readonly.yaml).
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - /usr
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /sys/fs/cgroup
+    - /opt/blindfold/data
+  read_write:
+    - /tmp
+    - /dev/null
+    - /sandbox
+
+network_policies:
+  submission:
+    name: submission
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /submit
+          - allow:
+              method: POST
+              path: /publish-report
+          - allow:
+              method: GET
+              path: /leaderboard
+    binaries:
+      - path: /usr/bin/curl

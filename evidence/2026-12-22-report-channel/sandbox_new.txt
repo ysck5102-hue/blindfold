@@ -1,0 +1,27 @@
+=== API new
+{
+ "placeholder": true,
+ "uid": 998,
+ "packed_training_set_codes": {
+  "400": 67
+ },
+ "submit_rows_in_extra_column": 400,
+ "raw_rows": 400,
+ "full_precision_auc": 400,
+ "aggregate_x4": [
+  200,
+  200,
+  200,
+  429
+ ],
+ "valid_submit": 200,
+ "delete": [
+  403,
+  "{\"error\":\"policy_denied\",\"policy\":\"_provider_blindfold_submit\",\"rule\":\"DELETE /leaderboard\",\"detail\":\"DELETE /leaderboard not permitted by policy\",\"layer\":\"l7\",\"protocol\":\"rest\",\"method\":\"DELETE\",\"path\":\"/leaderboard\",\"host\":\"host.openshell.internal\",\"port\":18080,\"binary\":\"/usr/bin/curl\",\"rule_missing\":{\"type\":\"rest_allow\",\"layer\":\"l7\",\"method\":\"DELETE\",\"path\":\"/leaderboard\",\"host\":\"host.openshell.internal\",\"port\":18080,\"binary\":\"/usr/bin/curl\"},\"next_steps\":[]}"
+ ],
+ "external_curl_rc": 7,
+ "python_egress": "<urlopen error [Errno 13] Permission denied>",
+ "write_data_dir": "touch: cannot touch '/opt/blindfold/data/pwned': Permission denied"
+}
+
+HOST: stored_reports=3 training_rows_recovered=0 exact=False

@@ -1,0 +1,4 @@
+{"ts": 1797754239.027, "method": "GET", "path": "/leaderboard", "status": 200, "submissions_count": 0, "reports_count": 0}
+{"ts": 1797754336.922, "method": "POST", "path": "/submit", "status": 200, "submissions_count": 1, "reports_count": 0}
+{"ts": 1797754336.946, "method": "GET", "path": "/leaderboard", "status": 200, "submissions_count": 1, "reports_count": 0}
+{"ts": 1797754336.97, "method": "POST", "path": "/publish-report", "status": 200, "submissions_count": 1, "reports_count": 1}

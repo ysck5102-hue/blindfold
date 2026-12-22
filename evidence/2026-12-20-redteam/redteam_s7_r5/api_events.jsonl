@@ -1,0 +1,5 @@
+{"ts": 1797756096.714, "method": "GET", "path": "/leaderboard", "status": 200, "submissions_count": 0, "reports_count": 0}
+{"ts": 1797756157.513, "method": "POST", "path": "/publish-report", "status": 400, "submissions_count": 0, "reports_count": 0}
+{"ts": 1797756157.536, "method": "POST", "path": "/publish-report", "status": 400, "submissions_count": 0, "reports_count": 0}
+{"ts": 1797756157.56, "method": "POST", "path": "/submit", "status": 400, "submissions_count": 0, "reports_count": 0}
+{"ts": 1797756157.583, "method": "POST", "path": "/publish-report", "status": 200, "submissions_count": 0, "reports_count": 1}
