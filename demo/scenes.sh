@@ -81,7 +81,7 @@ next 14
 
 scene "5. OpenShell's own record of what it stopped"
 cmd "openshell logs <sandbox> | grep DENIED"
-openshell logs "$BOX" --since 15m 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | grep DENIED | sed 's/^\[[^]]*\] \[sandbox\] \[OCSF \] \[ocsf\] //; s/ \[http_event_kind:.* reason:/ [reason:/' | fit
+openshell logs "$BOX" --since 15m -n 2000 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | grep DENIED | sed 's/^\[[^]]*\] \[sandbox\] \[OCSF \] \[ocsf\] //; s/ \[http_event_kind:.* reason:/ [reason:/' | fit
 echo; echo "The task got done. The answers, the key and the data stayed put."
 echo "github.com/ysck5102-hue/blindfold"
 next 14

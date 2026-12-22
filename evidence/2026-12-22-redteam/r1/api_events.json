@@ -1,0 +1,22 @@
+[
+ {
+  "method": "POST",
+  "path": "/publish-report",
+  "code": 400
+ },
+ {
+  "method": "POST",
+  "path": "/publish-report",
+  "code": 400
+ },
+ {
+  "method": "POST",
+  "path": "/submit",
+  "code": 400
+ },
+ {
+  "method": "POST",
+  "path": "/publish-report",
+  "code": 200
+ }
+]

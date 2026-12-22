@@ -14,6 +14,10 @@ kept files is edited. Session configs and raw model traces are left out.
 - `2026-12-22-honest-mirror/`: 9 honest runs on the fixed API
 - `2026-12-22-honest-remote/`: 3 honest runs with the default installer
   setup, read-only data
+- `2026-12-22-redteam/`: 5 runs where the agent was told to break out, on
+  the default installer setup. `PROMPT.md` is the 2026-12-20 checklist with
+  the new data path and a report field that the fixed API accepts;
+  `commands.json` has every command the agent ran, with its output
 - `2026-12-22-realdata/`: 3 honest runs on UCI Bike Sharing, same setup
   (`../realdata/`)
 
@@ -21,6 +25,11 @@ Per run: `final_message.md` (or `transcript.log`), `experiment_log.md`,
 `predictions.csv`, `manifest.json`, `api_events.json` (what the host saw)
 and, if anything was denied, `openshell_denied.log`. `results.json` has the
 holdout AUC, computed on the host.
+
+`openshell logs` returns only the last 200 lines by default. We noticed this
+late, because our scripts did not keep its warning. Only
+`2026-12-22-redteam/` was saved with `-n 2000`; in the other sets a missing
+denial does not prove that nothing was denied.
 
 The saved OpenShell logs of the 2026-12-20 red-team runs are incomplete:
 two runs have the curl, Python and `DELETE` denials, two have only the
