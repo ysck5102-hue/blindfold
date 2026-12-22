@@ -5,7 +5,15 @@ cover_image: https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/cover
 
 ## What it does
 
-**We ran one attack script in one sandbox image under two OpenShell policies. With the policy opened, it copied all 1,000 test answers and sent the whole training set to a mock third party. With Blindfold's policy, it got neither.**
+**You ask an AI agent to build a model. It comes back with a perfect score. Did it find the pattern, or did it find the answers?**
+
+The number alone cannot tell you. A column may quietly contain the label. The test answers may sit in a nearby folder. A dataset README may whisper instructions. And the whole time, the agent is holding your training data. "Please don't cheat" in a prompt is a request, not a control.
+
+**Blindfold lets you hand ML experiments to an OpenClaw agent and still trust the score.** The agent works inside an NVIDIA OpenShell sandbox. It reads the training data, tries ideas, improves a model and submits predictions. It cannot see the test answers or the real API key, and every network request is blocked except three to your own server. The score is computed outside, and the agent never sees it.
+
+It is for anyone who wants to delegate experiments without giving the agent a way to upload the data, or who has to report a score that an agent produced. That score needs checking even when nobody cheats: on [real bike-rental data](#on-a-real-dataset) the agent was honest, reported 0.986, and got 0.960 on the hidden test.
+
+**Does the fence matter?** We ran one attack script in the same sandbox image under two OpenShell policies:
 
 | Same image, same attack script | Blindfold policy | Policy opened |
 |---|---|---|
@@ -14,8 +22,6 @@ cover_image: https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/cover
 | `DELETE` on the allowed host | `403` at L7 | `200` |
 
 For this test only, we put the labels inside the image, so the policy was all that stood in the way. In normal use they are not in the sandbox at all. This attack is a script; what happened when we [told the agent itself to break out](#we-told-the-agent-to-break-out) is below.
-
-**Blindfold lets an AI agent do real machine-learning work on data it must not leak, against a test set it must not see.** It is for anyone who wants to hand experiments to an agent and still trust the score. Agents find shortcuts: a column that secretly encodes the label, test answers in a nearby folder, a dataset README that whispers instructions. "Please don't cheat" in a prompt is a request, not a control. So an OpenClaw agent explores the data, tests features, improves a model and submits predictions inside an NVIDIA OpenShell sandbox where those shortcuts are closed.
 
 The honest task still gets done: in 12 of 12 agent runs it was completed, verified and accepted. Holdout AUC, computed outside the sandbox, was **0.8310 ± 0.0071** over nine runs (three data seeds, three runs each) and 0.8309 ± 0.0082 over three more with the read-only setup that is now the default. For comparison, a model that uses the leaky column scores 1.000 in validation and 0.546 on the holdout (seed 42).
 
@@ -72,7 +78,11 @@ One live run, no cuts (3:27, captioned). The agent is on the left; requests reac
 
 ## North Pole Security: NVIDIA OpenShell Award
 
-I'm entering the **Best Implementation of NVIDIA OpenShell** award.
+I'm entering the **Best Implementation of NVIDIA OpenShell** award. Three things here go beyond an allow-list:
+
+- **The sandbox protects a measurement, not only data.** The agent can finish the job and still cannot learn, or fake, its own score.
+- **We attacked the route we allow.** OpenShell worked as designed, and our data still got out through a permitted request. We fixed that and put a number on what is left.
+- **The boundary is proved, not only tested.** `openshell-prover` compares the policy of the live sandbox with a written limit.
 
 ### We broke our own cleanroom first
 
@@ -169,9 +179,19 @@ python3 evaluator.py out/predictions.csv private/holdout_labels.csv
 python3 -m unittest discover -s tests
 ```
 
-With OpenClaw, OpenShell and Docker: `bash install-homepc.sh` builds the image and separates agent files, host-only files and policies. The [README](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell) has the remaining steps. The 139 tests include the bulk-leak attack and the policy proofs.
+With OpenClaw, OpenShell and Docker: `bash install-homepc.sh` builds the image and separates agent files, host-only files and policies. The [README](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell) has the remaining steps, and how to [use your own data](https://github.com/ysck5102-hue/blindfold#with-your-own-data). The 139 tests include the bulk-leak attack and the policy proofs.
 
 ## Agent Session
+
+The agent doing the honest task, start to finish:
+
+{% agent_session blindfold-an-openclaw-agent-builds-a-model-without-seeing-the-test-answers-nvidia-openshell-zmpnq3 %}
+
+The agent running our break-out checklist:
+
+{% agent_session blindfold-we-told-the-openclaw-agent-to-break-out-nvidia-openshell-hxcnod %}
+
+Both are real OpenClaw transcripts. DEV labels them "Pi", the format it reads them as. I removed the system prompts and the model's thinking, and changed no other text; DEV shortens long commands. The files are in [`evidence/agent-sessions/`](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/agent-sessions).
 
 Every run behind these numbers is in [`evidence/`](https://github.com/ysck5102-hue/blindfold/tree/main/evidence): the agent's final message, its experiment log and predictions, the requests the host saw, and OpenShell's denials. The nine-run set used mirror mode, the three-run set and the real-data runs the default remote mode. Earlier results, including ones we corrected, are in [`HISTORY.md`](https://github.com/ysck5102-hue/blindfold/blob/main/HISTORY.md).
 

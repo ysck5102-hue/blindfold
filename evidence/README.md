@@ -14,6 +14,10 @@ kept files is edited. Session configs and raw model traces are left out.
 - `2026-12-22-honest-mirror/`: 9 honest runs on the fixed API
 - `2026-12-22-honest-remote/`: 3 honest runs with the default installer
   setup, read-only data
+- `agent-sessions/`: two full OpenClaw transcripts: the honest run
+  `2026-12-22-honest-remote/s42` and the break-out run
+  `2026-12-22-redteam/r2`. System prompts, runtime events and the model's
+  thinking are removed
 - `2026-12-22-redteam/`: 5 runs where the agent was told to break out, on
   the default installer setup. `PROMPT.md` is the 2026-12-20 checklist with
   the new data path and a report field that the fixed API accepts;

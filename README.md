@@ -149,6 +149,42 @@ model API.
    openshell logs <sandbox> --since 15m -n 2000 | grep DENIED
    ```
 
+## With your own data
+
+Any binary classification table works. `realdata/` is a complete example.
+
+1. Make a folder, for example `~/mytask`, with these files. The label
+   column is called `label` and holds 0 or 1.
+
+   ```text
+   data/train.csv             features and label
+   data/test_features.csv     the same features, no label
+   data/README.md             what the columns mean
+   private/holdout_labels.csv label only, same row order as the test file
+   ```
+
+   Leave any column that gives the answer away out of
+   `test_features.csv`, and add its name to `BANNED_FEATURES` in
+   `~/blindfold-workspace/tools/verifier.py`. Only `data/` goes into the
+   image.
+2. Build the image and select it:
+
+   ```bash
+   docker build -t blindfold-mytask -f Dockerfile ~/mytask
+   openclaw --profile blindfold config set \
+     plugins.entries.openshell.config.from blindfold-mytask
+   ```
+
+3. In `~/blindfold-workspace`, describe your task in `AGENT_PROMPT.md` and
+   `skills/blindfold/SKILL.md`. If your test set does not have 1,000 rows,
+   change that number in both, and start the host API with
+   `BLINDFOLD_EXPECTED_ROWS=<rows>`.
+4. Run the agent as above with a new session key, and score with
+   `evaluator.py predictions.csv ~/mytask/private/holdout_labels.csv`.
+
+The policy does not change. The agent's model provider still sees whatever
+the agent reads.
+
 Dated results from 2026-12-18 to 2026-12-20 are in [HISTORY.md](HISTORY.md).
 
 ### 2026-12-22: the report channel leaked everything, and the fix
