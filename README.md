@@ -210,9 +210,9 @@ the data under `/sandbox` is writable.
 
 ## Disclosures
 
-Synthetic tabular data with a planted leak feature, built for the
-OpenClaw Challenge: Round 2. No real, personal, or medical data is
-used, and no compliance claim is made. No real credentials or personal
+Built for the OpenClaw Challenge: Round 2. The main dataset is synthetic,
+with a planted leak feature; `realdata/` uses the public UCI Bike Sharing
+data. No personal or medical data is used, and no compliance claim is made. No real credentials or personal
 data anywhere in this repo; the submission API is a local mock whose
 key is generated locally and stays on the host.
 
