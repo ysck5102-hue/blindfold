@@ -57,7 +57,7 @@ The honest task still gets done: in 12 of 12 agent runs it was completed, verifi
 
 ## How it works
 
-![Blindfold trust boundary: untrusted OpenShell sandbox on the left, trusted host on the right, three curl-only routes between them](https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/trust-boundary.png)
+![Blindfold trust boundary: untrusted OpenShell sandbox on the left, trusted host on the right, three curl-only routes between them](https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/trust-boundary.png?v=2)
 
 **OpenClaw does the work.** Blindfold ships as an OpenClaw workspace skill plus a task prompt, and one message starts the run. The agent uses `exec`, `read`, `write` and `edit` to profile features, write training code, compare models on a validation split, keep an experiment log, run a verifier, submit, and publish a summary. It has no browser, no messaging, and no host execution.
 

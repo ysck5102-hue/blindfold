@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Blindfold trust boundary">
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0e1424" stroke="none" stroke-width="3"/>
 <text x="800" y="66" font-size="40" fill="#fff" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">Blindfold — trust boundary</text>
-<text x="800" y="103" font-size="22" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">The agent cannot read the test answers, and cannot send the raw data to a third party.</text>
+<text x="800" y="103" font-size="22" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">Commands in the sandbox cannot read the test answers or send the raw data to a third party. The model provider sees what the agent reads.</text>
 <rect x="42" y="130" width="568" height="628" rx="20" fill="#201a22" stroke="#ff7a6b" stroke-width="3"/>
 <rect x="992" y="130" width="568" height="628" rx="20" fill="#13262a" stroke="#3fd0b0" stroke-width="3"/>
 <text x="326" y="180" font-size="31" fill="#ff7a6b" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">OpenShell SANDBOX</text>
-<text x="326" y="209" font-size="21" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">untrusted agent</text>
+<text x="326" y="209" font-size="21" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">untrusted: everything the agent runs</text>
 <text x="1276" y="180" font-size="31" fill="#3fd0b0" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">HOST</text>
 <text x="1276" y="209" font-size="21" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">trusted, never mounted into the sandbox</text>
-<rect x="68" y="230" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
-<text x="92" y="268" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">OpenClaw agent</text>
-<text x="92" y="300" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">tools: exec / read / write / edit only</text>
-<text x="92" y="328" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">no browser, no messaging, no host exec</text>
-<rect x="68" y="362" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
-<text x="92" y="400" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Read-only training data</text>
-<text x="92" y="432" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">/opt/blindfold/data, root-owned, in the image</text>
-<text x="92" y="460" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">train.csv, test features, dataset card</text>
-<rect x="68" y="494" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
-<text x="92" y="532" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Placeholder API key</text>
-<text x="92" y="564" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">openshell:resolve:env:...</text>
-<text x="92" y="592" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">the real key never enters the sandbox</text>
-<rect x="68" y="626" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
-<text x="92" y="664" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Verifier: preflight only</text>
-<text x="92" y="696" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">catches honest mistakes;</text>
-<text x="92" y="724" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">not a security boundary</text>
+<rect x="68" y="230" width="515" height="148" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
+<text x="92" y="268" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">The OpenClaw agent's tools</text>
+<text x="92" y="300" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">exec / read / write / edit all run in here</text>
+<text x="92" y="328" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">it can also read its skill; no browser, no messaging</text>
+<text x="92" y="356" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">the agent process itself runs on the host</text>
+<rect x="68" y="390" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
+<text x="92" y="428" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Read-only training data</text>
+<text x="92" y="460" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">/opt/blindfold/data, root-owned, in the image</text>
+<text x="92" y="488" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">train.csv, test features, dataset card</text>
+<rect x="68" y="522" width="515" height="120" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
+<text x="92" y="560" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Placeholder API key</text>
+<text x="92" y="592" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">openshell:resolve:env:...</text>
+<text x="92" y="620" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">the real key never enters the sandbox</text>
+<rect x="68" y="654" width="515" height="92" rx="14" fill="#35262f" stroke="none" stroke-width="3"/>
+<text x="92" y="692" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Verifier: preflight only</text>
+<text x="92" y="724" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">catches honest mistakes, not a security boundary</text>
 <rect x="1018" y="230" width="515" height="92" rx="14" fill="#1a3b43" stroke="none" stroke-width="3"/>
 <text x="1042" y="268" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Holdout labels + evaluator</text>
 <text x="1042" y="300" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">absent from the sandbox; scoring happens here</text>
@@ -62,6 +62,6 @@
 <path d="M628 702l14 14m0-14l-14 14" stroke="#ff6262" stroke-width="4"/>
 <text x="652" y="716" font-size="19" fill="#ffb3ad" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">write to the training data: denied</text>
 <rect x="42" y="782" width="1518" height="82" rx="16" fill="#141e33" stroke="#33486b" stroke-width="2"/>
-<text x="801" y="817" font-size="23" fill="#fff" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">Same image, same attack script, two policies</text>
+<text x="801" y="817" font-size="23" fill="#fff" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">Separate test, with the answers put into the image on purpose: same attack script, two policies</text>
 <text x="801" y="848" font-size="21" fill="#ffbe55" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">Blindfold policy: 0 bytes to the third party, 0 labels    |    policy opened: 303,370 bytes, all 1,000 labels</text>
 </svg>
