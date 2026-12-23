@@ -40,7 +40,8 @@
 <text x="1042" y="664" font-size="25" fill="#f4f6fa" font-weight="700" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">Policy boundary</text>
 <text x="1042" y="696" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">openshell-prover checks the live policy</text>
 <text x="1042" y="724" font-size="20" fill="#aab4c4" font-weight="400" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif">against boundary-cleanroom.yaml</text>
-<text x="801" y="170" font-size="25" fill="#62c4f0" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">L7 policy: curl only</text>
+<text x="801" y="152" font-size="25" fill="#62c4f0" font-weight="700" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">L7 policy: curl only</text>
+<text x="801" y="180" font-size="19" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">optional guard checks the content</text>
 <text x="801" y="214" font-size="22" fill="#3fd68a" font-weight="700" text-anchor="middle" font-family="Consolas,monospace">POST /submit</text>
 <path d="M626 234H952" stroke="#3fd68a" stroke-width="5"/><path d="M950 222l26 12-26 12z" fill="#3fd68a"/>
 <text x="801" y="266" font-size="19" fill="#aab4c4" font-weight="400" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif">1,000 predictions</text>

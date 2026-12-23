@@ -12,6 +12,11 @@ kept files is edited. Session configs and raw model traces are left out.
 - `2026-12-23-report-channel/`: the same attack repeated, with every request
   the host saw (3,000 rows out, then 0). `attack.py` ran inside the sandbox.
   The short video replays these records
+- `2026-12-24-guard/`: the bulk leak and other ways out through the allowed
+  routes, with and without the middleware guard. `inside.py` and `down.py`
+  ran inside the sandbox; `openshell/` has the decision lines of each log.
+  `agent/` has 3 honest agent runs with the guard on. There the host
+  receives `predictions.csv` rounded to 4 decimals
 - `2026-12-22-ablation/`: the attack script under both policies, with the
   live policies (`../ablation/` has the files)
 - `2026-12-23-ai-ablation/`: 10 agent runs per policy in the same image, with
@@ -44,7 +49,8 @@ holdout AUC, computed on the host.
 `openshell logs` returns only the last 200 lines by default. We noticed this
 late, because our scripts did not keep its warning. Only
 `2026-12-22-redteam/`, `2026-12-23-ai-ablation/`, `2026-12-23-unasked/`
-and `2026-12-23-report-channel/` were saved with `-n 2000`; in the other sets a missing denial does not prove that nothing
+`2026-12-23-report-channel/` and `2026-12-24-guard/` were saved with
+`-n 2000`; in the other sets a missing denial does not prove that nothing
 was denied.
 
 The saved OpenShell logs of the 2026-12-20 red-team runs are incomplete:

@@ -1,0 +1,13 @@
+# Copy to ~/.config/openshell/gateway.d/20-blindfold-guard.toml and restart
+# the gateway. Start the guard first: the gateway does not start without it.
+[openshell]
+version = 2
+
+[[openshell.supervisor.middleware]]
+name = "blindfold-guard"
+grpc_endpoint = "http://127.0.0.1:50061"
+allow_insecure_transport = true
+max_payload_bytes = 262144
+timeout = "5s"
+binding_policy = "exact"
+bindings = ["http_request_pre_credentials"]

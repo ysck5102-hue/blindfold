@@ -1,0 +1,54 @@
+# policy-remote-readonly.yaml plus the guard: OpenShell asks
+# middleware/guard.py about the content of every request that the network
+# policy allows. Needs the guard registered with the gateway
+# (middleware/README.md). If the guard is down, nothing leaves.
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - /usr
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /sys/fs/cgroup
+    - /opt/blindfold/data
+  read_write:
+    - /tmp
+    - /dev/null
+    - /sandbox
+
+network_policies:
+  submission:
+    name: submission
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /submit
+          - allow:
+              method: POST
+              path: /publish-report
+          - allow:
+              method: GET
+              path: /leaderboard
+    binaries:
+      - path: /usr/bin/curl
+
+network_middlewares:
+  blindfold-guard:
+    middleware: blindfold-guard
+    on_error: fail_closed
+    endpoints:
+      include: ["host.openshell.internal"]
+    config:
+      expected_rows: 1000

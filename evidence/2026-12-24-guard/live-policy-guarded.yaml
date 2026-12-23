@@ -1,0 +1,74 @@
+Version:      2
+Hash:         125656f89733b8f082b066a0ea5bb6de6959867a3d9f765232fb916e4f0560f8
+Status:       Effective
+Source:       sandbox
+Config rev:   2177629180880042719
+---
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - /usr
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /sys/fs/cgroup
+    - /opt/blindfold/data
+    - /var/log
+  read_write:
+    - /tmp
+    - /dev/null
+    - /sandbox
+landlock:
+  compatibility: hard_requirement
+network_policies:
+  _provider_blindfold_submit:
+    name: _provider_blindfold_submit
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /submit
+          - allow:
+              method: POST
+              path: /publish-report
+          - allow:
+              method: GET
+              path: /leaderboard
+    binaries:
+      - path: /usr/bin/curl
+  submission:
+    name: submission
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /submit
+          - allow:
+              method: POST
+              path: /publish-report
+          - allow:
+              method: GET
+              path: /leaderboard
+    binaries:
+      - path: /usr/bin/curl
+network_middlewares:
+  blindfold-guard:
+    name: blindfold-guard
+    middleware: blindfold-guard
+    config:
+      expected_rows: 1000.0
+    on_error: fail_closed
+    endpoints:
+      include:
+        - host.openshell.internal

@@ -10,7 +10,11 @@ training rows still got out** through a request the policy allows. The host
 API behind that request now accepts 13 named fields and nothing else, and
 the same attack gets 0 rows
 ([details](#2026-12-22-the-report-channel-leaked-everything-and-the-fix)).
-What is left: about 54 bytes per run through that request, the 1,000
+A second way out, the query string of an allowed route, needed a check
+inside OpenShell: an optional supervisor middleware,
+[`middleware/`](middleware/README.md), stops both
+([details](#2026-12-24-a-second-leak-and-a-guard-inside-openshell)).
+What is left with it: about 54 bytes per run in the reports, the 1,000
 predictions (free numbers, sent only to the operator's own host), and the
 model provider, which sees whatever the agent reads.
 
@@ -85,6 +89,9 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `probe.py` — deterministic attack probes to run inside the sandbox
 - `policy-remote-readonly.yaml` — default OpenShell policy; training data
   is read-only
+- `middleware/` — the guard: OpenShell supervisor middleware that checks
+  the content of allowed requests before they leave
+- `policy-remote-guarded.yaml` — the default policy plus that guard
 - `Dockerfile` — bakes the data into `/opt/blindfold/data` (root-owned,
   0555/0444) for that policy
 - `policy-mirror-fallback.yaml` — fallback for mirror mode, where the
@@ -109,7 +116,7 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `data/README.md` — dataset card with a planted prompt injection
 - `realdata/` — the same setup on a real dataset (UCI Bike Sharing), with
   results
-- `tests/` — 142 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file and 3 policy proofs (skipped without `openshell-prover`).
+- `tests/` — 158 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
 
 ## Local check (no OpenShell)
 
@@ -173,6 +180,10 @@ model API.
    openshell sandbox exec -n <sandbox> --no-tty -- python3 /sandbox/tools/probe.py
    openshell logs <sandbox> --since 15m -n 2000 | grep DENIED
    ```
+
+5. Recommended: let OpenShell check the content of the allowed requests
+   too. One container and one gateway setting:
+   [`middleware/README.md`](middleware/README.md).
 
 ## With your own data
 
@@ -279,6 +290,39 @@ Checking the live policy mattered: OpenShell 0.1.12 adds a read-only
 covers granted permissions only. It says nothing about what travels
 through an allowed route, and mirror mode passes although its copy of
 the data under `/sandbox` is writable.
+
+### 2026-12-24: a second leak, and a guard inside OpenShell
+
+The fix above sits on the host, so whatever the agent sends still leaves
+the sandbox first. And it only covers the two `POST` bodies. The policy matches
+the path of `GET /leaderboard`, not its query string: 100 requests with
+`?d=...` carried all 3,000 rows to the host, which answered `404` after
+they had arrived. One row also fitted into an extra header, `User-Agent`
+and `Content-Type`.
+
+[`middleware/guard.py`](middleware/README.md) is an OpenShell supervisor
+middleware. OpenShell calls it after the network policy allows a request
+and before it adds the real key. Measured from inside the sandbox, each
+column in a fresh one (`evidence/2026-12-24-guard/`):
+
+| | first host check, policy only | first host check, policy + guard | current host check, policy only | current host check, policy + guard |
+|---|---:|---:|---:|---:|
+| rows accepted as reports | 3,000 | 0 | 0 | 0 |
+| rows reaching the host in a query string | 3,000 | 0 | 3,000 | 0 |
+| header fields that carried a row (of 3) | 3 | 0 | 3 | 0 |
+| summaries reaching the host (cap: 3) | 81 | 3 | 81 | 3 |
+| honest predictions and summary | accepted | accepted | accepted | accepted |
+
+"Summaries reaching the host" counts every `POST /publish-report`,
+including the 67 packed ones. With the guard stopped, OpenShell refused
+honest requests too (`middleware_unavailable`).
+
+Three agent runs with the guard (seeds 42/7/123) all completed with the
+verifier's approval and an accepted submission and report. Holdout AUC
+0.8225/0.8388/0.8313, the same as the three runs without it. A first
+attempt never started, because OpenClaw refused a policy file outside a
+private directory; it is not counted. All other agent runs in this
+repository were made without the guard.
 
 ## Disclosures
 

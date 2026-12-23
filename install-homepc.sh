@@ -78,6 +78,7 @@ echo "holdout regenerated host-side, sha256 verified"
 # community OpenClaw image's built-in policy is invalid under OpenShell
 # 0.1.12, and the plugin refuses policy files in agent-writable places.
 cp "$KIT/policy-remote-readonly.yaml" "$KIT/policy-mirror-fallback.yaml" \
+   "$KIT/policy-remote-guarded.yaml" \
    "$KIT/provider-profile-blindfold.yaml" "$POL/"
 cp "$KIT/$POLICY" "$POL/policy.yaml"
 if command -v openclaw >/dev/null 2>&1; then

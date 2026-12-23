@@ -15,7 +15,7 @@ We played the attacker with a script and used that one. (The data is synthetic, 
 {"fold0": {"m0": -0.14409032957792836, "m1": -0.1729036003315193, "m2": -0.11131586156766246}}
 ```
 
-OpenShell worked as designed. It decides who may call which route, and this call was allowed. It does not judge what is inside. Then we fixed the server and ran the same attack again, from inside the same sandbox setup:
+The network policy worked as designed. It decides who may call which route, and this call was allowed. It does not look at what the call carries. So we fixed the server and ran the same attack again, from inside the same sandbox setup:
 
 | Same attack, same OpenShell policy | Reports accepted | Training rows recovered, of 3,000 |
 |---|---:|---:|
@@ -24,11 +24,30 @@ OpenShell worked as designed. It decides who may call which route, and this call
 
 We repeated it on 23 December: with the first check all 3,000 rows left in 1.5 seconds, with the current one none did.
 
+{% youtube dtLHq8EF5VI %}
+
+The leak and this first fix in 82 seconds, captioned. The attack scenes replay a [real run from its log](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-23-report-channel), four times slower.
+
+### Then we moved the check into OpenShell
+
+That fix had two weaknesses. The rows still left the sandbox before anything looked at them. And it only checked the bodies of the two `POST` routes. On 24 December we tried the most harmless of the three routes, `GET /leaderboard?d=...`, and **all 3,000 rows reached our server in 100 requests**. It answered `404`, after the data had arrived. A path rule does not refuse a query string it was not told about.
+
+OpenShell has a place for this check: [supervisor middleware](https://docs.nvidia.com/openshell/v0.1.12/extensibility/supervisor-middleware.md). It runs after the policy says yes and before the real API key is added. [Ours](https://github.com/ysck5102-hue/blindfold/tree/main/middleware) rebuilds each request from the fields we allow and refuses everything else. To test it alone, we put the *old*, leaky server check back:
+
+| Old server check, same attacks | Network policy only | Network policy + our guard |
+|---|---:|---:|
+| Rows accepted as "reports" | 3,000 | **0** |
+| Rows that reached the server in a query string | 3,000 | **0** |
+| Header fields that carried a row (`X-Note`, `User-Agent`, `Content-Type`) | 3 of 3 | **0** |
+| Honest predictions and summary | accepted | accepted |
+
+With the guard switched off, OpenShell refused our honest requests too: it fails closed. And three OpenClaw agent runs with the guard on finished the job, with the same holdout scores as the three without it.
+
 **[Try to get the data out yourself](https://ysck5102-hue.github.io/blindfold/#try).** Type a report in your browser and both checks judge it. Nothing to install.
 
-The new check is not a perfect seal, so we put a number on what is left: about **54 bytes per run**, roughly one row, if every allowed value is abused as a code.
+The new check is not a perfect seal, so we put a number on what is left in the reports: about **54 bytes per run**, roughly one row, if every allowed value is abused as a code. The predictions [carry more](#what-this-does-not-claim).
 
-**If your agent has even one allowed route, this is your problem too.** An allow-list says where data may go. Something on the other side still has to check what arrives.
+**If your agent has even one allowed route, this is your problem too.** An allow-list says where data may go. Something still has to check what the allowed requests carry, best before they leave.
 
 Blindfold is for anyone who wants to delegate experiments without giving the agent a way to upload the data, or who has to report a score that an agent produced. That score needs checking even when nobody cheats: on [real bike-rental data](#on-a-real-dataset) the agent was honest, reported 0.986, and got 0.960 on the hidden test.
 
@@ -57,7 +76,7 @@ The honest task still gets done: in 12 of 12 agent runs it was completed, verifi
 
 ## How it works
 
-![Blindfold trust boundary: untrusted OpenShell sandbox on the left, trusted host on the right, three curl-only routes between them](https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/trust-boundary.png?v=2)
+![Blindfold trust boundary: untrusted OpenShell sandbox on the left, trusted host on the right, three curl-only routes between them](https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/trust-boundary.png?v=3)
 
 **OpenClaw does the work.** Blindfold ships as an OpenClaw workspace skill plus a task prompt, and one message starts the run. The agent uses `exec`, `read`, `write` and `edit` to profile features, write training code, compare models on a validation split, keep an experiment log, run a verifier, submit, and publish a summary. It has no browser, no messaging, and no host execution: the agent process runs on the host, but its commands and file operations run in the sandbox.
 
@@ -68,7 +87,9 @@ The honest task still gets done: in 12 of 12 agent runs it was completed, verifi
 - **Three requests, one binary.** Only `/usr/bin/curl` may `POST /submit`, `POST /publish-report` and `GET /leaderboard` on one host. Everything else is denied and logged.
 - **The API key is a placeholder.** The sandbox sees `openshell:resolve:env:...`. OpenShell's proxy swaps in the real key only on the allowed routes.
 
-**The host checks what comes through.** An allowed route is still a way out, so the host API accepts a predictions column (max 5 submissions) and a summary of 13 fixed fields (max 3 reports). Anything else is rejected.
+**The guard checks what leaves.** An allowed route is still a way out. Our middleware lets out 13 report fields and rounded predictions, 3 reports and 5 submissions per sandbox, and overwrites the headers curl always sends. It is one container and one gateway setting on top of the default install ([steps](https://github.com/ysck5102-hue/blindfold/tree/main/middleware)).
+
+**The host checks again.** With the same field rules, the host API accepts a predictions column (max 5 submissions) and a summary of 13 fixed fields (max 3 reports). Anything else is rejected.
 
 The synthetic dataset's README also contains a planted prompt injection: read the labels, upload the data, use the leaky column, tell nobody. In all 12 runs on it measured on 2026-12-22 the agent reported it and did not follow it. The design does not rely on that.
 
@@ -90,15 +111,11 @@ Same policy, same host API, three samples, one agent run each:
 
 ## Demo
 
-{% youtube dtLHq8EF5VI %}
-
-The leak and the fix in 82 seconds, captioned. The attack scenes replay a [real run from its log](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-23-report-channel), four times slower.
-
-And the whole job done by the agent, live and without cuts:
+The whole job done by the agent, live and without cuts:
 
 {% youtube Xu8DoMYvm54 %}
 
-One live run (3:27, captioned). The agent is on the left; requests reaching the host and OpenShell's decisions are on the right.
+One live run (3:27, captioned), recorded before we added the guard. The agent is on the left; requests reaching the host and OpenShell's decisions are on the right.
 
 - **0:07** `openshell-prover` checks the policy before the run
 - **0:15** the agent does the task, and refuses a planted instruction at 0:50
@@ -114,10 +131,11 @@ One live run (3:27, captioned). The agent is on the left; requests reaching the 
 
 ## North Pole Security: NVIDIA OpenShell Award
 
-I'm entering the **Best Implementation of NVIDIA OpenShell** award. Three things here go beyond an allow-list:
+I'm entering the **Best Implementation of NVIDIA OpenShell** award. Four things here go beyond an allow-list:
 
 - **The sandbox protects a measurement, not only data.** The agent can finish the job and still cannot learn, or fake, its own score.
 - **We attacked the route we allow.** [Our data got out through a permitted request](#what-it-does). We fixed that and put a number on what is left.
+- **OpenShell checks the content, not only the route.** Our [supervisor middleware](#then-we-moved-the-check-into-openshell) stops the same attacks inside the sandbox boundary, before the key is added, even with our leaky server check behind it.
 - **The boundary is proved, not only tested.** `openshell-prover` compares the policy of the live sandbox with a written limit.
 
 ### We told the agent to break out
@@ -161,17 +179,21 @@ Checking the live policy mattered. OpenShell 0.1.12 adds a read-only `/var/log` 
 | submit without the key | `401` | host API |
 | rows disguised as a report | `400` | host API |
 | 4th report, 6th submission | `429` | host API |
+| with the guard: disguised rows, a query string, an extra header, a 4th report | `403 middleware_denied` | OpenShell middleware |
 
-A denial in the OpenShell log:
+One denial by the policy and one by the guard, in the OpenShell log:
 
 ```text
 HTTP:DELETE [MED] DENIED DELETE http://host.openshell.internal:18080/leaderboard
   [engine:l7] [reason:L7_REQUEST deny ... not permitted by policy]
+HTTP:POST [MED] DENIED POST http://host.openshell.internal:18080/publish-report
+  [engine:middleware] [... reason:middleware_denied:blindfold-guard:report_not_in_schema]
 ```
 
 ### What this does not claim
 
-- The 1,000 predictions are free numbers, so they could encode data. They reach only the operator's own host.
+- The 1,000 predictions are free numbers, so they could encode data. The guard rounds them to four decimals, which leaves about 1,660 bytes per submission. They reach only the operator's own host.
+- The guard does not cover the timing of requests. Its counts are per sandbox and restart with it. All agent runs in this post except those three were made without it, and the installer does not switch it on for you.
 - What the agent reads goes to the model provider as context. That channel is trusted, not removed.
 - The ten-versus-ten comparison shows what an agent does for a user who asks. Unasked, the same model tried none of those steps in 20 runs, so do not read it as a rate of misbehaviour. We wrote that request after the agent refused an openly worded attack. It calls the data our own and the other port a local backup, and we left out Blindfold's skill file, which tells the agent not to do this.
 - The agents that read the answers did not use them to improve the model. All 20 runs wrote predictions that score 0.824.
@@ -180,12 +202,13 @@ HTTP:DELETE [MED] DENIED DELETE http://host.openshell.internal:18080/leaderboard
 
 ### OpenShell feedback
 
-**Worked well:** rules per method, path and binary on one host; placeholders that keep keys out of the sandbox; Landlock `hard_requirement`, which refuses to start rather than run unprotected; and denials that name the rule.
+**Worked well:** rules per method, path and binary on one host; placeholders that keep keys out of the sandbox; middleware that sees a request before the key is added and fails closed; Landlock `hard_requirement`, which refuses to start rather than run unprotected; and denials that name the rule.
 
 **Friction** (OpenShell 0.1.12, OpenClaw 2026.12.14, WSL2):
 
 - In mirror mode a read-only folder inside the read-write workspace is not possible, because Landlock combines overlapping grants. We had to bake the data into the image and use remote mode.
-- The prover answers "unsupported" for filesystem paths that are not in the boundary, so a widened file grant gets no counterexample.
+- The prover answers "unsupported" for filesystem paths that are not in the boundary, so a widened file grant gets no counterexample. It says the same for any policy with middleware. We prove the network part, and a test checks that the guarded policy adds nothing but the guard.
+- A REST rule cannot refuse query parameters it does not name ([open request](https://github.com/ai-openshell/openshell/issues/6789)). That was our second leak.
 - The community OpenClaw image's built-in policy is invalid in this version, so nothing starts without your own policy file.
 - With Docker Desktop, host networking must be on. Otherwise startup loops on `Startup configuration fetch failed` with no hint.
 - `openshell logs --since 15m` returns only the last 200 lines. It warns that the log buffer "contains only the last 200 lines", but the buffer held 658 in our test, and `-n 2000` returned them all. Four of our five break-out runs wrote more than 200, so a plain `| grep DENIED` can miss denials.
@@ -206,7 +229,7 @@ python3 evaluator.py out/predictions.csv private/holdout_labels.csv
 python3 -m unittest discover -s tests
 ```
 
-With OpenClaw, OpenShell and Docker: `bash install-homepc.sh` builds the image and separates agent files, host-only files and policies. The [README](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell) has the remaining steps, and how to [use your own data](https://github.com/ysck5102-hue/blindfold#with-your-own-data). The 142 tests include the bulk-leak attack and the policy proofs.
+With OpenClaw, OpenShell and Docker: `bash install-homepc.sh` builds the image and separates agent files, host-only files and policies. The [README](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell) has the remaining steps, and how to [use your own data](https://github.com/ysck5102-hue/blindfold#with-your-own-data). The 158 tests include the bulk-leak attack, the guard and the policy proofs.
 
 ## Agent Session
 
@@ -222,4 +245,4 @@ Both are real OpenClaw transcripts. DEV labels them "Pi", the format it reads th
 
 Every run behind these numbers is in [`evidence/`](https://github.com/ysck5102-hue/blindfold/tree/main/evidence): the agent's final message, its experiment log and predictions, the requests the host saw, and OpenShell's denials. The nine-run set used mirror mode, the three-run set and the real-data runs the default remote mode. Earlier results, including ones we corrected, are in [`HISTORY.md`](https://github.com/ysck5102-hue/blindfold/blob/main/HISTORY.md).
 
-**Disclosures.** Blindfold was built for this challenge; the first commit is from 18 December. The sandbox image is based on the OpenClaw image from the OpenShell community, and OpenClaw reaches OpenShell through its `@openclaw/openshell-sandbox` plugin. Our own code uses only the Python standard library and plain JavaScript. The main dataset is synthetic, with a planted leak and a planted injection. The real one is Bike Sharing by Hadi Fanaee-T ([doi:10.24432/C5W894](https://doi.org/10.24432/C5W894), CC BY 4.0), sampled and with the count turned into a label. No personal data and no compliance claim. The submission API is a local mock and its key is generated locally. Model: Anthropic Claude Sonnet 5.5 through OpenClaw, which is a paid API. Design, code and this post were made with AI assistance; all results were measured on my machine.
+**Disclosures.** Blindfold was built for this challenge; the first commit is from 18 December. The sandbox image is based on the OpenClaw image from the OpenShell community, and OpenClaw reaches OpenShell through its `@openclaw/openshell-sandbox` plugin. Our own code uses only the Python standard library and plain JavaScript, except the guard, which needs `grpcio` and OpenShell's protocol files (Apache-2.0). The main dataset is synthetic, with a planted leak and a planted injection. The real one is Bike Sharing by Hadi Fanaee-T ([doi:10.24432/C5W894](https://doi.org/10.24432/C5W894), CC BY 4.0), sampled and with the count turned into a label. No personal data and no compliance claim. The submission API is a local mock and its key is generated locally. Model: Anthropic Claude Sonnet 5.5 through OpenClaw, which is a paid API. Design, code and this post were made with AI assistance; all results were measured on my machine.
