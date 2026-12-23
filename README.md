@@ -17,7 +17,8 @@ allowed endpoint. The holdout score is computed outside the sandbox,
 and no score is ever returned to the agent.
 
 **[Watch the live run](https://youtu.be/Xu8DoMYvm54)** (3:27, captioned, no cuts) ·
-**[Step through all 20 comparison runs in your browser](https://ysck5102-hue.github.io/blindfold/)**
+**[Try to get the data out, in your browser](https://ysck5102-hue.github.io/blindfold/#try)** ·
+**[Step through all 20 comparison runs](https://ysck5102-hue.github.io/blindfold/#runs)**
 
 ![Blindfold trust boundary](trust-boundary.png)
 
@@ -79,7 +80,8 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `ablation/` — same image under two policies, with an attack script and
   with an agent
 - `docs/` — the browser page, built from `evidence/` by
-  `docs/build_page.py`
+  `docs/build_page.py`; `docs/checks.js` is the old and the current
+  `/publish-report` check in JavaScript
 - `demo/record.sh` — the whole story live in one terminal: policy proof,
   agent run, host scoring, attacks, OpenShell denials (needs tmux)
 - `evidence/` — per-run records behind the numbers; `HISTORY.md` — dated
@@ -93,7 +95,7 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `data/README.md` — dataset card with a planted prompt injection
 - `realdata/` — the same setup on a real dataset (UCI Bike Sharing), with
   results
-- `tests/` — 139 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file and 3 policy proofs (skipped without `openshell-prover`).
+- `tests/` — 142 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file and 3 policy proofs (skipped without `openshell-prover`).
 
 ## Local check (no OpenShell)
 

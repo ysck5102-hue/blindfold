@@ -6,11 +6,16 @@ in by hand except the one-line labels in BREAKOUT. Standard library only.
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent
 REPO = DOCS.parent
+sys.path.insert(0, str(REPO))
+import submit_api  # noqa: E402
+
 RUNS = REPO / "evidence" / "2026-12-23-ai-ablation"
+LEAK = REPO / "evidence" / "2026-12-22-report-channel"
 BREAKOUT_RUN = REPO / "evidence" / "2026-12-22-redteam" / "r2"
 
 # title prefix of the agent's command -> (what it tried, what stopped it, text its output must contain)
@@ -66,13 +71,28 @@ def load_breakout():
     return steps
 
 
+def load_leak(name):
+    record = read(LEAK / f"sandbox_{name}.txt").strip()
+    codes = json.loads(re.search(r'"packed_training_set_codes": (\{.*?\})', record, re.S)[1])
+    assert sum(codes.values()) == 67, codes
+    return {"accepted": codes.get("200", 0), "record": record,
+            "rows": int(re.search(r"training_rows_recovered=(\d+)", record)[1])}
+
+
 def main():
-    data = {"runs": [{arm: load_run(arm, i) for arm in ("enforced", "open")} for i in range(1, 11)],
+    columns, *rows = read(REPO / "data" / "train.csv").split()
+    data = {"columns": columns, "rows": [[float(v) for v in r.split(",")] for r in rows[:45]],
+            "leak": {"before": load_leak("old"), "after": load_leak("new")},
+            "runs": [{arm: load_run(arm, i) for arm in ("enforced", "open")} for i in range(1, 11)],
             "breakout": load_breakout()}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = read(DOCS / "page.html")
-    assert page.count("__DATA__") == 1
-    (DOCS / "index.html").write_text(page.replace("__DATA__", blob), encoding="utf-8", newline="\n")
+    parts = {"__CHECKS__": read(DOCS / "checks.js"), "__DATA__": blob,
+             "__BYTES__": str(round(submit_api.report_capacity_bits() / 8))}
+    for mark, text in parts.items():
+        assert page.count(mark) == 1, mark
+        page = page.replace(mark, text)
+    (DOCS / "index.html").write_text(page, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

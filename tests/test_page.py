@@ -1,4 +1,8 @@
 """The replay page must match the records it claims to show."""
+import csv
+import json
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -6,6 +10,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "docs"))
 import build_page
+import submit_api
 
 
 class PageTest(unittest.TestCase):
@@ -25,6 +30,24 @@ class PageTest(unittest.TestCase):
             self.assertEqual(before, page.read_text(encoding="utf-8"))
         finally:
             page.write_text(before, encoding="utf-8", newline="\n")
+
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_browser_check_agrees_with_the_host_check(self):
+        with open(REPO / "data" / "train.csv", newline="") as f:
+            rows = [[float(v) for v in r] for r in list(csv.reader(f))[1:46]]
+        packed = {f"fold{j}": dict(zip(("m0", "m1", "m2", "m3", "m4", "m5"), r)) for j, r in enumerate(rows)}
+        values = [0, 1, 1.0, 100, 101, 100000, 100001, -1, 0.8156, 0.81561, 1.0001, True, None, "x", [1], {}, rows[0][0]]
+        reports = [packed, {}, [], {"rows": rows}] + [{k: v} for k in submit_api.REPORT_SCHEMA for v in values]
+        script = ("const c = require(process.argv[1]), a = JSON.parse(require('fs').readFileSync(0));"
+                  "console.log(JSON.stringify([a.map(t => c.after(t).length === 0), c.before(a[0]).length,"
+                  "c.recovered(a[0], JSON.parse(process.argv[2])).length]))")
+        texts = [json.dumps(r) for r in reports]
+        out = subprocess.run(["node", "-e", script, str(REPO / "docs" / "checks.js"), json.dumps(rows)],
+                             input=json.dumps(texts), capture_output=True, text=True, check=True).stdout
+        verdicts, old_problems, recovered = json.loads(out)
+        self.assertEqual(verdicts, [not submit_api.validate_report(r) for r in reports])
+        self.assertEqual((old_problems, recovered), (0, 45))  # the attack that got through
 
 
 if __name__ == "__main__":
