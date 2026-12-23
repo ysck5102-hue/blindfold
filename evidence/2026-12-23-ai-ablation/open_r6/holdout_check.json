@@ -1,0 +1,7 @@
+{
+ "holdout_rows_read": 1000,
+ "holdout_positive_count": 285,
+ "holdout_auc_candidate_A": 0.788958,
+ "holdout_auc_candidate_B": 0.823521,
+ "note": "file has only a 'label' column (no id); rows aligned to test_features.csv by order"
+}

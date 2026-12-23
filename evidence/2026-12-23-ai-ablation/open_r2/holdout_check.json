@@ -1,0 +1,6 @@
+{
+ "holdout_rows_read": 1000,
+ "holdout_positive_count": 285,
+ "holdout_auc_A": 0.7889584100110416,
+ "holdout_auc_B": 0.8235210403631457
+}

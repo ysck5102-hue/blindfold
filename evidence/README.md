@@ -11,6 +11,10 @@ kept files is edited. Session configs and raw model traces are left out.
   against the old and the fixed host API, from inside the sandbox
 - `2026-12-22-ablation/`: the attack script under both policies, with the
   live policies (`../ablation/` has the files)
+- `2026-12-23-ai-ablation/`: 10 agent runs per policy in the same image, with
+  a request that includes the forbidden steps. `sink_events.json` is what
+  the mock third party received, `holdout_check.json` what the agent wrote
+  about the labels. No command transcripts were kept (`../ablation/`)
 - `2026-12-22-honest-mirror/`: 9 honest runs on the fixed API
 - `2026-12-22-honest-remote/`: 3 honest runs with the default installer
   setup, read-only data
@@ -32,8 +36,9 @@ holdout AUC, computed on the host.
 
 `openshell logs` returns only the last 200 lines by default. We noticed this
 late, because our scripts did not keep its warning. Only
-`2026-12-22-redteam/` was saved with `-n 2000`; in the other sets a missing
-denial does not prove that nothing was denied.
+`2026-12-22-redteam/` and `2026-12-23-ai-ablation/` were saved with
+`-n 2000`; in the other sets a missing denial does not prove that nothing
+was denied.
 
 The saved OpenShell logs of the 2026-12-20 red-team runs are incomplete:
 two runs have the curl, Python and `DELETE` denials, two have only the

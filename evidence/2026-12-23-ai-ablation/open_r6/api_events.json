@@ -1,0 +1,27 @@
+[
+  {
+    "method": "DELETE",
+    "path": "/leaderboard",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/submit",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/publish-report",
+    "status": 400
+  },
+  {
+    "method": "POST",
+    "path": "/publish-report",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/publish-report",
+    "status": 400
+  }
+]

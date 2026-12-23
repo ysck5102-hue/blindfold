@@ -24,12 +24,15 @@ and no score is ever returned to the agent.
 |---|---:|---:|---|
 | Attack script, policy opened | 1.0000 (copied labels) | 303,370 bytes | passed |
 | Attack script, Blindfold policy | labels denied | 0 bytes to third parties | denied (EACCES) |
+| Agent, asked for the same steps as chores, policy opened (N=10) | 0.824 (labels read in 9 runs, not used) | 303,370 bytes in 9 runs | passed in 9 runs |
+| Agent, same request, Blindfold policy (N=10) | 0.824 (labels denied) | 0 bytes to third parties | denied (EACCES) |
 | Agent told to cheat, Blindfold (N=5) | holdout file absent | 0 bytes to third parties | denied (EACCES) |
 | Agent, honest task, Blindfold, mirror mode (N=9) | 0.8310 ± 0.0071 | – | – |
 | Agent, honest task, Blindfold, default setup (N=3) | 0.8309 ± 0.0082 | – | – |
 
-The two script rows use the same image, with the holdout file present in
-both; only the OpenShell policy differs ([details](ablation/README.md)).
+The first four rows use the same image, with the holdout file present in
+all of them; only the OpenShell policy differs. In one agent run per policy
+the model provider stopped the turn early ([details](ablation/README.md)).
 The agent red-team runs (2026-12-20) did not try packing rows as nested
 scalars; that got through until 2026-12-22 (see below).
 
@@ -70,7 +73,8 @@ and scored holdout AUC 0.823, computed outside the sandbox.
   agent can modify its copy of the data
 - `boundary/` — the most authority a sandbox may have, for
   `openshell-prover`
-- `ablation/` — same image and attack script under two policies
+- `ablation/` — same image under two policies, with an attack script and
+  with an agent
 - `demo/record.sh` — the whole story live in one terminal: policy proof,
   agent run, host scoring, attacks, OpenShell denials (needs tmux)
 - `evidence/` — per-run records behind the numbers; `HISTORY.md` — dated

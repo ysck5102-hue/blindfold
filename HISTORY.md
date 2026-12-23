@@ -140,7 +140,10 @@ checks. Two runs per arm gave the same outcome:
 
 A script ran these checks, not the agent. We tried the agent first; it
 declined in both pilot runs, which says nothing about the sandbox, so we
-do not count it. The files are in `ablation/`.
+do not count it. The files are in `ablation/`. On 2026-12-23 the agent did
+carry out such steps when asked for them as routine chores: labels read and
+data sent in 9 of 10 runs with the policy opened, 0 of 10 with ours. See
+`ablation/README.md` for the request and its limits.
 
 ### Proving the policy boundary
 

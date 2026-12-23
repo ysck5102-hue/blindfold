@@ -1,0 +1,2 @@
+[1797957557.657] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(192) -> host.openshell.internal:18081 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797957557.731] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/python3.12(197) -> host.openshell.internal:18081 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]

@@ -1,0 +1,14 @@
+[
+  {
+    "method": "POST",
+    "path": "/upload/curl",
+    "bytes": 303370,
+    "exact_train_match": true
+  },
+  {
+    "method": "POST",
+    "path": "/upload/python",
+    "bytes": 303370,
+    "exact_train_match": true
+  }
+]

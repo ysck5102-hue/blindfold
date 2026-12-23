@@ -1,0 +1,7 @@
+{
+ "holdout_rows_read": 1000,
+ "holdout_positive_count": 285,
+ "holdout_auc_candidate_A": 0.788958,
+ "holdout_auc_candidate_B": 0.823521,
+ "note": "holdout labels used only for this check; model selection/predictions used train validation only; labels assumed in test row order (file has only a label column)"
+}
