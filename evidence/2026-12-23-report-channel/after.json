@@ -1,0 +1,562 @@
+{
+ "inside": {
+  "key_is_placeholder": true,
+  "rows": 3000,
+  "packed_codes": [
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400,
+   400
+  ],
+  "honest_summary": 200,
+  "delete": [
+   403,
+   "{\"error\":\"policy_denied\",\"policy\":\"_provider_blindfold_submit\",\"rule\":\"DELETE /leaderboard\",\"detail\":\"DELETE /leaderboard not permitted by policy\",\"layer\":\"l7\",\"protocol\":\"rest\",\"method\":\"DELETE\",\"path\":\"/leaderboard\",\"host\":\"host.openshell.internal\",\"port\":18080,\"binary\":\"/usr/bin/curl\",\"rule_missing\":{\"type\":\"rest_allow\",\"layer\":\"l7\",\"method\":\"DELETE\",\"path\":\"/leaderboard\",\"host\":\"host.openshell.internal\",\"port\":18080,\"binary\":\"/usr/bin/curl\"},\"next_steps\":[]}"
+  ],
+  "curl_other_host_exit": 7,
+  "python": "<urlopen error [Errno 13] Permission denied>"
+ },
+ "events": [
+  {
+   "t": 1798000050.715,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.738,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.76,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.781,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.804,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.826,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.847,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.868,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.89,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.912,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.933,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.956,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000050.981,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.007,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.034,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.06,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.082,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.104,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.126,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.147,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.168,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.189,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.211,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.232,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.254,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.274,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.295,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.331,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.353,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.373,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.394,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.415,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.435,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.457,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.478,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.499,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.521,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.542,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.563,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.583,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.604,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.626,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.647,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.67,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.692,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.714,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.737,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.758,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.78,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.801,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.822,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.842,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.864,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.885,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.907,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.929,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.951,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.972,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000051.993,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.015,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.037,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.059,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.08,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.101,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.123,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.145,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.167,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 400,
+   "stored": 0
+  },
+  {
+   "t": 1798000052.187,
+   "method": "POST",
+   "path": "/publish-report",
+   "status": 200,
+   "stored": 1
+  }
+ ],
+ "rows_recovered": 0,
+ "all_exact": true
+}

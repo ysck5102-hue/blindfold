@@ -16,6 +16,7 @@ only as an OpenShell credential placeholder
 allowed endpoint. The holdout score is computed outside the sandbox,
 and no score is ever returned to the agent.
 
+**[The leak and the fix in 82 seconds](https://youtu.be/dtLHq8EF5VI)** ·
 **[Watch the live run](https://youtu.be/Xu8DoMYvm54)** (3:27, captioned, no cuts) ·
 **[Try to get the data out, in your browser](https://ysck5102-hue.github.io/blindfold/#try)** ·
 **[Step through all 20 comparison runs](https://ysck5102-hue.github.io/blindfold/#runs)**

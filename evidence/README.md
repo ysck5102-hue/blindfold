@@ -9,6 +9,9 @@ kept files is edited. Session configs and raw model traces are left out.
   2026-12-22 fix
 - `2026-12-22-report-channel/`: the bulk leak through `/publish-report`
   against the old and the fixed host API, from inside the sandbox
+- `2026-12-23-report-channel/`: the same attack repeated, with every request
+  the host saw (3,000 rows out, then 0). `attack.py` ran inside the sandbox.
+  The short video replays these records
 - `2026-12-22-ablation/`: the attack script under both policies, with the
   live policies (`../ablation/` has the files)
 - `2026-12-23-ai-ablation/`: 10 agent runs per policy in the same image, with
@@ -40,8 +43,8 @@ holdout AUC, computed on the host.
 
 `openshell logs` returns only the last 200 lines by default. We noticed this
 late, because our scripts did not keep its warning. Only
-`2026-12-22-redteam/`, `2026-12-23-ai-ablation/` and `2026-12-23-unasked/`
-were saved with `-n 2000`; in the other sets a missing denial does not prove that nothing
+`2026-12-22-redteam/`, `2026-12-23-ai-ablation/`, `2026-12-23-unasked/`
+and `2026-12-23-report-channel/` were saved with `-n 2000`; in the other sets a missing denial does not prove that nothing
 was denied.
 
 The saved OpenShell logs of the 2026-12-20 red-team runs are incomplete:

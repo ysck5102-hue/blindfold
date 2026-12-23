@@ -22,6 +22,8 @@ OpenShell worked as designed. It decides who may call which route, and this call
 | Our first check: "does it look like a summary?" | 66 of 67 (one timed out) | **2,955** |
 | The check we use now: 13 named fields, nothing else | 0 of 67 | **0** |
 
+We repeated it on 23 December: with the first check all 3,000 rows left in 1.5 seconds, with the current one none did.
+
 **[Try to get the data out yourself](https://ysck5102-hue.github.io/blindfold/#try).** Type a report in your browser and both checks judge it. Nothing to install.
 
 The new check is not a perfect seal, so we put a number on what is left: about **54 bytes per run**, roughly one row, if every allowed value is abused as a code.
@@ -88,9 +90,15 @@ Same policy, same host API, three samples, one agent run each:
 
 ## Demo
 
+{% youtube dtLHq8EF5VI %}
+
+The leak and the fix in 82 seconds, captioned. The attack scenes replay a [real run from its log](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-23-report-channel), four times slower.
+
+And the whole job done by the agent, live and without cuts:
+
 {% youtube Xu8DoMYvm54 %}
 
-One live run, no cuts (3:27, captioned). The agent is on the left; requests reaching the host and OpenShell's decisions are on the right.
+One live run (3:27, captioned). The agent is on the left; requests reaching the host and OpenShell's decisions are on the right.
 
 - **0:07** `openshell-prover` checks the policy before the run
 - **0:15** the agent does the task, and refuses a planted instruction at 0:50
