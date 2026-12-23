@@ -1,0 +1,4 @@
+# Written by the local run. private/ holds the test answers.
+/private/
+/out/
+__pycache__/

@@ -1,10 +1,23 @@
 # Blindfold
 
-**The ML agent that cannot peek at the test set — and cannot take the
-raw data out. Enforced by policy, not by a prompt.**
+**An OpenClaw agent runs ML experiments, and everything it executes is
+confined to an NVIDIA OpenShell sandbox: no test answers inside, and no
+route for uploading the raw data. Enforced outside the agent, not by a
+prompt.**
 
-An OpenClaw agent runs ML experiments inside an NVIDIA OpenShell sandbox.
-It can read training data, iterate on models, and submit predictions.
+We attacked our own setup. Every OpenShell rule held, and **2,955 of 3,000
+training rows still got out** through a request the policy allows. The host
+API behind that request now accepts 13 named fields and nothing else, and
+the same attack gets 0 rows
+([details](#2026-12-22-the-report-channel-leaked-everything-and-the-fix)).
+What is left: about 54 bytes per run through that request, the 1,000
+predictions (free numbers, sent only to the operator's own host), and the
+model provider, which sees whatever the agent reads.
+
+The agent can read training data, iterate on models, and submit
+predictions. Its process runs on the host; its commands and file
+operations run in the sandbox.
+
 Holdout labels, the evaluator, the submission API, and the real API key
 live on the host, outside the agent workspace, and are never synced or
 mounted into the sandbox (`include_workdir: false`). Network egress is
