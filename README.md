@@ -116,7 +116,7 @@ and scored holdout AUC 0.823, computed outside the sandbox.
   with an agent
 - `docs/` — the browser page, built from `evidence/` by
   `docs/build_page.py`; `docs/checks.js` is the old and the current
-  `/publish-report` check in JavaScript
+  `/publish-report` check and the guard in JavaScript
 - `demo/record.sh` — the whole story live in one terminal: policy proof,
   agent run, host scoring, attacks, OpenShell denials (needs tmux)
 - `OPENSHELL_FEEDBACK.md` — what worked and what did not in OpenShell
@@ -131,7 +131,7 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `data/README.md` — dataset card with a planted prompt injection
 - `realdata/` — the same setup on a real dataset (UCI Bike Sharing), with
   results
-- `tests/` — 158 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
+- `tests/` — 159 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
 
 ## Local check (no OpenShell)
 

@@ -9,7 +9,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "docs"))
+sys.path.insert(0, str(REPO / "middleware"))
 import build_page
+import guard
 import submit_api
 
 
@@ -48,6 +50,33 @@ class PageTest(unittest.TestCase):
         verdicts, old_problems, recovered = json.loads(out)
         self.assertEqual(verdicts, [not submit_api.validate_report(r) for r in reports])
         self.assertEqual((old_problems, recovered), (0, 45))  # the attack that got through
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_browser_guard_agrees_with_the_guard(self):
+        summary = '{"verifier_accepted": 1, "n_train": 3000, "final_val_auc": 1, "baseline_val_auc": 0.0001}'
+        curl = [["Accept", "*/*"], ["User-Agent", "0.1,0.2"]]
+        cases = [(m, p, q, h, b) for m in ("GET", "POST", "DELETE")
+                 for p in ("/leaderboard", "/publish-report", "/", "/Leaderboard")
+                 for q in ("", "d=0.1,0.2") for h in ([], curl, curl + [["X-Note", "1"]])
+                 for b in ("", summary, '{"n_train": 1, "n_train": 2}', '{"note": 1}', '{"final_val_auc": 0.81561}', "[]", "x")]
+        texts = ["\n".join([f"{m} {p}" + (q and "?" + q)] + [": ".join(x) for x in h]) + (b and "\n\n" + b)
+                 for m, p, q, h, b in cases]
+        script = ("const c = require(process.argv[1]); console.log(JSON.stringify(JSON.parse(require('fs')"
+                  ".readFileSync(0)).map(t => { const {code, out} = c.guarded(c.request(t));"
+                  "return code || [out.headers.map(h => h[1]), out.body]; })))")
+        got = json.loads(subprocess.run(["node", "-e", script, str(REPO / "docs" / "checks.js")], input=json.dumps(texts),
+                                        capture_output=True, text=True, check=True).stdout)
+        expected = []
+        for m, p, q, h, b in cases:
+            try:
+                guard.check_head(m, p, q, h)
+                expected.append([[guard.FIXED_HEADERS[k.lower()] for k, _ in h],
+                                 guard.rebuild_body(p, b.encode(), 1000).decode()])
+            except guard.Refused as refusal:
+                code = str(refusal)
+                expected.append("policy_denied" if code == "route_not_allowed" else code)
+        self.assertEqual(got, expected)
+        self.assertGreater(sum(isinstance(x, list) for x in got), 2)
 
 
 if __name__ == "__main__":

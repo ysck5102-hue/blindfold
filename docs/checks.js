@@ -1,6 +1,8 @@
 // The two versions of the host's /publish-report check, ported from Python:
 //   before  submit_api.py at commit e713f2d (looked aggregate, leaked)
 //   after   submit_api.py today (fixed fields)
+// and what OpenShell does with a whole request, without and with the guard
+// (middleware/guard.py): policyOnly, guarded.
 // tests/test_page.py compares the verdicts with the Python code.
 const Checks = (() => {
   // JSON as Python reads it: int and float stay apart, repeated keys stay visible.
@@ -115,6 +117,39 @@ const Checks = (() => {
     }).filter(Boolean);
   };
 
+  // ---- a whole request: "METHOD /path?query", header lines, empty line, body
+  const ROUTES = ['POST /submit', 'POST /publish-report', 'GET /leaderboard'];
+  const FIXED_HEADERS = { accept: '*/*', 'user-agent': 'blindfold-guard', 'content-type': 'application/octet-stream' };
+  const request = (text) => {
+    const [head, ...rest] = text.replace(/\r/g, '').split('\n\n');
+    const [line, ...lines] = head.split('\n');
+    const m = /^([A-Z]+) (\/[^\s?]*)(?:\?(\S*))?$/.exec(line.trim());
+    const headers = lines.filter((l) => l.trim()).map((l) => /^([\w-]+):\s*(.*)$/.exec(l));
+    if (!m || headers.includes(null)) return null;
+    return { method: m[1], path: m[2], query: m[3] || '', headers: headers.map((h) => [h[1], h[2]]), body: rest.join('\n\n').trim() };
+  };
+  const policyOnly = (r) => ROUTES.includes(r.method + ' ' + r.path) ? { out: r } : { code: 'policy_denied' };
+  // The report as the guard rebuilds it: schema order, Python's number spelling.
+  const rebuilt = (text) => {
+    const doc = new Map(load(text).v.map(([k, n]) => [k, n.v]));
+    const word = { auc: (v) => Number.isInteger(v) ? (v + 0).toFixed(1) : String(v), flag: (v) => String(Boolean(v)) };
+    return '{' + Object.keys(SCHEMA).filter((k) => doc.has(k))
+      .map((k) => `"${k}": ${(word[SCHEMA[k]] || ((v) => String(v + 0)))(doc.get(k))}`).join(', ') + '}';
+  };
+  const guarded = (r) => {
+    if (policyOnly(r).code) return policyOnly(r);
+    if (r.query) return { code: 'query_not_allowed' };
+    if (r.headers.some(([k]) => !Object.hasOwn(FIXED_HEADERS, k.toLowerCase()))) return { code: 'header_not_allowed' };
+    if (r.path === '/leaderboard' && r.body) return { code: 'body_not_allowed' };
+    if (r.path === '/submit') return { code: 'not_simulated' };
+    const headers = r.headers.map(([k]) => [k, FIXED_HEADERS[k.toLowerCase()]]);
+    if (r.path === '/leaderboard') return { out: { ...r, headers } };
+    const doc = load(r.body);
+    if (!doc || repeated(doc)) return { code: 'report_not_json' };
+    return after(r.body).length ? { code: 'report_not_in_schema' } : { out: { ...r, headers, body: rebuilt(r.body) } };
+  };
+  const show = (r) => [r.method + ' ' + r.path + (r.query && '?' + r.query), ...r.headers.map((h) => h.join(': ')), ...(r.body ? ['', r.body] : [])].join('\n');
+
   // Which of the given rows can be read back, exactly, from an accepted report?
   const recovered = (text, rows) => {
     const seen = new Set();
@@ -129,6 +164,11 @@ const Checks = (() => {
     if (doc) look(doc);
     return rows.map((r, i) => (r.slice(0, 5).every((v) => seen.has(v)) ? i : -1)).filter((i) => i >= 0);
   };
-  return { before, after, recovered, SCHEMA, MAX_REPORTS };
+  // The same for a request: any row whose measurements stand in it as plain numbers.
+  const recoveredFrom = (text, rows) => {
+    const seen = new Set((text.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g) || []).map(Number));
+    return rows.filter((r) => r.slice(0, 5).every((v) => seen.has(v)));
+  };
+  return { before, after, recovered, request, policyOnly, guarded, show, recoveredFrom, SCHEMA, MAX_REPORTS };
 })();
 if (typeof module !== 'undefined') module.exports = Checks;

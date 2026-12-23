@@ -45,7 +45,7 @@ OpenShell has a place for this check: [supervisor middleware](https://docs.nvidi
 
 With the guard switched off, OpenShell refused our honest requests too: it fails closed.
 
-**[Try to get the data out yourself](https://ysck5102-hue.github.io/blindfold/#try).** Type a report in your browser and both server checks judge it. Nothing to install.
+**[Try to get the data out yourself](https://ysck5102-hue.github.io/blindfold/#try).** Hide rows in a report, [in the address or in a header](https://ysck5102-hue.github.io/blindfold/#guard), and see which check stops them. It is a simulation in your browser; nothing to install.
 
 What is left in the reports is about **54 bytes per run**, roughly one row, if every allowed value is abused as a code. The predictions [carry more](#what-this-does-not-claim).
 
@@ -201,7 +201,7 @@ python3 evaluator.py out/predictions.csv private/holdout_labels.csv
 python3 -m unittest discover -s tests
 ```
 
-With OpenClaw, OpenShell and Docker, start with `bash install-homepc.sh`; the [README](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell) has the remaining steps, and how to [use your own data](https://github.com/ysck5102-hue/blindfold#with-your-own-data). The 158 tests include the bulk-leak attack, the guard and the policy proofs.
+With OpenClaw, OpenShell and Docker, start with `bash install-homepc.sh`; the [README](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell) has the remaining steps, and how to [use your own data](https://github.com/ysck5102-hue/blindfold#with-your-own-data). The 159 tests include the bulk-leak attack, the guard and the policy proofs.
 
 ## Agent Session
 

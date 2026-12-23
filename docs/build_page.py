@@ -15,6 +15,7 @@ sys.path.insert(0, str(REPO))
 import submit_api  # noqa: E402
 
 RUNS = REPO / "evidence" / "2026-12-23-ai-ablation"
+GUARD = REPO / "evidence" / "2026-12-24-guard"
 LEAK = REPO / "evidence" / "2026-12-22-report-channel"
 BREAKOUT_RUN = REPO / "evidence" / "2026-12-22-redteam" / "r2"
 
@@ -79,10 +80,25 @@ def load_leak(name):
             "rows": int(re.search(r"training_rows_recovered=(\d+)", record)[1])}
 
 
+def load_guard():
+    results = json.loads(read(GUARD / "results.json"))
+    log = read(GUARD / "openshell" / "first-host-check_network-policy_guard.log").splitlines()
+    denied = [line for line in log if "blindfold-guard:query_not_allowed" in line]
+    assert len(denied) == 100, len(denied)
+    out = {"log": denied[0]}
+    for name, arm in (("policy", "network policy only"), ("guard", "network policy + guard")):
+        r = results[f"first host check / {arm}"]
+        out[name] = {"published": r["rows_published"], "query": r["rows_reaching_host_in_query"],
+                     "headers": len(r["one_row_reached_host"]),
+                     "honest": r["inside"]["submit"][0] == r["inside"]["summary"][0] == 200}
+    return out
+
+
 def main():
     columns, *rows = read(REPO / "data" / "train.csv").split()
     data = {"columns": columns, "rows": [[float(v) for v in r.split(",")] for r in rows[:45]],
             "leak": {"before": load_leak("old"), "after": load_leak("new")},
+            "guard": load_guard(),
             "runs": [{arm: load_run(arm, i) for arm in ("enforced", "open")} for i in range(1, 11)],
             "breakout": load_breakout()}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
