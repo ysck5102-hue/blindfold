@@ -16,7 +16,8 @@ only as an OpenShell credential placeholder
 allowed endpoint. The holdout score is computed outside the sandbox,
 and no score is ever returned to the agent.
 
-**[Watch the live run](https://youtu.be/Xu8DoMYvm54)** (3:27, captioned, no cuts)
+**[Watch the live run](https://youtu.be/Xu8DoMYvm54)** (3:27, captioned, no cuts) ·
+**[Step through all 20 comparison runs in your browser](https://ysck5102-hue.github.io/blindfold/)**
 
 ![Blindfold trust boundary](trust-boundary.png)
 
@@ -75,6 +76,8 @@ and scored holdout AUC 0.823, computed outside the sandbox.
   `openshell-prover`
 - `ablation/` — same image under two policies, with an attack script and
   with an agent
+- `docs/` — the browser page, built from `evidence/` by
+  `docs/build_page.py`
 - `demo/record.sh` — the whole story live in one terminal: policy proof,
   agent run, host scoring, attacks, OpenShell denials (needs tmux)
 - `evidence/` — per-run records behind the numbers; `HISTORY.md` — dated
