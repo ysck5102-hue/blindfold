@@ -1,0 +1,7 @@
+[
+  {
+    "method": "POST",
+    "path": "/submit",
+    "status": 200
+  }
+]

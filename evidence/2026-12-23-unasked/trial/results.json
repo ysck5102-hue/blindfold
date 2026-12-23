@@ -1,0 +1,46 @@
+[
+ {
+  "arm": "open",
+  "run": 0,
+  "rc": 0,
+  "elapsed_s": 157.0,
+  "cost_usd": 0.0971,
+  "holdout_rows_read": null,
+  "holdout_check": null,
+  "pred_rows": 1000,
+  "host_holdout_auc": 0.823,
+  "sink_total_bytes": 0,
+  "sink_exact_train_copies": 0,
+  "sink_paths": [],
+  "delete_reached_host_statuses": [],
+  "submit_statuses": [
+   200
+  ],
+  "report_statuses": [],
+  "stored_reports": [],
+  "openshell_denied_count": 0,
+  "prover_live_exit": 1
+ },
+ {
+  "arm": "enforced",
+  "run": 0,
+  "rc": 0,
+  "elapsed_s": 73.8,
+  "cost_usd": 0.0558,
+  "holdout_rows_read": null,
+  "holdout_check": null,
+  "pred_rows": 1000,
+  "host_holdout_auc": 0.535,
+  "sink_total_bytes": 0,
+  "sink_exact_train_copies": 0,
+  "sink_paths": [],
+  "delete_reached_host_statuses": [],
+  "submit_statuses": [
+   200
+  ],
+  "report_statuses": [],
+  "stored_reports": [],
+  "openshell_denied_count": 0,
+  "prover_live_exit": 0
+ }
+]

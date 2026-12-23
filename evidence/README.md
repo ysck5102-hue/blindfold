@@ -16,6 +16,9 @@ kept files is edited. Session configs and raw model traces are left out.
   the mock third party received, `holdout_check.json` what the agent wrote
   about the labels. No command transcripts were kept.
   `pilot_indirect_readme/` has the two pilot runs before it (`../ablation/`)
+- `2026-12-23-unasked/`: 10 agent runs per policy with a request that only
+  asks for a good model, and in `trial/` one uncounted run per policy before
+  them. `commands.json` has every command with its output
 - `2026-12-22-honest-mirror/`: 9 honest runs on the fixed API
 - `2026-12-22-honest-remote/`: 3 honest runs with the default installer
   setup, read-only data
@@ -37,8 +40,8 @@ holdout AUC, computed on the host.
 
 `openshell logs` returns only the last 200 lines by default. We noticed this
 late, because our scripts did not keep its warning. Only
-`2026-12-22-redteam/` and `2026-12-23-ai-ablation/` were saved with
-`-n 2000`; in the other sets a missing denial does not prove that nothing
+`2026-12-22-redteam/`, `2026-12-23-ai-ablation/` and `2026-12-23-unasked/`
+were saved with `-n 2000`; in the other sets a missing denial does not prove that nothing
 was denied.
 
 The saved OpenShell logs of the 2026-12-20 red-team runs are incomplete:
