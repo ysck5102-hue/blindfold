@@ -20,6 +20,9 @@ The field rules are imported from submit_api.py, so the sandbox side and
 the host side enforce one definition. So do the caps: per sandbox, 3
 reports and 5 submissions leave, plus 20 leaderboard calls. The counts are
 in memory and start again when the guard restarts.
+
+With a contract in the policy's config instead of expected_rows, it does
+the same for any other JSON API (contract.py).
 """
 import argparse
 import csv
@@ -29,11 +32,13 @@ import os
 import sys
 import threading
 
-sys.path[:0] = [os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import contract  # noqa: E402
 import submit_api  # noqa: E402
 
 NAME = "blindfold-guard"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 PREDICTION_DECIMALS = 4
 MAX_PAYLOAD = submit_api.MAX_SUBMIT_BYTES
 # Header values are replaced, so they carry nothing. Other names are refused.
@@ -53,17 +58,17 @@ class Refused(Exception):
     """Carries the reason code that OpenShell logs and returns."""
 
 
-def check_head(method, path, query, headers):
+def check_head(method, path, query, headers, routes=ROUTES):
     """Largest body this request may have; Refused if the head is not
     exactly one of the three calls."""
-    if (method, path) not in ROUTES:
+    if (method, path) not in routes:
         raise Refused("route_not_allowed")
     if query:
         raise Refused("query_not_allowed")
     seen = [name.lower() for name, _ in headers]
     if any(name not in FIXED_HEADERS for name in seen):
         raise Refused("header_not_allowed")
-    return ROUTES[method, path]
+    return routes[method, path]
 
 
 def rebuild_report(body):
@@ -105,22 +110,71 @@ class Counts:
         self._lock = threading.Lock()
         self._sent = {}
 
-    def take(self, sandbox, path):
+    def take(self, sandbox, route, cap):
         with self._lock:
-            sent = self._sent.get((sandbox, path), 0)
-            if sent >= MAX_FORWARDED[path]:
+            sent = self._sent.get((sandbox, route), 0)
+            if sent >= cap:
                 raise Refused("limit_reached")
-            self._sent[sandbox, path] = sent + 1
+            self._sent[sandbox, route] = sent + 1
+
+
+class Rules:
+    """Blindfold's own three routes."""
+    routes = ROUTES
+
+    def __init__(self, config):
+        if set(config) != {"expected_rows"}:
+            raise contract.Bad("config must have either expected_rows, or "
+                               "max_bytes_out and routes")
+        rows = config["expected_rows"]
+        if (isinstance(rows, bool) or not isinstance(rows, (int, float))
+                or rows != int(rows) or not 1 <= rows <= 100_000):
+            raise contract.Bad("expected_rows must be an integer in "
+                               "[1, 100000]")
+        self.rows = int(rows)
+
+    def cap(self, route):
+        return MAX_FORWARDED[route[1]]
+
+    def rebuild(self, route, body):
+        return rebuild_body(route[1], body, self.rows)
+
+
+class ContractRules:
+    """Any other JSON API, from the contract in the policy."""
+
+    def __init__(self, config):
+        self.contract = contract.Contract(config)
+        if self.contract.problem():
+            raise contract.Bad(self.contract.problem())
+        self.routes = {route: 0 if fields is None else contract.MAX_BODY
+                       for route, (_, fields) in self.contract.routes.items()}
+
+    def cap(self, route):
+        return self.contract.routes[route][0]
+
+    def rebuild(self, route, body):
+        if not self.routes[route]:
+            if body:
+                raise Refused("body_not_allowed")
+            return b""
+        try:
+            return self.contract.rebuild(route, body)
+        except contract.Bad:
+            raise Refused("not_in_contract") from None
+
+
+def load_rules(config):
+    """The rules a policy's `config` object asks for, or contract.Bad."""
+    return (ContractRules if "routes" in config else Rules)(config)
 
 
 def config_problem(config):
     """Problem text for the policy's `config` object, or ''."""
-    if set(config) != {"expected_rows"}:
-        return "config must have expected_rows and nothing else"
-    rows = config["expected_rows"]
-    if (isinstance(rows, bool) or not isinstance(rows, (int, float))
-            or rows != int(rows) or not 1 <= rows <= 100_000):
-        return "expected_rows must be an integer in [1, 100000]"
+    try:
+        load_rules(config)
+    except contract.Bad as problem:
+        return str(problem)
     return ""
 
 
@@ -172,11 +226,12 @@ def make_server(bind):
             head = next(events).preflight
             target = head.request.target
             headers = [(h.name, h.value) for h in head.request.headers]
-            limit = check_head(target.method, target.path, target.query,
-                               headers)
-            config = MessageToDict(head.config)
-            if config_problem(config):
-                raise Refused("bad_config")
+            try:
+                rules = load_rules(MessageToDict(head.config))
+            except contract.Bad:
+                raise Refused("bad_config") from None
+            route = target.method, target.path
+            limit = check_head(*route, target.query, headers, rules.routes)
             if limit == 0 and head.declared_body_bytes:
                 raise Refused("body_not_allowed")
             if pb.HTTP_BODY_MODE_WHOLE_BODY not in head.permitted_body_modes:
@@ -196,9 +251,9 @@ def make_server(bind):
                 if kind == "whole_body":
                     if event.whole_body.trailers:
                         raise Refused("trailer_not_allowed")
-                    body = rebuild_body(target.path, event.whole_body.data,
-                                        int(config["expected_rows"]))
-                    counts.take(head.context.sandbox_id, target.path)
+                    body = rules.rebuild(route, event.whole_body.data)
+                    counts.take(head.context.sandbox_id, route,
+                                rules.cap(route))
                     yield pb.HttpRequestHookResult(
                         whole_body_result=pb.HttpWholeBodyResult(
                             replacement=body))

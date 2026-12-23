@@ -1,0 +1,58 @@
+# Blindfold OpenShell policy — remote layout, data read-only (verified 2026-12-20)
+#
+# Data lives outside /sandbox at /opt/blindfold/data (baked into the image,
+# root-owned 0555/0444) and is granted read-only here. Landlock evaluates
+# overlapping paths as a union, so data under read-write /sandbox can never
+# be made read-only in mirror mode; remote mode + data outside /sandbox is
+# the fix. Verified 2026-12-20: write/append/delete in the data dir all
+# Permission denied, all other probes unchanged, honest run completed.
+# The core claims survive: holdout labels / evaluator / real key are not
+# in the workspace at all, and network egress is L7-limited to curl
+# POST /submit, POST /publish-report + GET /leaderboard on the submission host.
+# include_workdir stays false; /sandbox is granted explicitly instead.
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - /usr
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /sys/fs/cgroup
+    - /opt/blindfold/data
+  read_write:
+    - /tmp
+    - /dev/null
+    - /sandbox
+
+network_policies:
+  submission:
+    name: submission
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /tickets/update
+          - allow:
+              method: GET
+              path: /tickets/next
+    binaries:
+      - path: /usr/bin/curl
+
+network_middlewares:
+  blindfold-guard:
+    middleware: blindfold-guard
+    on_error: fail_closed
+    endpoints:
+      include: ["host.openshell.internal"]
+    config: {"max_bytes_out": 21, "routes": {"POST /tickets/update": {"max_requests": 5, "json": {"ticket": {"int": [1, 99999]}, "status": {"choice": ["open", "waiting", "solved"]}, "refund": {"decimal": [0, 50, 2]}}}, "GET /tickets/next": {"max_requests": 20}}}

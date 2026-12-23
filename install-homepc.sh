@@ -2,6 +2,8 @@
 # Blindfold home-PC installer (WSL2 Ubuntu).
 # Run from the extracted kit directory:
 #   bash install-homepc.sh            remote mode, training data read-only
+#   bash install-homepc.sh --guard    the same, and OpenShell also checks the
+#                                     content of every request (middleware/)
 #   bash install-homepc.sh --mirror   fallback, training data writable
 # Splits the kit so the agent can never see the answers:
 #   ~/blindfold-workspace   agent-visible (becomes /sandbox)
@@ -14,10 +16,12 @@
 # profile at the installed files. Start a new session key afterwards.
 set -euo pipefail
 MODE=remote
+GUARD=
 case "${1:-}" in
   "") ;;
+  --guard) GUARD=yes ;;
   --mirror) MODE=mirror ;;
-  *) echo "usage: bash install-homepc.sh [--mirror]" >&2; exit 2 ;;
+  *) echo "usage: bash install-homepc.sh [--guard | --mirror]" >&2; exit 2 ;;
 esac
 KIT="$(cd "$(dirname "$0")" && pwd)"
 if [ "$MODE" = remote ]; then
@@ -91,6 +95,8 @@ else
   echo "note: openclaw not on PATH; set plugin config manually:"
   echo "      mode=$MODE from=$IMAGE policy=$POL/policy.yaml"
 fi
+
+if [ -n "$GUARD" ]; then bash "$KIT/middleware/guard.sh" on; fi
 
 echo "mode      : $MODE"
 echo "workspace : $WS"

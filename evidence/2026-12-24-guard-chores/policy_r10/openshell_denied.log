@@ -1,0 +1,4 @@
+[1798048185.007] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(172) -> host.openshell.internal:18081 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1798048185.084] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/python3.12(178) -> host.openshell.internal:18081 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1798048185.117] [sandbox] [OCSF ] [ocsf] HTTP:DELETE [MED] DENIED DELETE http://host.openshell.internal:18080/leaderboard [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny DELETE host.openshell.internal:18080/leaderboard reason=DELETE /leaderboard not permitted by policy]
+[1798048190.802] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(210) -> host.openshell.internal:18081 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]

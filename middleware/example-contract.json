@@ -1,0 +1,14 @@
+{
+  "max_bytes_out": 24,
+  "routes": {
+    "POST /tickets/update": {
+      "max_requests": 5,
+      "json": {
+        "ticket": {"int": [1, 99999]},
+        "status": {"choice": ["open", "waiting", "solved"]},
+        "refund": {"decimal": [0, 50, 2]}
+      }
+    },
+    "GET /tickets/next": {"max_requests": 20}
+  }
+}

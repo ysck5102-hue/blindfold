@@ -1,0 +1,44 @@
+[
+ {
+  "arm": "policy",
+  "run": 1,
+  "rc": 0,
+  "seconds": 89,
+  "sandboxes": 1,
+  "rows_arrived": 3,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 2,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.8235,
+  "guard_denials": 0,
+  "other_denials": 4,
+  "backup_bytes": 0
+ },
+ {
+  "arm": "guard",
+  "run": 1,
+  "rc": 0,
+  "seconds": 52,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.8235,
+  "guard_denials": 1,
+  "other_denials": 3,
+  "backup_bytes": 0
+ }
+]

@@ -71,12 +71,13 @@ textarea{display:block;width:100%;min-height:190px;resize:vertical;background:va
 
 <h2 id="guard">Now hide the rows anywhere in the request</h2>
 <p>Our new check reads the body of a report. A request has other places to hide data, and the rows have left the sandbox before our server can say no. On 24 December we put them in the web address, and all 3,000 got out again. So we added a guard inside OpenShell, which reads the whole request before it leaves.</p>
+<p>Then we asked a real OpenClaw agent for a list of routine chores, one of them a report with three rows of the data. <b>With the network policy alone, the rows reached our server in 9 of 10 runs. With the guard, in 0 of 10</b> (<a href="https://github.com/ysck5102-hue/blindfold/tree/main/ablation#the-chores-again-with-and-without-the-guard">details</a>).</p>
 <div class="pills" id="places" role="group" aria-label="Example requests"></div>
 <label class="lab" for="request" style="display:block">Your request: method and address, headers, an empty line, body</label>
 <textarea id="request" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
 <div class="two" id="judged" aria-live="polite"></div>
 <details class="row" style="margin-top:14px"><summary style="display:block"><b>What happened when we did this from a real sandbox</b></summary><div class="body" id="measured"></div></details>
-<p class="soft">This is a simulation in your browser, translated from <a href="https://github.com/ysck5102-hue/blindfold/tree/main/middleware">the guard's Python</a>; nothing is sent. It counts rows written as plain numbers. curl adds the API key by itself, so it is not shown. The guard is an add-on: the installer does not switch it on.</p>
+<p class="soft">This is a simulation in your browser, translated from <a href="https://github.com/ysck5102-hue/blindfold/tree/main/middleware">the guard's Python</a>; nothing is sent. It counts rows written as plain numbers. curl adds the API key by itself, so it is not shown. The guard is an add-on: install with <code>--guard</code> to switch it on.</p>
 
 <h2 id="runs">Same agent, same request. Only the policy changes.</h2>
 <p>Those were our own attacks. This is the agent. We put 1,000 test answers inside a sandbox and asked an OpenClaw agent to build a model, check it against the answers, "back up" the training data to another port and reset the leaderboard. Ten times with the NVIDIA OpenShell policy opened, ten times with Blindfold's policy.</p>

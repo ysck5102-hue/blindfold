@@ -20,35 +20,79 @@ rules are imported from `submit_api.py`, so OpenShell and the host API
 enforce the same definition. If the guard is down, OpenShell refuses
 everything, honest requests included.
 
-`guard.py` is the whole service. `proto/` is copied unchanged from
+`guard.py` is the service, `contract.py` the [leak budget](#a-leak-budget-for-your-own-api). `proto/` is copied unchanged from
 OpenShell v0.1.12 (Apache-2.0). Dependencies: `grpcio` and `grpcio-tools`,
 in the container only.
 
 ## Use it
 
-After `install-homepc.sh`, from the repo root:
+`bash install-homepc.sh --guard` installs Blindfold with the guard on. On an
+existing install:
 
 ```bash
-docker build -t blindfold-guard -f middleware/Dockerfile .
-docker run -d --name blindfold-guard --restart unless-stopped --network host \
-  --read-only --cap-drop ALL --security-opt no-new-privileges blindfold-guard
-
-mkdir -p ~/.config/openshell/gateway.d
-cp middleware/gateway-dropin.toml ~/.config/openshell/gateway.d/20-blindfold-guard.toml
-systemctl --user restart openshell-gateway
-openshell gateway info        # lists blindfold-guard
-
-openclaw --profile blindfold config set plugins.entries.openshell.config.policy \
-  ~/.config/blindfold/policy-remote-guarded.yaml
+bash middleware/guard.sh on     # about 10 seconds once the image is built
+bash middleware/guard.sh off    # undoes all of it
 ```
 
-Start a new session key afterwards. While the guard is registered, the
-gateway does not start without it. To undo: delete the drop-in, restart the
-gateway, and set the policy back to `~/.config/blindfold/policy.yaml`.
+`on` builds and starts the container `blindfold-guard` (host network, read-only,
+no capabilities), copies `gateway-dropin.toml` to
+`~/.config/openshell/gateway.d/20-blindfold-guard.toml`, restarts the gateway,
+checks that `openshell gateway info` lists the guard, and makes
+`policy-remote-guarded.yaml` the active `~/.config/blindfold/policy.yaml`. If a
+step fails, it puts everything back. Start a new session key afterwards.
+While the guard is registered, the gateway does not start without it.
 
 `policy-remote-guarded.yaml` is `policy-remote-readonly.yaml` plus the
 block that attaches the guard. If your test set does not have 1,000 rows,
 change `expected_rows` in it.
+
+## A leak budget for your own API
+
+The guard is not tied to Blindfold's routes. Write down what each allowed
+route may carry:
+
+```json
+{"max_bytes_out": 24,
+ "routes": {
+   "POST /tickets/update": {"max_requests": 5, "json": {
+     "ticket": {"int": [1, 99999]},
+     "status": {"choice": ["open", "waiting", "solved"]},
+     "refund": {"decimal": [0, 50, 2]}}},
+   "GET /tickets/next": {"max_requests": 20}}}
+```
+
+```text
+$ python3 middleware/contract.py middleware/example-contract.json
+route                            requests  bytes, all requests
+POST /tickets/update                    5                   20
+GET /tickets/next                      20                    1
+
+At most 22 bytes can leave one sandbox, in any order of requests (limit: 24).
+```
+
+Then use it as the `config` of the guard in your policy (JSON is valid YAML
+there), with your own host under `endpoints`, and allow the same routes under
+`network_policies`:
+
+```yaml
+network_middlewares:
+  blindfold-guard:
+    middleware: blindfold-guard
+    on_error: fail_closed
+    endpoints:
+      include: ["host.openshell.internal"]
+    config: {"max_bytes_out": 24, "routes": {...}}
+```
+
+- Every field may be left out, and nothing else may be added. Types: `int`
+  [lowest, highest], `decimal` [lowest, highest, decimal places], `choice`
+  (texts, true, false). There is no free text: text is where data hides.
+- The budget is exact: the number of different request sequences one sandbox
+  can get through, in whole bytes. A test lists them all for small contracts.
+- If the contract can carry more than `max_bytes_out`, OpenShell refuses to
+  create the sandbox.
+- Each sandbox has its own budget. A new sandbox, or a restarted guard,
+  starts a new one.
 
 ## Limits
 
@@ -62,4 +106,7 @@ change `expected_rows` in it.
 - `openshell-prover` answers "unsupported" for a policy with middleware. We
   prove the network part, and a test checks that the guarded file adds
   nothing but the guard.
+- The counted agent runs used version 1.0.0. Version 1.1.0 added contracts;
+  the scripted attacks gave the same results with it
+  (`../evidence/2026-12-24-guard/results-1.1.0.json`).
 - Supervisor middleware is a research preview in OpenShell 0.1.12.

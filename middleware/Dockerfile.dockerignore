@@ -1,4 +1,5 @@
 *
 !submit_api.py
+!middleware/contract.py
 !middleware/guard.py
 !middleware/proto/*.proto

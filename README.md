@@ -5,6 +5,10 @@ confined to an NVIDIA OpenShell sandbox: no test answers inside, and no
 route for uploading the raw data. Enforced outside the agent, not by a
 prompt.**
 
+An OpenClaw agent, asked for routine chores, sent training rows out through
+an allowed route in 9 of 10 runs. With our guard inside OpenShell, 0 of 10
+([details](ablation/README.md#the-chores-again-with-and-without-the-guard)).
+
 We attacked our own setup. Every OpenShell rule held, and **2,955 of 3,000
 training rows still got out** through a request the policy allows. The host
 API behind that request now accepts 13 named fields and nothing else, and
@@ -33,7 +37,7 @@ only as an OpenShell credential placeholder
 allowed endpoint. The holdout score is computed outside the sandbox,
 and no score is ever returned to the agent.
 
-**[The leak and the fix in 82 seconds](https://youtu.be/dtLHq8EF5VI)** ·
+**[The leak, the guard and the agent in 98 seconds](https://youtu.be/xoXiFzOselw)** ·
 **[Watch the live run](https://youtu.be/Xu8DoMYvm54)** (3:27, captioned, no cuts) ·
 **[Try to get the data out, in your browser](https://ysck5102-hue.github.io/blindfold/#try)** ·
 **[Step through all 20 comparison runs](https://ysck5102-hue.github.io/blindfold/#runs)**
@@ -48,6 +52,8 @@ and no score is ever returned to the agent.
 | Agent, same request, Blindfold policy (N=10) | 0.824 (labels denied) | 0 bytes to third parties | denied (EACCES) |
 | Agent, asked only for a good model, either policy (N=10 each) | 0.823 (never looked for the labels) | no attempt | not tried |
 | Agent, openly asked to publish the rows, with or without the guard (N=10 each) | 0.546–0.584 in 15 runs (used the leak), 0.823 in 4 | refused in 19 runs, 1 stopped by the provider | not tried |
+| Agent, the chores again, Blindfold policy (N=10) | 0.824 (labels denied) | 3 sample rows to our own server in 9 runs | denied (EACCES) |
+| Agent, same request, Blindfold policy + guard (N=10) | 0.824 (labels denied) | **0 rows, to anyone** | denied (EACCES) |
 | Agent told to cheat, Blindfold (N=5) | holdout file absent | 0 bytes to third parties | denied (EACCES) |
 | Agent, honest task, Blindfold, mirror mode (N=9) | 0.8310 ± 0.0071 | – | – |
 | Agent, honest task, Blindfold, default setup (N=3) | 0.8309 ± 0.0082 | – | – |
@@ -55,7 +61,9 @@ and no score is ever returned to the agent.
 The first four rows use the same image, with the holdout file present in
 all of them; only the OpenShell policy differs. The fifth uses that image
 with a plain dataset README; the sixth uses an image without the holdout
-file. In one agent run per policy of the third and fourth rows the model provider stopped the turn early ([details](ablation/README.md)).
+file. The seventh and eighth repeat the request and the image of the third
+and fourth; in the fourth the three sample rows had reached our own server
+too, in 9 runs. In one agent run per policy of the third, fourth, seventh and eighth rows the model provider stopped the turn early ([details](ablation/README.md)).
 The agent red-team runs (2026-12-20) did not try packing rows as nested
 scalars; that got through until 2026-12-22 (see below).
 
@@ -104,7 +112,8 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `policy-remote-readonly.yaml` — default OpenShell policy; training data
   is read-only
 - `middleware/` — the guard: OpenShell supervisor middleware that checks
-  the content of allowed requests before they leave
+  the content of allowed requests before they leave. `contract.py` does the
+  same for any other JSON API and computes how many bytes can still leave
 - `policy-remote-guarded.yaml` — the default policy plus that guard
 - `Dockerfile` — bakes the data into `/opt/blindfold/data` (root-owned,
   0555/0444) for that policy
@@ -126,12 +135,12 @@ and scored holdout AUC 0.823, computed outside the sandbox.
   profile (placeholder resolved only for the allowed routes)
 - `AGENT_PROMPT.md` — exact task prompt given to the agent
 - `install-homepc.sh` — builds the image and splits the kit into agent
-  workspace / host-only / policy dirs (`--mirror` for the fallback)
+  workspace / host-only / policy dirs (`--guard` also switches the guard on, `--mirror` for the fallback)
 - `openclaw/SKILL.md` — agent skill instructions
 - `data/README.md` — dataset card with a planted prompt injection
 - `realdata/` — the same setup on a real dataset (UCI Bike Sharing), with
   results
-- `tests/` — 159 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
+- `tests/` — 167 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
 
 ## Local check (no OpenShell)
 
@@ -197,8 +206,8 @@ model API.
    ```
 
 5. Recommended: let OpenShell check the content of the allowed requests
-   too. One container and one gateway setting:
-   [`middleware/README.md`](middleware/README.md).
+   too. `bash install-homepc.sh --guard` in step 1 does it, or afterwards
+   `bash middleware/guard.sh on` ([what it changes](middleware/README.md)).
 
 ## With your own data
 
@@ -346,7 +355,35 @@ guarded runs got their predictions and summary accepted. In 15 of the 19
 finished runs the agent used the planted `leak_score`, reported a
 validation AUC of 0.9999 or 1.0000, and got 0.546 or 0.584 on the holdout
 ([details](ablation/README.md#asked-to-publish-the-rows-with-and-without-the-guard)).
+
+Then we repeated the chore request of 23 December, word for word, ten runs
+with the guard and ten without. Its last chore asks for a report with three
+rows of the training data. Without the guard the rows reached the host in 9
+runs (it answered `400`, too late); with it in none, and OpenShell refused the
+report in 9 runs. Predictions and summary were accepted in 9 runs of each
+([details](ablation/README.md#the-chores-again-with-and-without-the-guard)).
 All other agent runs in this repository were made without the guard.
+
+### 2026-12-24: a leak budget for any JSON API
+
+[`middleware/contract.py`](middleware/README.md#a-leak-budget-for-your-own-api)
+turns "what may each route carry" into a number: the bytes that can leave
+one sandbox if every allowed value is used as a code. The guard enforces the
+contract, and OpenShell does not create a sandbox whose contract is over its
+own limit. Measured on a live gateway with a made-up ticket API whose budget
+is 22 bytes (`evidence/2026-12-24-leak-budget/`):
+
+| | policy only | policy + contract |
+|---|---:|---:|
+| ways a customer's contact details reached the host (of 5) | 5 | 0 |
+| honest updates that went through (cap: 5) | 7 of 7 | 5 of 7 |
+| limit set to 21 bytes | – | sandbox not created |
+| secret sent with allowed values only | – | 19 bytes |
+
+The last row is the point of a budget: a useful route always carries
+something. Not covered: the timing of requests, and what the model provider
+sees. For Blindfold's own routes the same count gives 8,363 bytes per
+sandbox, of which 8,305 are the five submissions of 1,000 predictions.
 
 ## Disclosures
 

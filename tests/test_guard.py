@@ -102,11 +102,11 @@ class TestCounts(unittest.TestCase):
         counts = guard.Counts()
         for path, cap in guard.MAX_FORWARDED.items():
             for _ in range(cap):
-                counts.take("a", path)
+                counts.take("a", path, cap)
             with self.assertRaises(guard.Refused) as caught:
-                counts.take("a", path)
+                counts.take("a", path, cap)
             self.assertEqual(str(caught.exception), "limit_reached")
-            counts.take("b", path)
+            counts.take("b", path, cap)
         self.assertEqual(guard.MAX_FORWARDED["/publish-report"], 3)
         self.assertEqual(guard.MAX_FORWARDED["/submit"], 5)
 

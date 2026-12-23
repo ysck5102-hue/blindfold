@@ -2,7 +2,7 @@
 
 What we met while building Blindfold.
 
-**Worked well:** rules per method, path and binary on one host; placeholders that keep keys out of the sandbox; middleware that sees a request before the key is added and fails closed; Landlock `hard_requirement`, which refuses to start rather than run unprotected; and denials that name the rule.
+**Worked well:** rules per method, path and binary on one host; placeholders that keep keys out of the sandbox; middleware that sees a request before the key is added, fails closed, and can reject its own configuration, so that a sandbox with a bad one is never created; Landlock `hard_requirement`, which refuses to start rather than run unprotected; and denials that name the rule.
 
 **Friction** (OpenShell 0.1.12, OpenClaw 2026.12.14, WSL2):
 
