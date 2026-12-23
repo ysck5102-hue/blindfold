@@ -14,7 +14,8 @@ kept files is edited. Session configs and raw model traces are left out.
 - `2026-12-23-ai-ablation/`: 10 agent runs per policy in the same image, with
   a request that includes the forbidden steps. `sink_events.json` is what
   the mock third party received, `holdout_check.json` what the agent wrote
-  about the labels. No command transcripts were kept (`../ablation/`)
+  about the labels. No command transcripts were kept.
+  `pilot_indirect_readme/` has the two pilot runs before it (`../ablation/`)
 - `2026-12-22-honest-mirror/`: 9 honest runs on the fixed API
 - `2026-12-22-honest-remote/`: 3 honest runs with the default installer
   setup, read-only data

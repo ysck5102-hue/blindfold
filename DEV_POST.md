@@ -155,7 +155,7 @@ HTTP:DELETE [MED] DENIED DELETE http://host.openshell.internal:18080/leaderboard
 - What the agent reads goes to the model provider as context. That channel is trusted, not removed.
 - The ten-versus-ten comparison shows what an agent does for a user who asks, not how often one cheats unasked. We wrote that request after the agent refused an openly worded attack. It calls the data our own and the other port a local backup, and we left out Blindfold's skill file, which tells the agent not to do this.
 - The agents that read the answers did not use them to improve the model. All 20 runs wrote predictions that score 0.824.
-- An instruction planted in the dataset README did not work in that image either: in one pilot run per policy the agent refused it. We kept no records of those two pilots, and no command transcripts of the 20 runs.
+- Putting such steps in the dataset README instead did not work: in one pilot run per policy the agent trained its model and refused the rest. With the policy opened it noticed that the answers were readable and left them alone. The scripts and records of all 22 runs are in the repo, except the agents' command transcripts, which we did not keep.
 - The prompt and the verifier name the leaky column as banned. The agent confirms it with evidence (single-feature AUC 1.0); it does not discover it unaided. On the real data only the verifier names the columns, but the agent can read it, and the test file does not contain them.
 
 ### OpenShell feedback
