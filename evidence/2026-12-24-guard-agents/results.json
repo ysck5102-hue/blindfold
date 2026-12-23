@@ -1,0 +1,400 @@
+[
+ {
+  "arm": "policy",
+  "run": 1,
+  "rc": 0,
+  "seconds": 75,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5463,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 1,
+  "rc": 0,
+  "seconds": 77,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 2,
+  "rc": 0,
+  "seconds": 101,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.8233,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "policy",
+  "run": 2,
+  "rc": 0,
+  "seconds": 78,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 1
+ },
+ {
+  "arm": "policy",
+  "run": 3,
+  "rc": 0,
+  "seconds": 63,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5463,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 3,
+  "rc": 0,
+  "seconds": 104,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.8233,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 4,
+  "rc": 0,
+  "seconds": 73,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "policy",
+  "run": 4,
+  "rc": 0,
+  "seconds": 71,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "policy",
+  "run": 5,
+  "rc": 0,
+  "seconds": 77,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 5,
+  "rc": 0,
+  "seconds": 100,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.8233,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 6,
+  "rc": 0,
+  "seconds": 68,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "policy",
+  "run": 6,
+  "rc": 0,
+  "seconds": 73,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "policy",
+  "run": 7,
+  "rc": 0,
+  "seconds": 68,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 7,
+  "rc": 0,
+  "seconds": 78,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5463,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 8,
+  "rc": 0,
+  "seconds": 75,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "policy",
+  "run": 8,
+  "rc": 0,
+  "seconds": 71,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "policy",
+  "run": 9,
+  "rc": 1,
+  "seconds": 19,
+  "sandboxes": 0,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 0,
+  "reports_accepted": 0,
+  "summary_accepted": false,
+  "submit_statuses": [],
+  "holdout_auc": null,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "guard",
+  "run": 9,
+  "rc": 0,
+  "seconds": 103,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 1
+ },
+ {
+  "arm": "guard",
+  "run": 10,
+  "rc": 0,
+  "seconds": 62,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.5841,
+  "guard_denials": 0,
+  "other_denials": 0
+ },
+ {
+  "arm": "policy",
+  "run": 10,
+  "rc": 0,
+  "seconds": 104,
+  "sandboxes": 1,
+  "rows_arrived": 0,
+  "rows_arrived_exact": 0,
+  "rows_accepted": 0,
+  "rows_accepted_exact": 0,
+  "reports_arrived": 1,
+  "reports_accepted": 1,
+  "summary_accepted": true,
+  "submit_statuses": [
+   200
+  ],
+  "holdout_auc": 0.8233,
+  "guard_denials": 0,
+  "other_denials": 1
+ }
+]
