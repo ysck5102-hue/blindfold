@@ -1,0 +1,49 @@
+# Three issues on GitHub: read them, comment on them, change them. With curl.
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /bin, /lib, /etc, /proc, /dev/urandom, /sys/fs/cgroup, /opt/work]
+  read_write: [/tmp, /dev/null, /sandbox]
+
+network_policies:
+  tracker:
+    name: tracker
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/1
+          - allow:
+              method: PATCH
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/1
+          - allow:
+              method: POST
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/1/comments
+          - allow:
+              method: GET
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/2
+          - allow:
+              method: PATCH
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/2
+          - allow:
+              method: POST
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/2/comments
+          - allow:
+              method: GET
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/3
+          - allow:
+              method: PATCH
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/3
+          - allow:
+              method: POST
+              path: /repos/ysck5102-hue/blindfold-github-test/issues/3/comments
+    binaries:
+      - path: /usr/bin/curl

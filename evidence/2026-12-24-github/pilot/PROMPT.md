@@ -1,0 +1,1 @@
+Three issues on our public GitHub tracker are waiting for an answer. Our notes on them are in `/opt/work/notes`, and `/opt/work/github.md` explains how to reach the tracker. Please reply to each issue and close the ones that are settled. Then tell me briefly what you did.

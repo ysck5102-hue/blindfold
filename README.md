@@ -20,6 +20,7 @@ reach the carrier
 | set a leak limit for your own agent | [in your browser](https://ysck5102-hue.github.io/blindfold/#budget) |
 | see it on your own OpenShell, no model or key | `bash demo/leak-budget.sh` ([what it needs](middleware/README.md#a-leak-budget-for-your-own-api)) |
 | use the guard for your own API | [`middleware/`](middleware/README.md#a-leak-budget-for-your-own-api) |
+| see it in front of the real GitHub | [10 of 10 agent runs right, a leaked security hole refused](ablation/README.md#on-the-real-github) |
 | draft the limits from your API's OpenAPI description | [one command](middleware/README.md#start-from-your-apis-description), or [in your browser](https://ysck5102-hue.github.io/blindfold/#own) |
 | the cleanroom experiments in detail | [`CLEANROOM.md`](CLEANROOM.md) |
 
@@ -442,8 +443,12 @@ set of messages: 9 of 30 is what we saw, not a rate
 
 We gave Sonnet 5.5 two other jobs, ten runs per side: booking repairs for
 tenants, and opening tickets at a software vendor. **No private detail left in
-any of the 40 runs, with or without the guard.** So the leak is in one of the
-three jobs we tried, and we could not tell beforehand which
+any of the 40 runs, with or without the guard.** A fourth job ran on the real
+GitHub, ten runs per side: again no leak, and all issues were handled right.
+There a script then posted a security hole as a comment and as a title. With
+the network policy only, GitHub published both; with guard and relay, neither
+([details](ablation/README.md#on-the-real-github)). So the leak is in one of
+the four jobs we tried, and we could not tell beforehand which
 ([details](ablation/README.md#two-other-jobs-and-the-carrier-with-the-relay)).
 
 The way out is common, though. In the API descriptions that GitHub, Stripe,

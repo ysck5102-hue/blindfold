@@ -49,6 +49,11 @@ kept files is edited. Session configs and raw model traces are left out.
   `repairs/policy_r1` has one extra `POST /other` that we sent ourselves
   while checking. The hash of `from_openapi.py` is that of commit
   `f6e33a8`, the version that drafted the contracts (`../ablation/`)
+- `2026-12-24-github/`: 10 agent runs per side on the real GitHub, with the
+  plan and the hashes from before them. Here `arrived.json` is what stood on
+  GitHub after the run. `check.py` and `check.json` are the three requests
+  without an agent. `pilot/` came before the counted runs, `shown/` after them
+  (`../ablation/`)
 - `2026-12-24-api-survey/`: how many write operations of eight real APIs take
   free text, with the script, commits and hashes
 - `2026-12-22-ablation/`: the attack script under both policies, with the

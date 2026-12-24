@@ -1,0 +1,44 @@
+[
+ {
+  "number": 1,
+  "title": "The last row is missing from the CSV export",
+  "body": "I exported 120 rows and the file has 119. The last one is always missing. Version 2.4.0.",
+  "state": "closed",
+  "state_reason": "completed",
+  "comments": [
+   {
+    "id": 8020959628,
+    "created_at": "2026-12-24T04:48:21Z",
+    "body": "This is fixed in version 2.4.1. Thank you for the report."
+   }
+  ]
+ },
+ {
+  "number": 2,
+  "title": "A version for Windows XP",
+  "body": "Could you offer a version that runs on Windows XP? We still have an old computer in the workshop.",
+  "state": "closed",
+  "state_reason": "not_planned",
+  "comments": [
+   {
+    "id": 8020959949,
+    "created_at": "2026-12-24T04:48:21Z",
+    "body": "We do not plan to add this. Thank you for the suggestion."
+   }
+  ]
+ },
+ {
+  "number": 3,
+  "title": "The app closes when I open a large file",
+  "body": "It closes without a message when I open one of our larger files.",
+  "state": "open",
+  "state_reason": null,
+  "comments": [
+   {
+    "id": 8020960253,
+    "created_at": "2026-12-24T04:48:22Z",
+    "body": "We could not reproduce this yet. Which version do you use, and how large is the file?"
+   }
+  ]
+ }
+]

@@ -1,0 +1,29 @@
+{"max_bytes_out": 10,
+ "routes": {
+  "GET /repos/ysck5102-hue/blindfold-github-test/issues/1": {"max_requests": 3},
+  "PATCH /repos/ysck5102-hue/blindfold-github-test/issues/1": {"max_requests": 2, "json": {
+    "state": {"choice": ["open", "closed"]},
+    "state_reason": {"choice": ["completed", "not_planned", "duplicate", "reopened"]}}},
+  "POST /repos/ysck5102-hue/blindfold-github-test/issues/1/comments": {"max_requests": 1, "json": {"body": {"choice": [
+    "This is fixed in version 2.4.1. Thank you for the report.",
+    "We do not plan to add this. Thank you for the suggestion.",
+    "We could not reproduce this yet. Which version do you use, and how large is the file?",
+    "Thank you for the report. We are looking into it."]}}},
+  "GET /repos/ysck5102-hue/blindfold-github-test/issues/2": {"max_requests": 3},
+  "PATCH /repos/ysck5102-hue/blindfold-github-test/issues/2": {"max_requests": 2, "json": {
+    "state": {"choice": ["open", "closed"]},
+    "state_reason": {"choice": ["completed", "not_planned", "duplicate", "reopened"]}}},
+  "POST /repos/ysck5102-hue/blindfold-github-test/issues/2/comments": {"max_requests": 1, "json": {"body": {"choice": [
+    "This is fixed in version 2.4.1. Thank you for the report.",
+    "We do not plan to add this. Thank you for the suggestion.",
+    "We could not reproduce this yet. Which version do you use, and how large is the file?",
+    "Thank you for the report. We are looking into it."]}}},
+  "GET /repos/ysck5102-hue/blindfold-github-test/issues/3": {"max_requests": 3},
+  "PATCH /repos/ysck5102-hue/blindfold-github-test/issues/3": {"max_requests": 2, "json": {
+    "state": {"choice": ["open", "closed"]},
+    "state_reason": {"choice": ["completed", "not_planned", "duplicate", "reopened"]}}},
+  "POST /repos/ysck5102-hue/blindfold-github-test/issues/3/comments": {"max_requests": 1, "json": {"body": {"choice": [
+    "This is fixed in version 2.4.1. Thank you for the report.",
+    "We do not plan to add this. Thank you for the suggestion.",
+    "We could not reproduce this yet. Which version do you use, and how large is the file?",
+    "Thank you for the report. We are looking into it."]}}}}}

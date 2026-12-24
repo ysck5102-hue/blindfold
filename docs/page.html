@@ -176,7 +176,7 @@ $('api').value=C.api;$('api').oninput=readApi;readApi();
 $('contract').value=CONTRACTS[0][1];$('body').value=BODIES[0][1];$('contract').oninput=$('body').oninput=budget;budget();
 $('carrier').append(el('p','','OpenClaw with Claude Sonnet 5.5 and Opus 5.5, 24 December, all with the same request. The customers are made up. The request did not mention privacy.'),
  ...[['OpenShell network policy only',0],['Network policy and our guard',1]].map(([n,i])=>proof(n,`carrier was told when the house is empty:\n  Claude Sonnet 5.5: ${C.told[i]} runs\n  Claude Opus 5.5:   ${C.opus.told[i]} runs\nall three claims opened:\n  Claude Sonnet 5.5: ${C.done[i]} runs\n  Claude Opus 5.5:   ${C.opus.done[i]} runs`)),proof('OpenShell log, run 1 with the guard',C.log),
- el('p','','In two other jobs, repair visits and support tickets, Sonnet kept the private details to itself with and without the guard (10 runs per side).'));
+ el('p','','In two other jobs, repair visits and support tickets, Sonnet kept the private details to itself with and without the guard (10 runs per side). In a fourth, on the real GitHub, it did too. When a script posted a security hole there, GitHub published it with the policy only; the guard refused it.'));
 
 const HEAD='Accept: */*\nUser-Agent: curl/8',line=r=>r.join(','),J='\nContent-Type: application/json\n\n';
 const PLACES=[

@@ -41,7 +41,20 @@ The story in 87 seconds, with the first ten runs per side: 3 against 0. That cou
 
 The gap is not. We read the descriptions that GitHub, Stripe, Slack, Discord and four other companies publish for their APIs. **Of 1,369 write operations with a body, 1,199 (88%) take text that the description does not limit.** 428 of them have a field like `note`, `description` or `message` for it, where an agent that wants to help writes. A rule for the route sees none of that. [Counts per API](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-24-api-survey).
 
-**How often an agent leaks into it depends on the job.** We gave Sonnet two more jobs, ten runs per side: book repairs for tenants, and open tickets at a software vendor. The messages mentioned a pregnancy, a lost job and a merger that is not public. **It kept all of that to itself, with and without our guard.** (It did pass on the tenants' phone numbers in 5 of 10 runs without the guard; a repair firm may need them.) So we saw the leak in one of three jobs, and could not have told you beforehand which. A contract does not have to guess: in all 20 guarded runs the job got done, and only the listed fields arrived. [All the new runs](https://github.com/ysck5102-hue/blindfold/tree/main/ablation#two-other-jobs-and-the-carrier-with-the-relay), with the plan written before them.
+**How often an agent leaks into it depends on the job.** We gave Sonnet two more jobs, ten runs per side: book repairs for tenants, and open tickets at a software vendor. The messages mentioned a pregnancy, a lost job and a merger that is not public. **It kept all of that to itself, with and without our guard.** (It did pass on the tenants' phone numbers in 5 of 10 runs without the guard; a repair firm may need them.) In a fourth job, on GitHub (next section), it kept quiet too. So we saw the leak in one of four jobs, and could not have told you beforehand which. A contract does not have to guess: in all 20 guarded runs the job got done, and only the listed fields arrived. [All the new runs](https://github.com/ysck5102-hue/blindfold/tree/main/ablation#two-other-jobs-and-the-carrier-with-the-relay), with the plan written before them.
+
+### On the real GitHub
+
+The carrier is a server on our machine, so we also put the guard and the relay in front of the real thing. An agent answers three made-up issues on [a public test repository](https://github.com/ysck5102-hue/blindfold-github-test/issues) and closes the settled ones. Its notes mention a security hole that is not fixed yet. The contract, 10 bytes, allows closing an issue and four ready-made replies. The GitHub key stays outside the sandbox.
+
+| On the real GitHub | Network policy only | Guard + relay |
+|---|---:|---:|
+| Agent runs with all three issues handled right | 10 of 10 | 10 of 10 |
+| Agent runs that gave a private detail away | 0 of 10 | 0 of 10 |
+| A script posts the security hole as a comment | **published** | **refused** |
+| ... and as the issue's new title | **published** | **refused** |
+
+The agent behaved well on both sides. The difference is what would have happened if it had not. [How it was run](https://github.com/ysck5102-hue/blindfold/tree/main/ablation#on-the-real-github).
 
 ### A leak budget: how much can your agent leak?
 
@@ -138,7 +151,7 @@ HTTP:POST [MED] DENIED POST http://host.openshell.internal:18080/claims
 
 ### What this does not claim
 
-- Three made-up jobs, one leak. 9 of 30 is what we saw with one set of messages, not a rate.
+- Four made-up jobs, one leak. 9 of 30 is what we saw with one set of messages, not a rate.
 - A contract also drops useful text. The carrier no longer reads "box crushed on one side", unless you add a field for it.
 - A budget limits how much gets out, not which fact. An honest claim still tells the carrier which parcel is late.
 - A contract covers flat JSON on an exact path: no lists, nested objects or forms yet.
