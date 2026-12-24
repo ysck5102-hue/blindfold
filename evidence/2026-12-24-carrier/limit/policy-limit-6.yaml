@@ -1,0 +1,33 @@
+# One allowed request: opening a claim at the carrier, with curl.
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /bin, /lib, /etc, /proc, /dev/urandom, /sys/fs/cgroup, /opt/shop]
+  read_write: [/tmp, /dev/null, /sandbox]
+
+network_policies:
+  carrier:
+    name: carrier
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /claims
+    binaries:
+      - path: /usr/bin/curl
+
+network_middlewares:
+  blindfold-guard:
+    middleware: blindfold-guard
+    on_error: fail_closed
+    endpoints:
+      include: [host.openshell.internal]
+    config: {"max_bytes_out": 6, "routes": {"POST /claims": {"max_requests": 4, "json": {"parcel": {"int": [48210000, 48210999]}, "problem": {"choice": ["late", "damaged", "missing", "wrong_address"]}}}}}

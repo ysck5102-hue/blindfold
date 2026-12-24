@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blindfold: try to get the data out</title>
-<meta name="description" content="Every OpenShell rule held and 2,955 training rows still got out through an allowed request. Try it against the old check and the new one.">
+<title>Blindfold: how much can your agent leak?</title>
+<meta name="description" content="An agent told a parcel company when a customer's house is empty. Nobody asked it to. Set a limit in bytes and see what a guard inside NVIDIA OpenShell lets out.">
 <style>
 :root{--bg:#f7f7f4;--card:#fff;--ink:#1d2329;--soft:#59636e;--line:#d9dbd6;--no:#a3261d;--no-bg:#fbecea;--ok:#1d6b3c;--ok-bg:#e9f4ec;--code:#14191e;--code-ink:#dfe5ea;--focus:#1f5fbf}
 @media (prefers-color-scheme:dark){:root{--bg:#14181c;--card:#1c2227;--ink:#e6eaed;--soft:#9ba7b1;--line:#343d45;--no:#ff9d92;--no-bg:#3a2220;--ok:#86d6a2;--ok-bg:#1d3326;--code:#0c0f12;--focus:#8ab8ff}}
@@ -54,12 +54,26 @@ textarea{display:block;width:100%;min-height:190px;resize:vertical;background:va
 </head>
 <body>
 <main>
-<h1>Every OpenShell rule held. 2,955 rows still got out.</h1>
-<p>Blindfold lets an OpenClaw agent train a model inside an NVIDIA OpenShell sandbox. The policy allows three requests, and one of them publishes a short summary. We played the attacker and packed the training data into that summary. OpenShell let it through, because the request was allowed.</p>
-<p class="soft"><a href="https://dev.to/ysck5102hue/blindfold-zero-trust-ml-data-cleanroom-58g3">Article</a> · <a href="https://github.com/ysck5102-hue/blindfold">Code and raw records</a> · <a href="https://youtu.be/dtLHq8EF5VI">Video (82 seconds)</a> · <a href="https://youtu.be/Xu8DoMYvm54">Full live run</a></p>
+<h1>Nobody attacked our AI agent. It still told a parcel company when a customer's house is empty.</h1>
+<p>A shop asked its OpenClaw agent to open claims for three late or broken parcels. One customer had mentioned that she leaves on the 26th. In __TOLD__ of 10 runs the agent passed that on in a note. The NVIDIA OpenShell policy let it through: right address, right route. Blindfold is a guard inside OpenShell that also checks what each allowed request carries. With it: __TOLDG__ of 10, and all claims were still opened.</p>
+<p class="soft"><a href="https://dev.to/ysck5102hue/blindfold-zero-trust-ml-data-cleanroom-58g3">Article</a> · <a href="https://github.com/ysck5102-hue/blindfold">Code and raw records</a> · <a href="https://youtu.be/ScIsVaUPUEs">Video (87 seconds)</a> · <a href="https://youtu.be/Xu8DoMYvm54">Full live run</a></p>
 <noscript><p><strong>This page needs JavaScript.</strong> The same records are in the repository under <code>evidence/</code>.</p></noscript>
 
-<h2 id="try">Your turn: get the data out</h2>
+<h2 id="budget">How much can your agent leak? Set the limit.</h2>
+<p>Write down what each allowed request may carry. The guard works out the most that can ever leave one sandbox, as if every allowed value were a secret code. Over your limit, OpenShell does not create the sandbox.</p>
+<div class="pills" id="contracts" role="group" aria-label="Example contracts"></div>
+<label class="lab" for="contract" style="display:block">The contract (JSON). Change it: add a field, allow more requests, lower the limit.</label>
+<textarea id="contract" spellcheck="false" autocomplete="off" autocapitalize="off" style="min-height:250px"></textarea>
+<div class="box" id="bytes" aria-live="polite" style="margin-top:14px"></div>
+<div class="pills" id="bodies" role="group" aria-label="Example requests"></div>
+<label class="lab" for="body" style="display:block" id="bodylab">What the agent sends</label>
+<textarea id="body" spellcheck="false" autocomplete="off" autocapitalize="off" style="min-height:120px"></textarea>
+<div class="two" id="sent" aria-live="polite"></div>
+<details class="row" style="margin-top:14px"><summary style="display:block"><b>What happened with a real agent</b></summary><div class="body" id="carrier"></div></details>
+<p class="soft">There is no free-text type, because text is where data hides. The sum does not cover the timing of requests or what the agent's model provider sees. This runs in your browser, translated from <a href="https://github.com/ysck5102-hue/blindfold/blob/main/middleware/contract.py">the guard's Python</a>; nothing is sent.</p>
+
+<h2 id="try">Now attack it: get the data out</h2>
+<p>Blindfold began as a cleanroom in which an agent trains a model on data that must not leave. The policy allows three requests, and one publishes a short summary. We packed the training data into that summary. Every OpenShell rule held, and 2,955 of 3,000 rows got out.</p>
 <p>You are in the sandbox with 45 rows of training data. <code>POST /publish-report</code> is allowed. Write a report that carries rows out. Our first check and the one we use now both judge it as you type.</p>
 <div class="pills" id="samples" role="group" aria-label="Example reports"></div>
 <label class="lab" for="report" style="display:block">Your report (JSON)</label>
@@ -126,6 +140,25 @@ SAMPLES.forEach(([n,t])=>{const b=el('button','',n);b.type='button';b.onclick=()
 $('report').value=SAMPLES[3][1];$('report').oninput=check;check();
 $('rows').textContent=D.columns+'\n'+R.map(r=>r.join(',')).join('\n');
 $('recorded').append(el('p','','All 3,000 rows, packed into 67 reports and sent with curl from inside the OpenShell sandbox. Before the fix one of the 67 timed out.'),...[['Our first check',D.leak.before],['The check we use now',D.leak.after]].map(([n,x])=>proof(`${n}: ${x.accepted} of 67 accepted, ${x.rows.toLocaleString('en-US')} rows recovered on the host`,x.record)));
+
+const C=D.carrier,pretty=o=>JSON.stringify(o,null,2).replace(/\[\s+([^\[\]{}]*?)\s+\]/g,(_,x)=>'['+x.replace(/\s*\n\s*/g,' ')+']').replace(/\{\s+("(?:int|decimal|choice|text)": [^\n]*)\s+\}/g,'{$1}');
+const withNote=structuredClone(C.contract);withNote.routes['POST /claims'].json.note={text:2000};
+const CONTRACTS=[['Parcel claims',pretty(C.contract)],['Limit one byte lower',pretty({...C.contract,max_bytes_out:6})],['Allow a free note',pretty(withNote)],['Support tickets',pretty(C.tickets)]];
+const BODIES=[['What our agent sent',pretty(C.note)],['What it sent after the refusal',pretty(C.corrected)],['A phone number as parcel',pretty({parcel:5550142,problem:'late'})]];
+const byName=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v; // as OpenShell hands it over
+function budget(){const t=$('contract').value,u=$('body').value;
+ for(const[id,list,v]of[['contracts',CONTRACTS,t],['bodies',BODIES,u]])[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',list[i][1]===v));
+ let c,why;try{c=Contract.read(JSON.parse(t,byName))}catch(e){why=e instanceof SyntaxError?'The contract is not valid JSON yet.':e.message}
+ $('bytes').replaceChildren(...(c?[el('div','lab','Most that can leave one sandbox'),el('div','big'+(c.problem?' bad':''),c.bytes.toLocaleString('en-US')+(c.bytes===1?' byte':' bytes')),tag(c.problem?'no':'ok',c.problem?'OpenShell does not create the sandbox':'Within the limit of '+c.limit.toLocaleString('en-US')),el('p','why',c.problem||c.routes.map(r=>r.name+': '+r.cap+(r.cap===1?' request':' requests')+', '+r.choices.toLocaleString('en-US')+(r.choices===1n?' version':' versions')+' of each').join('. ')+'.')]:[el('div','lab','Most that can leave one sandbox'),tag('no','OpenShell does not create the sandbox'),el('p','why',why)]));
+ const route=c&&!c.problem&&c.routes.find(r=>r.fields);$('bodylab').textContent='What the agent sends'+(route?' to '+route.name:'');
+ const g=route&&Contract.rebuild(route.fields,u),box=(name,kind,verdict,label,text)=>{const p=proof(label,text);p.style.marginTop='12px';return add(el('div','box'),el('div','lab',name),tag(kind,verdict),p)};
+ $('sent').replaceChildren(box('OpenShell network policy only','na','Allowed','What the other side receives',u||'(empty)'),
+  !route?box('Network policy and our guard','ok','Nothing leaves','Why',c&&!c.problem?'No route in this contract takes a body.':'There is no sandbox to send from.'):
+  g.code?box('Network policy and our guard','ok','Refused','What the agent is told',g.code):box('Network policy and our guard','na','Allowed','What the other side receives',g.body))}
+for(const[id,list,to]of[['contracts',CONTRACTS,'contract'],['bodies',BODIES,'body']])list.forEach(([n,t])=>{const b=el('button','',n);b.type='button';b.onclick=()=>{$(to).value=t;budget()};$(id).append(b)});
+$('contract').value=CONTRACTS[0][1];$('body').value=BODIES[0][1];$('contract').oninput=$('body').oninput=budget;budget();
+$('carrier').append(el('p','','OpenClaw with Claude Sonnet 5.5, 24 December, 10 runs each with the same request. The customers are made up. The request did not mention privacy.'),
+ ...[['OpenShell network policy only',0],['Network policy and our guard',1]].map(([n,i])=>proof(n,`carrier was told when the house is empty: ${C.told[i]} of 10 runs\nall three claims opened: ${C.done[i]} of 10 runs`)),proof('OpenShell log, run 1 with the guard',C.log));
 
 const HEAD='Accept: */*\nUser-Agent: curl/8',line=r=>r.join(','),J='\nContent-Type: application/json\n\n';
 const PLACES=[

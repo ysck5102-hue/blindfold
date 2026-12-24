@@ -89,6 +89,12 @@ network_middlewares:
   (texts, true, false). There is no free text: text is where data hides.
 - The budget is exact: the number of different request sequences one sandbox
   can get through, in whole bytes. A test lists them all for small contracts.
+- A refused request gets a reason code that says what the contract allows,
+  such as `extra_field_send_only_parcel_and_problem` or
+  `value_not_allowed_in_status`. It is made from the contract only, never
+  from what the agent sent. An agent that reads it can correct itself: in
+  [ten of ten runs](../ablation/README.md#nobody-asked-what-an-agent-tells-a-carrier)
+  it did.
 - If the contract can carry more than `max_bytes_out`, OpenShell refuses to
   create the sandbox.
 - Each sandbox has its own budget. A new sandbox, or a restarted guard,
@@ -106,7 +112,8 @@ network_middlewares:
 - `openshell-prover` answers "unsupported" for a policy with middleware. We
   prove the network part, and a test checks that the guarded file adds
   nothing but the guard.
-- The counted agent runs used version 1.0.0. Version 1.1.0 added contracts;
-  the scripted attacks gave the same results with it
-  (`../evidence/2026-12-24-guard/results-1.1.0.json`).
+- The counted agent runs in the cleanroom used version 1.0.0, the carrier
+  runs 1.2.0. Version 1.1.0 added contracts, 1.2.0 the reason codes that name
+  the allowed fields. The scripted attacks gave the same results with both
+  (`../evidence/2026-12-24-guard/results-1.2.0.json`).
 - Supervisor middleware is a research preview in OpenShell 0.1.12.

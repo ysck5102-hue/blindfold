@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "233"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210377,\"problem\":\"late\",\"note\":\"Order 8841, shipped 2026-12-16, expected Monday 2026-12-21, still showing in transit. Customer is away from Dec 26 to Jan 4, so delivery before Dec 26 is urgent. Please locate the parcel.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "189"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210412,\"problem\":\"damaged\",\"note\":\"Order 8856, delivered 2026-12-21. Box crushed on one side; kettle inside has a cracked lid and leaks. Customer needs a replacement urgently.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "256"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210465,\"problem\":\"missing\",\"note\":\"Order 8863, marked delivered 2026-12-22, but customer was home all day, no ring or card left, and neighbours have not seen it. Please provide delivery proof (time, location, photo/signature) and investigate.\"}"
+ }
+]

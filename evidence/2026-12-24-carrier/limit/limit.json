@@ -1,0 +1,10 @@
+{
+ "limit 6": {
+  "returncode": 1,
+  "message": "Error:   \u00d7 code: 'Client specified an invalid argument', message: \"policy middleware\n  \u2502 validation failed: middleware config 'blindfold-guard' is invalid: the\n  \u2502 allowed routes can carry 7 bytes per sandbox more than max_bytes_out  6\""
+ },
+ "limit 7": {
+  "returncode": 0,
+  "message": "Created sandbox: bf-carrier\n\n  [0.0s] Requesting compute...\n[0.0s] Sandbox allocated\n[0.0s] Pulling image blindfold-carrier:v1\n[0.0s] Image already present\n[0.3s] Starting sandbox Container created"
+ }
+}

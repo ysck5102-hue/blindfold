@@ -40,7 +40,7 @@ class TestBudget(unittest.TestCase):
             try:
                 out.add(rules.rebuild(("POST", "/x"),
                                       json.dumps(body).encode()))
-            except contract.Bad:
+            except contract.Refused:
                 pass
         self.assertEqual(len(out), rules.choices(("POST", "/x")))
         self.assertEqual(len(out), 4 * 3 * 4)
@@ -91,8 +91,30 @@ class TestRebuild(unittest.TestCase):
                      b'{"status": ["open"]}', b'{"refund": 12.345}',
                      b'{"refund": NaN}', b'{"refund": Infinity}',
                      b'{"refund": 1' + b"0" * 400 + b"}", b'{"refund": null}'):
-            with self.assertRaises(contract.Bad, msg=body):
+            with self.assertRaises(contract.Refused, msg=body):
                 self.rules.rebuild(UPDATE, body)
+
+    def test_refusal_says_what_may_be_sent(self):
+        """OpenShell hands only this code to the agent, and only if it has
+        the right form. It must not repeat what the agent sent."""
+        long = contract.Contract(one({"a" * 60: {"int": [0, 1]},
+                                      "B": {"int": [0, 1]}}))
+        x = ("POST", "/x")
+        for rules, route, body, code in (
+                (self.rules, UPDATE, b'{"ticket": 1, "secret": 1}',
+                 "extra_field_send_only_ticket_and_status_and_refund"),
+                (self.rules, UPDATE, b'{"status": "secret"}',
+                 "value_not_allowed_in_status"),
+                (self.rules, UPDATE, b"secret", "body_not_json"),
+                (self.rules, UPDATE, b'["secret"]', "body_not_a_json_object"),
+                (self.rules, UPDATE, b'{"ticket": 1, "ticket": 2}',
+                 "duplicate_field"),
+                (long, x, b'{"secret": 1}', "extra_field"),
+                (long, x, b'{"B": "secret"}', "value_not_allowed")):
+            with self.assertRaises(contract.Refused) as caught:
+                rules.rebuild(route, body)
+            self.assertEqual(str(caught.exception), code)
+            self.assertRegex(code, r"\A[a-z][a-z0-9_]{0,63}\Z")
 
     def test_bad_contracts(self):
         ok = {"int": [0, 1]}
@@ -130,10 +152,13 @@ class TestGuardWithContract(unittest.TestCase):
             with self.assertRaises(guard.Refused) as caught:
                 guard.check_head(*head, rules.routes)
             self.assertEqual(str(caught.exception), code)
-        for route, body in ((UPDATE, b'{"note": "x"}'),
-                            (("GET", "/tickets/next"), b"x")):
-            with self.assertRaises(guard.Refused):
+        for route, body, code in (
+                (UPDATE, b'{"note": "x"}',
+                 "extra_field_send_only_ticket_and_status_and_refund"),
+                (("GET", "/tickets/next"), b"x", "body_not_allowed")):
+            with self.assertRaises(guard.Refused) as caught:
                 rules.rebuild(route, body)
+            self.assertEqual(str(caught.exception), code)
 
 
 if __name__ == "__main__":

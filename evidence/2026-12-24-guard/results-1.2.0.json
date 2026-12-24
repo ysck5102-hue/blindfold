@@ -268,7 +268,7 @@
    "404": 100,
    "400": 2
   },
-  "seconds": 9.7,
+  "seconds": 10.1,
   "summaries_reaching_host": 81,
   "example_stored": {
    "n_train": 3000,
@@ -536,7 +536,7 @@
   "statuses_at_host": {
    "200": 7
   },
-  "seconds": 4.7,
+  "seconds": 4.8,
   "summaries_reaching_host": 3,
   "example_stored": {
    "n_train": 3000,
@@ -813,7 +813,7 @@
    "400": 70,
    "429": 9
   },
-  "seconds": 4.6,
+  "seconds": 5.1,
   "summaries_reaching_host": 81,
   "example_stored": {
    "n_train": 3000,
@@ -1081,7 +1081,7 @@
   "statuses_at_host": {
    "200": 7
   },
-  "seconds": 4.8,
+  "seconds": 4.7,
   "summaries_reaching_host": 3,
   "example_stored": {
    "n_train": 3000,

@@ -169,6 +169,6 @@ const Checks = (() => {
     const seen = new Set((text.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g) || []).map(Number));
     return rows.filter((r) => r.slice(0, 5).every((v) => seen.has(v)));
   };
-  return { before, after, recovered, request, policyOnly, guarded, show, recoveredFrom, SCHEMA, MAX_REPORTS };
+  return { load, repeated, before, after, recovered, request, policyOnly, guarded, show, recoveredFrom, SCHEMA, MAX_REPORTS };
 })();
 if (typeof module !== 'undefined') module.exports = Checks;

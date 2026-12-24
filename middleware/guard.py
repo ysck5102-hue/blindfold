@@ -38,7 +38,7 @@ import contract  # noqa: E402
 import submit_api  # noqa: E402
 
 NAME = "blindfold-guard"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 PREDICTION_DECIMALS = 4
 MAX_PAYLOAD = submit_api.MAX_SUBMIT_BYTES
 # Header values are replaced, so they carry nothing. Other names are refused.
@@ -160,8 +160,8 @@ class ContractRules:
             return b""
         try:
             return self.contract.rebuild(route, body)
-        except contract.Bad:
-            raise Refused("not_in_contract") from None
+        except contract.Refused as problem:
+            raise Refused(str(problem)) from None
 
 
 def load_rules(config):

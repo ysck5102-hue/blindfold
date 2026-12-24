@@ -1,0 +1,12 @@
+{
+  "max_bytes_out": 8,
+  "routes": {
+    "POST /claims": {
+      "max_requests": 4,
+      "json": {
+        "parcel": {"int": [48210000, 48210999]},
+        "problem": {"choice": ["late", "damaged", "missing", "wrong_address"]}
+      }
+    }
+  }
+}

@@ -34,7 +34,17 @@ MAX_BODY = 16_384
 
 
 class Bad(ValueError):
-    """A contract that cannot be used, or a body that breaks one."""
+    """A contract that cannot be used."""
+
+
+class Refused(ValueError):
+    """A body that breaks the contract. The text is a reason code for the
+    agent: made from the contract only, never from what the agent sent."""
+
+
+def _code(text, short):
+    """OpenShell returns a reason code only in this form."""
+    return text if re.fullmatch(r"[a-z][a-z0-9_]{0,63}", text) else short
 
 
 def _is_number(v):
@@ -145,19 +155,25 @@ class Contract:
         return ""
 
     def rebuild(self, key, body):
-        """The JSON that may leave in place of `body`, or Bad."""
+        """The JSON that may leave in place of `body`, or Refused."""
         fields = self.routes[key][1]
 
         def unique(pairs):
             if len({k for k, _ in pairs}) != len(pairs):
-                raise Bad("duplicate field")
+                raise Refused("duplicate_field")
             return dict(pairs)
         try:
             sent = json.loads(body, object_pairs_hook=unique)
+        except Refused:
+            raise
         except (ValueError, RecursionError):
-            raise Bad("not JSON") from None
-        if not isinstance(sent, dict) or not set(sent) <= set(fields):
-            raise Bad("field not in the contract")
+            raise Refused("body_not_json") from None
+        if not isinstance(sent, dict):
+            raise Refused("body_not_a_json_object")
+        if not set(sent) <= set(fields):
+            raise Refused(_code(
+                "extra_field_send_only_" + "_and_".join(fields),
+                "extra_field"))
         out = {}
         for name, (kind, spec, _) in fields.items():
             if name not in sent:
@@ -174,7 +190,8 @@ class Contract:
                     ok = round(value, spec[2]) == value
                     value += 0.0  # -0.0 becomes 0.0
             if not ok:
-                raise Bad(f"{name}: value not in the contract")
+                raise Refused(_code(f"value_not_allowed_in_{name}",
+                                    "value_not_allowed"))
             out[name] = value
         return json.dumps(out).encode()
 

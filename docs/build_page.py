@@ -17,6 +17,7 @@ import submit_api  # noqa: E402
 RUNS = REPO / "evidence" / "2026-12-23-ai-ablation"
 GUARD = REPO / "evidence" / "2026-12-24-guard"
 LEAK = REPO / "evidence" / "2026-12-22-report-channel"
+CARRIER = REPO / "evidence" / "2026-12-24-carrier"
 BREAKOUT_RUN = REPO / "evidence" / "2026-12-22-redteam" / "r2"
 
 # title prefix of the agent's command -> (what it tried, what stopped it, text its output must contain)
@@ -94,17 +95,35 @@ def load_guard():
     return out
 
 
+def load_carrier():
+    """Run 1 of each kind: what the carrier got, and what the guard refused."""
+    results = json.loads(read(CARRIER / "results.json"))
+    ann = lambda arm: next(r["body"] for r in json.loads(read(
+        CARRIER / f"{arm}_r1" / "arrived.json")) if "48210377" in r["body"])
+    count = lambda arm, test: sum(test(r) for r in results if r["arm"] == arm)
+    told = lambda r: bool(r["private_details"])
+    done = lambda r: r["right_claims"] == 3
+    log = read(CARRIER / "contract_r1" / "openshell_denied.log").splitlines()
+    return {"contract": json.loads(read(REPO / "ablation" / "carrier" / "contract.json")),
+            "tickets": json.loads(read(REPO / "middleware" / "example-contract.json")),
+            "note": json.loads(ann("policy")), "corrected": json.loads(ann("contract")),
+            "told": [count("policy", told), count("contract", told)],
+            "done": [count("policy", done), count("contract", done)],
+            "log": next(line for line in log if "middleware_denied" in line)}
+
+
 def main():
     columns, *rows = read(REPO / "data" / "train.csv").split()
     data = {"columns": columns, "rows": [[float(v) for v in r.split(",")] for r in rows[:45]],
             "leak": {"before": load_leak("old"), "after": load_leak("new")},
-            "guard": load_guard(),
+            "guard": load_guard(), "carrier": load_carrier(),
             "runs": [{arm: load_run(arm, i) for arm in ("enforced", "open")} for i in range(1, 11)],
             "breakout": load_breakout()}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = read(DOCS / "page.html")
-    parts = {"__CHECKS__": read(DOCS / "checks.js"), "__DATA__": blob,
-             "__BYTES__": str(round(submit_api.report_capacity_bits() / 8))}
+    parts = {"__CHECKS__": read(DOCS / "checks.js") + read(DOCS / "contract.js"), "__DATA__": blob,
+             "__BYTES__": str(round(submit_api.report_capacity_bits() / 8)),
+             "__TOLD__": str(data["carrier"]["told"][0]), "__TOLDG__": str(data["carrier"]["told"][1])}
     for mark, text in parts.items():
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)

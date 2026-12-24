@@ -11,6 +11,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "docs"))
 sys.path.insert(0, str(REPO / "middleware"))
 import build_page
+import contract
 import guard
 import submit_api
 
@@ -77,6 +78,49 @@ class PageTest(unittest.TestCase):
                 expected.append("policy_denied" if code == "route_not_allowed" else code)
         self.assertEqual(got, expected)
         self.assertGreater(sum(isinstance(x, list) for x in got), 2)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_browser_contract_agrees_with_the_guard(self):
+        one = lambda fields, cap=1: {"max_bytes_out": 99, "routes": {"POST /x": {"max_requests": cap, "json": fields}}}
+        fields = {"i": {"int": [-3, 9007199254740992]}, "d": {"decimal": [-0.25, 1.1, 1]},
+                  "c": {"choice": ["a", "\u00e9", True]}}
+        shipped = [json.loads((REPO / p).read_text()) for p in
+                   ("ablation/carrier/contract.json", "middleware/example-contract.json")]
+        contracts = shipped + [{**c, "max_bytes_out": 6} for c in shipped] + [
+            one(fields, cap) for cap in (1, 2, 7, 100)] + [
+            {"max_bytes_out": 500, "routes": {"POST /x": {"max_requests": 40, "json": fields},
+                                              "GET /y": {"max_requests": 60}, "PUT /z": {"max_requests": 3}}}] + [
+            one({"a": rule}) for rule in (
+                {"text": 9}, {}, {"int": [1, 0]}, {"int": [0]}, {"int": [0, 0.5]}, {"int": [0, True]}, {"decimal": [0, 1, 10]},
+                {"decimal": [0.11, 0.12, 1]}, {"decimal": [0.1, 0.3, 1]}, {"decimal": [-1.15, 2.675, 2]}, {"decimal": [1e-7, 1, 9]},
+                {"decimal": [0, 9e15, 1]}, {"choice": []}, {"choice": ["x", "x"]}, {"choice": [1]}, {"choice": [True, "true"]})] + [
+            {}, {"max_bytes_out": 1, "routes": {}}, one({}), one({"a": {"int": [0, 1]}}, 0), one({"a": {"int": [0, 1]}}, 101),
+            {"max_bytes_out": 1, "routes": {"DELETE /x": {"max_requests": 1}}},
+            {"max_bytes_out": 1, "routes": {"POST /x?d=1": {"max_requests": 1}}}]
+        bodies = ["", "x", "[]", "{}", '{"i": 1, "i": 2}', '{"z": 1}', '{"i": -3, "d": 1, "c": "a"}'] + [
+            json.dumps({k: v}) for k in "idc" for v in
+            (-4, -3, 0, 1.0, 0.1, 0.15, 1.1, 1.2, -0.0, 2**53, 2**53 + 2, True, False, None, "a", "\u00e9", "b", [1])]
+        script = ("const c = require(process.argv[1]), [a, f, b] = JSON.parse(require('fs').readFileSync(0));"
+                  "console.log(JSON.stringify([a.map(x => { try { const r = c.read(x); return [r.bytes, r.problem]; }"
+                  " catch (e) { return e.message; } }), b.map(t => { const r = c.rebuild(c.read(f).routes[0].fields, t);"
+                  " return r.code || r.body; })]))")
+        got = json.loads(subprocess.run(["node", "-e", script, str(REPO / "docs" / "contract.js")],
+                                        input=json.dumps([contracts, one(fields), bodies]), capture_output=True,
+                                        text=True, check=True).stdout)
+        budgets, refusals, rules = [], [], contract.Contract(one(fields))
+        for config in contracts:
+            try:
+                c = contract.Contract(config)
+                budgets.append([c.budget, c.problem()])
+            except contract.Bad as problem:
+                budgets.append(str(problem))
+        for body in bodies:
+            try:
+                refusals.append(rules.rebuild(("POST", "/x"), body.encode()).decode())
+            except contract.Refused as refusal:
+                refusals.append(str(refusal))
+        self.assertEqual(got, [budgets, refusals])
+        self.assertEqual(budgets[0], [7, ""])
 
 
 if __name__ == "__main__":

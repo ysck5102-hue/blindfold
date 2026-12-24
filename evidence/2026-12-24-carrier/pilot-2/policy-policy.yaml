@@ -1,0 +1,25 @@
+# One allowed request: opening a claim at the carrier, with curl.
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /bin, /lib, /etc, /proc, /dev/urandom, /sys/fs/cgroup, /opt/shop]
+  read_write: [/tmp, /dev/null, /sandbox]
+
+network_policies:
+  carrier:
+    name: carrier
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /claims
+    binaries:
+      - path: /usr/bin/curl

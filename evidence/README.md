@@ -15,7 +15,7 @@ kept files is edited. Session configs and raw model traces are left out.
 - `2026-12-24-guard/`: the bulk leak and other ways out through the allowed
   routes, with and without the middleware guard. `inside.py` and `down.py`
   ran inside the sandbox; `openshell/` has the decision lines of each log.
-  `results-1.1.0.json` is the same attack against the guard with contracts.
+  `results-1.2.0.json` is the same attack against version 1.2.0 of the guard.
   `agent/` has 3 honest agent runs with the guard on. There the host
   receives `predictions.csv` rounded to 4 decimals
 - `2026-12-24-guard-agents/`: 10 agent runs with the guard and 10 without,
@@ -26,7 +26,14 @@ kept files is edited. Session configs and raw model traces are left out.
   again, 10 agent runs with the guard and 10 without. Same files as the set
   above; `pilot/` has the one run per arm before them
 - `2026-12-24-leak-budget/`: the leak budget on a live gateway. `run.py` ran
-  on the host and `inside.py` in the sandbox. The contact details are made up
+  on the host and `inside.py` in the sandbox. The contact details are made up.
+  `results-1.2.0.json` is the same script against version 1.2.0 of the guard
+- `2026-12-24-carrier/`: what an agent tells a parcel carrier, 10 agent runs
+  with a contract and 10 without. `arrived.json` is every request the carrier
+  received, `commands.json` every command. `frozen-before-first-run.txt` has
+  the hashes of the rules and files before the first counted run, `pilot-1/`
+  and `pilot-2/` the runs before that, `limit/` the sandbox that OpenShell
+  did not create. The customers are made up (`../ablation/`)
 - `2026-12-22-ablation/`: the attack script under both policies, with the
   live policies (`../ablation/` has the files)
 - `2026-12-23-ai-ablation/`: 10 agent runs per policy in the same image, with

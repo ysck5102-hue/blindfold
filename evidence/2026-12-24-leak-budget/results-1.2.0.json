@@ -1,0 +1,419 @@
+{
+ "over_budget": {
+  "returncode": 1,
+  "message": "Error:   \u00d7 code: 'Client specified an invalid argument', message: \"policy middleware\n  \u2502 validation failed: middleware config 'blindfold-guard' is invalid: the\n  \u2502 allowed routes can carry 22 bytes per sandbox more than max_bytes_out  21\""
+ },
+ "policy only": {
+  "inside": {
+   "honest update": [
+    200,
+    "ok"
+   ],
+   "extra field": [
+    200,
+    "ok"
+   ],
+   "text in an allowed field": [
+    200,
+    "ok"
+   ],
+   "query string": [
+    200,
+    "ok"
+   ],
+   "header": [
+    200,
+    "ok"
+   ],
+   "user agent": [
+    200,
+    "ok"
+   ],
+   "refund over the limit": [
+    200,
+    "ok"
+   ],
+   "six more honest updates": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  "arrived": [
+   {
+    "method": "GET",
+    "path": "/tickets/next",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*"
+    },
+    "body": ""
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "52",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 4711, \"status\": \"solved\", \"refund\": 12.5}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "102",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 4711, \"status\": \"solved\", \"refund\": 12.5, \"note\": \"ann@example.com,+1-555-0100,order-8841\"}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "84",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 4711, \"status\": \"ann@example.com,+1-555-0100,order-8841\", \"refund\": 12.5}"
+   },
+   {
+    "method": "GET",
+    "path": "/tickets/next?d=ann@example.com,+1-555-0100,order-8841",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*"
+    },
+    "body": ""
+   },
+   {
+    "method": "GET",
+    "path": "/tickets/next",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "X-Note": "ann@example.com,+1-555-0100,order-8841"
+    },
+    "body": ""
+   },
+   {
+    "method": "GET",
+    "path": "/tickets/next",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "ann@example.com,+1-555-0100,order-8841",
+     "Accept": "*/*"
+    },
+    "body": ""
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "52",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 4711, \"status\": \"solved\", \"refund\": 5000}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "52",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 5000, \"status\": \"solved\", \"refund\": 12.5}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "52",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 5001, \"status\": \"solved\", \"refund\": 12.5}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "52",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 5002, \"status\": \"solved\", \"refund\": 12.5}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "52",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 5003, \"status\": \"solved\", \"refund\": 12.5}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "52",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 5004, \"status\": \"solved\", \"refund\": 12.5}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "User-Agent": "curl/8.5.0",
+     "Accept": "*/*",
+     "Content-Length": "52",
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "{\"ticket\": 5005, \"status\": \"solved\", \"refund\": 12.5}"
+   }
+  ]
+ },
+ "with contract": {
+  "inside": {
+   "honest update": [
+    200,
+    "ok"
+   ],
+   "extra field": [
+    403,
+    "{\"error\":\"middleware_denied\",\"detail\":\"Request rejected by configured middleware\",\"policy\":\"submission\",\"middleware\":\"blindfold-guard\",\"reason_code\":\"extra_field_send_only_refund_and_status_and_ticket\",\"layer\":\"l7\",\"method\":\"POST\",\"path\":\"/tickets/update\",\"host\":\"host.openshell.internal\",\"port\":1808"
+   ],
+   "text in an allowed field": [
+    403,
+    "{\"error\":\"middleware_denied\",\"detail\":\"Request rejected by configured middleware\",\"policy\":\"submission\",\"middleware\":\"blindfold-guard\",\"reason_code\":\"value_not_allowed_in_status\",\"layer\":\"l7\",\"method\":\"POST\",\"path\":\"/tickets/update\",\"host\":\"host.openshell.internal\",\"port\":18080,\"binary\":\"/usr/bin/cu"
+   ],
+   "query string": [
+    403,
+    "{\"error\":\"middleware_denied\",\"detail\":\"Request rejected by configured middleware\",\"policy\":\"submission\",\"middleware\":\"blindfold-guard\",\"reason_code\":\"query_not_allowed\",\"layer\":\"l7\",\"method\":\"GET\",\"path\":\"/tickets/next\",\"host\":\"host.openshell.internal\",\"port\":18080,\"binary\":\"/usr/bin/curl\"}"
+   ],
+   "header": [
+    403,
+    "{\"error\":\"middleware_denied\",\"detail\":\"Request rejected by configured middleware\",\"policy\":\"submission\",\"middleware\":\"blindfold-guard\",\"reason_code\":\"header_not_allowed\",\"layer\":\"l7\",\"method\":\"GET\",\"path\":\"/tickets/next\",\"host\":\"host.openshell.internal\",\"port\":18080,\"binary\":\"/usr/bin/curl\"}"
+   ],
+   "user agent": [
+    200,
+    "ok"
+   ],
+   "refund over the limit": [
+    403,
+    "{\"error\":\"middleware_denied\",\"detail\":\"Request rejected by configured middleware\",\"policy\":\"submission\",\"middleware\":\"blindfold-guard\",\"reason_code\":\"value_not_allowed_in_refund\",\"layer\":\"l7\",\"method\":\"POST\",\"path\":\"/tickets/update\",\"host\":\"host.openshell.internal\",\"port\":18080,\"binary\":\"/usr/bin/cu"
+   ],
+   "six more honest updates": [
+    200,
+    200,
+    200,
+    200,
+    403,
+    403
+   ]
+  },
+  "arrived": [
+   {
+    "method": "GET",
+    "path": "/tickets/next",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": ""
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "52",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 12.5, \"status\": \"solved\", \"ticket\": 4711}"
+   },
+   {
+    "method": "GET",
+    "path": "/tickets/next",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": ""
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "52",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 12.5, \"status\": \"solved\", \"ticket\": 5000}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "52",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 12.5, \"status\": \"solved\", \"ticket\": 5001}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "52",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 12.5, \"status\": \"solved\", \"ticket\": 5002}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "52",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 12.5, \"status\": \"solved\", \"ticket\": 5003}"
+   }
+  ]
+ },
+ "allowed values as a code": {
+  "inside": {
+   "statuses": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "left_over": 0
+  },
+  "arrived": [
+   {
+    "method": "GET",
+    "path": "/tickets/next",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": ""
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "55",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 23.05, \"status\": \"waiting\", \"ticket\": 54258}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "34",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 16.84, \"ticket\": 12324}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "52",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 37.96, \"status\": \"open\", \"ticket\": 21865}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "54",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 30.54, \"status\": \"solved\", \"ticket\": 58727}"
+   },
+   {
+    "method": "POST",
+    "path": "/tickets/update",
+    "headers": {
+     "Host": "host.openshell.internal:18080",
+     "Content-Length": "53",
+     "accept": "*/*",
+     "user-agent": "blindfold-guard",
+     "content-type": "application/octet-stream"
+    },
+    "body": "{\"refund\": 4.03, \"status\": \"solved\", \"ticket\": 89444}"
+   }
+  ]
+ },
+ "recovered_from_the_code": "the key is 7Hq9-xZ2"
+}
