@@ -184,6 +184,10 @@ tries 43 variants.
 
 - It listens on localhost without authentication
   (`allow_insecure_transport`), which is meant for one machine.
+- The relay has no login either, and by default it listens on every network
+  interface. Whoever reaches its port can send what the contract allows, with
+  your API key added, and is not counted. Keep the port closed to other
+  machines with a firewall, or choose the address with `--bind`.
 - The guard alone does not see [ten headers](#headers-the-guard-cannot-see).
 - What still fits through: about 54 bytes in the reports, and about 1,660
   bytes per submission if every 4-decimal prediction is abused as a code.

@@ -461,7 +461,7 @@ drafts a contract from such a description and leaves the free text out.
 ### 2026-12-24: ten headers the guard cannot see
 
 We first claimed the 7 bytes for the guard alone. That was wrong. Trying it
-in front of GitHub's API, we found that a text in the `Authorization` header
+in front of GitHub's API, we found that text in the `Authorization` header
 passed the guard and arrived. OpenShell leaves credential, routing and
 connection headers out of what it shows a middleware, and a middleware
 cannot remove them. We found ten: `Authorization`, `Cookie`,

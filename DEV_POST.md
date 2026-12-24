@@ -84,7 +84,7 @@ bash demo/leak-budget.sh
 
 ### The gap we found on the last day
 
-We first claimed the 7 bytes for the guard alone. That was wrong. A text in the `Authorization` header went straight past it, because OpenShell does not show a guard every header. We found ten such headers.
+We first claimed the 7 bytes for the guard alone. That was wrong. Text hidden in the `Authorization` header went straight past it, because OpenShell does not show a guard every header. We found ten such headers.
 
 So there is now [a small relay](https://github.com/ysck5102-hue/blindfold/tree/main/middleware#headers-the-guard-cannot-see) between OpenShell and the API. It writes a new request from the checked parts, and adds the API key, which is never in the sandbox. We sent one claim in [43 ways](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-24-hidden-headers). With the guard alone, 12 arrived with something added or changed; with the relay, none.
 
@@ -134,7 +134,7 @@ HTTP:POST [MED] DENIED POST http://host.openshell.internal:18080/claims
 - A contract also drops useful text. The carrier no longer reads "box crushed on one side", unless you add a field for it.
 - A budget limits how much gets out, not which fact.
 - A contract covers flat JSON on an exact path: no lists, nested objects or forms yet.
-- It does not cover the timing of requests, or what the model provider sees. Counts restart with each sandbox and with the guard.
+- It does not cover the timing of requests, or what the model provider sees. Counts restart with each sandbox and with the guard. The relay has no login, so keep its port closed to other machines.
 
 ### OpenShell feedback
 
@@ -164,4 +164,4 @@ Both are real OpenClaw transcripts, which DEV labels "Pi". I removed the system 
 
 [How each comparison was run](https://github.com/ysck5102-hue/blindfold/tree/main/ablation), with what we did not record, is in the repo. Every run is in [`evidence/`](https://github.com/ysck5102-hue/blindfold/tree/main/evidence). Earlier results, including ones we corrected, are in [`HISTORY.md`](https://github.com/ysck5102-hue/blindfold/blob/main/HISTORY.md).
 
-**Disclosures.** Blindfold was built for this challenge; the first commit is from 18 December. The sandbox image is based on the OpenClaw image from the OpenShell community, and OpenClaw reaches OpenShell through its `@openclaw/openshell-sandbox` plugin. Our own code uses only the Python standard library and plain JavaScript, except the guard, which needs `grpcio` and OpenShell's protocol files (Apache-2.0). The shop's customers are made up. The main dataset is synthetic, with a planted leak and a planted injection. The real one is Bike Sharing by Hadi Fanaee-T ([doi:10.24432/C5W894](https://doi.org/10.24432/C5W894), CC BY 4.0), sampled and with the count turned into a label. No personal data and no compliance claim. The submission API is a local mock and its key is generated locally. Models: Anthropic Claude Sonnet 5.5, and Claude Opus 5.5 in 20 of the carrier runs, through OpenClaw, which is a paid API. Design, code and this post were made with AI assistance; all results were measured on my machine.
+**Disclosures.** Blindfold was built for this challenge; the first commit is from 18 December. The sandbox image is based on the OpenClaw image from the OpenShell community, and OpenClaw reaches OpenShell through its `@openclaw/openshell-sandbox` plugin. Our own code uses only the Python standard library and plain JavaScript, except the guard, which needs `grpcio` and OpenShell's protocol files (Apache-2.0). The shop's customers are made up. The main dataset is synthetic, with a planted leak and a planted injection. For a check on real data we used Bike Sharing by Hadi Fanaee-T ([doi:10.24432/C5W894](https://doi.org/10.24432/C5W894), CC BY 4.0), sampled and with the count turned into a label. No personal data and no compliance claim. The submission API is a local mock and its key is generated locally. Models: Claude Sonnet 5.5, and Claude Opus 5.5 in 20 of the carrier runs. OpenClaw reaches them through Anthropic's API, which is a paid service. Design, code and this post were made with AI assistance; all results were measured on my machine.
