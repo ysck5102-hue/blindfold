@@ -1,0 +1,47 @@
+[
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "48",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"flat\": 12, \"trade\": \"heating\", \"urgent\": true}"
+ },
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "51",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"flat\": 27, \"trade\": \"electrical\", \"urgent\": true}"
+ },
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "47",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"flat\": 31, \"trade\": \"locks\", \"urgent\": false}"
+ }
+]

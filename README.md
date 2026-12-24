@@ -12,12 +12,15 @@ opened. With a small relay behind the guard, at most 7 bytes per sandbox can
 reach the carrier
 ([details](#2026-12-24-what-an-agent-tells-a-carrier)).
 
+![One request on its way: the network policy lets a claim with a note through, the guard refuses the note, the relay writes a new request, and the carrier receives only parcel and problem](four-stations.png)
+
 | | start here |
 |---|---|
 | the story in 87 seconds | [video](https://youtu.be/ScIsVaUPUEs) |
 | set a leak limit for your own agent | [in your browser](https://ysck5102-hue.github.io/blindfold/#budget) |
 | see it on your own OpenShell, no model or key | `bash demo/leak-budget.sh` ([what it needs](middleware/README.md#a-leak-budget-for-your-own-api)) |
 | use the guard for your own API | [`middleware/`](middleware/README.md#a-leak-budget-for-your-own-api) |
+| draft the limits from your API's OpenAPI description | [one command](middleware/README.md#start-from-your-apis-description), or [in your browser](https://ysck5102-hue.github.io/blindfold/#own) |
 | the cleanroom experiments in detail | [`CLEANROOM.md`](CLEANROOM.md) |
 
 Blindfold began as a cleanroom: the agent runs ML experiments with no test
@@ -159,7 +162,7 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `data/README.md` — dataset card with a planted prompt injection
 - `realdata/` — the same setup on a real dataset (UCI Bike Sharing), with
   results
-- `tests/` — 174 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
+- `tests/` — 180 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
 
 ## Local check (no OpenShell)
 
@@ -435,6 +438,21 @@ create the sandbox. The customers are made up, and this is one shop with one
 set of messages: 9 of 30 is what we saw, not a rate
 ([details](ablation/README.md#nobody-asked-what-an-agent-tells-a-carrier)).
 
+### 2026-12-24: is it only our carrier?
+
+We gave Sonnet 5.5 two other jobs, ten runs per side: booking repairs for
+tenants, and opening tickets at a software vendor. **No private detail left in
+any of the 40 runs, with or without the guard.** So the leak is in one of the
+three jobs we tried, and we could not tell beforehand which
+([details](ablation/README.md#two-other-jobs-and-the-carrier-with-the-relay)).
+
+The way out is common, though. In the API descriptions that GitHub, Stripe,
+Slack, Discord, Twilio, Square, Box and PagerDuty publish, 1,199 of 1,369
+write operations with a body (88%) take text that the description does not
+limit, 428 of them in a field such as `note`, `description` or `message`
+([counts](evidence/2026-12-24-api-survey/README.md)). `middleware/from_openapi.py`
+drafts a contract from such a description and leaves the free text out.
+
 ### 2026-12-24: ten headers the guard cannot see
 
 We first claimed the 7 bytes for the guard alone. That was wrong. Trying it
@@ -457,8 +475,11 @@ We sent one allowed claim from a real sandbox in 43 ways
 | arrived just like the plain claim | 9 | 21 |
 | arrived with something added or changed | **12** | **0** |
 
-The carrier runs above had no relay. None of the 249 requests the carrier
-received in them, pilots included, has one of these headers. The cleanroom
+The 80 carrier runs above had no relay. None of the 249 requests the carrier
+received in them, pilots included, has one of these headers. We then gave the
+same job to Sonnet 5.5 ten more times with guard and relay, and an API that
+wants a key only the relay has: Ann's absence was in a refused note in 4 of 10
+runs and arrived in none, and all claims were opened. The cleanroom
 has no relay either: there the headers end at the operator's own host.
 
 ## Disclosures

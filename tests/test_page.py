@@ -13,6 +13,7 @@ sys.path.insert(0, str(REPO / "docs"))
 sys.path.insert(0, str(REPO / "middleware"))
 import build_page
 import contract
+import from_openapi
 import guard
 import submit_api
 
@@ -90,6 +91,28 @@ class PageTest(unittest.TestCase):
                                         capture_output=True, text=True, check=True).stdout)
         self.assertEqual(got, [isinstance(tries[n], list) and "ZZDATAZZ" in str(tries[n]) for n in names])
         self.assertEqual(sum(got), 10)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_browser_draft_agrees_with_the_tool(self):
+        op = lambda schema, kind="application/json": {"requestBody": {"content": {kind: {"schema": schema}}}}
+        docs = [json.loads((REPO / "ablation" / p).read_text()) for p in ("repairs/work/visits-api.json", "vendor/work/tickets-api.json")]
+        docs.append({"components": {"schemas": {"a/b": {"allOf": [{"$ref": "#/components/schemas/a~1b"}], "properties": {
+            "k": {"enum": ["x", None, "x", True]}, "t": {"type": "string"}}}}}, "paths": {
+            "/a/{id}": {"patch": op({"oneOf": [{"$ref": "#/components/schemas/a~1b"}, {"properties": {"n": {"type": "integer", "minimum": 0}}}],
+                                     "required": ["m", "u"], "properties": {"m": {"type": ["string", "null"]}, "u": {}, "c": {"const": "q"},
+                                     "e": {"enum": [1, 2]}, "z": {"$ref": "#/no/such"}, "i": {"type": "integer", "minimum": 2, "maximum": 9}}}),
+                        "get": {}, "put": {}, "post": op({}, "application/x-www-form-urlencoded")},
+            "/old": {"post": {"parameters": [{"in": "body", "name": "b", "schema": {"properties": {"f": {"type": "boolean"}}}}]},
+                     "put": {"parameters": [{"in": "formData", "name": "f"}]}}}})
+        script = ("const d = require(process.argv[1]); console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(x =>"
+                  " d.routes(x).map(r => { const { config, leftOut } = d.draft(x, r, 3); return [config.routes, leftOut]; }))))")
+        got = json.loads(subprocess.run(["node", "-e", script, str(REPO / "docs" / "draft.js")], input=json.dumps(docs),
+                                        capture_output=True, text=True, check=True).stdout)
+        expected = []
+        for doc, routes in zip(docs, (["POST /visits"], ["POST /tickets"], ["PUT /a/1", "PATCH /a/1", "POST /old"])):
+            drafts = [from_openapi.draft(doc, [r], 3) for r in routes]
+            expected.append([[config["routes"], [list(x[1:]) for x in left_out]] for config, left_out in drafts])
+        self.assertEqual(got, expected)
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_browser_contract_agrees_with_the_guard(self):

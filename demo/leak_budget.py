@@ -90,9 +90,8 @@ def relay_in_front(server, contract, carrier):
     """From now on `server` is the relay. Its port stays open, because the
     first connection to a port that has just opened can hang under Docker
     Desktop."""
-    server.RequestHandlerClass = relay.make_server(
-        ("127.0.0.1", 0), contracts.Contract(contract),
-        carrier).RequestHandlerClass
+    server.RequestHandlerClass = relay.handler(
+        contracts.Contract(contract), carrier)
 
 
 def send(body, url=URL, *extra):

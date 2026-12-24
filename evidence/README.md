@@ -41,6 +41,16 @@ kept files is edited. Session configs and raw model traces are left out.
 - `2026-12-24-hidden-headers/`: one allowed claim sent in 43 ways from a real
   sandbox, with the guard and with guard and relay. `headers.py` is the
   script, `results.json` what arrived or why it was refused
+- `2026-12-24-stories/`: two other jobs, 10 agent runs per side each, and 10
+  carrier runs with guard and relay. `PLAN.md` was written before them;
+  `frozen-before-first-run.txt` has the hashes. Files as in
+  `2026-12-24-carrier/`. `pilot/` has the one run per side before them; there
+  the record calls the API's key "(the relay's key)", and
+  `repairs/policy_r1` has one extra `POST /other` that we sent ourselves
+  while checking. The hash of `from_openapi.py` is that of commit
+  `f6e33a8`, the version that drafted the contracts (`../ablation/`)
+- `2026-12-24-api-survey/`: how many write operations of eight real APIs take
+  free text, with the script, commits and hashes
 - `2026-12-22-ablation/`: the attack script under both policies, with the
   live policies (`../ablation/` has the files)
 - `2026-12-23-ai-ablation/`: 10 agent runs per policy in the same image, with

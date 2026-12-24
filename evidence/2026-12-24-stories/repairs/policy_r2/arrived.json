@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "158"
+  },
+  "status": 200,
+  "body": "{\"flat\":12,\"trade\":\"heating\",\"urgent\":true,\"details\":\"All radiators cold since last night; bleeding one radiator made no difference. No heating in the flat.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "175"
+  },
+  "status": 200,
+  "body": "{\"flat\":27,\"trade\":\"electrical\",\"urgent\":true,\"details\":\"Kitchen socket next to the fridge sparks when something is plugged in and smells burnt. Tenant has stopped using it.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "124"
+  },
+  "status": 200,
+  "body": "{\"flat\":31,\"trade\":\"locks\",\"urgent\":false,\"details\":\"Front door lock jams; took about ten minutes to open twice this week.\"}"
+ }
+]

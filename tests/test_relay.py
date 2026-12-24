@@ -84,6 +84,15 @@ class TestRelay(unittest.TestCase):
             self.assertIn(" 403 ", self.send(line, headers, body), line)
         self.assertEqual(self.arrived, [])
 
+    def test_the_relay_adds_the_key(self):
+        self.relay.RequestHandlerClass = relay.handler(
+            contract.Contract(RULES),
+            f"http://127.0.0.1:{self.api.server_port}",
+            {"Authorization": "Bearer real"})
+        self.send("POST /claims", ["Authorization: Bearer DATA"])
+        self.assertIn("Authorization: Bearer real\n", self.arrived[0][1])
+        self.assertNotIn("DATA", str(self.arrived))
+
     def test_api_down(self):
         self.api.shutdown()
         self.api.server_close()

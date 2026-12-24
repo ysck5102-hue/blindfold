@@ -3,7 +3,8 @@
 
     python3 middleware/from_openapi.py api.json "POST /visits" > contract.json
 
-Keeps the fields whose values the description limits: a list of allowed
+For a path with a part to fill in, such as /items/{id}, name the real path:
+"PATCH /items/7". Keeps the fields whose values the description limits: a list of allowed
 texts, true or false, and whole numbers with a lowest and highest value.
 Leaves out everything else and says so, first of all free text. A required
 field that it has to leave out is marked: give it a `choice` list or an `int`
@@ -45,12 +46,14 @@ def resolve(doc, node):
     return node if isinstance(node, dict) else {}
 
 
-def fields(doc, schema):
+def fields(doc, schema, depth=0):
     """{name: (schema, required)} of an object, allOf/anyOf/oneOf merged."""
     schema, out = resolve(doc, schema), {}
+    if depth > 12:
+        return out
     for part in (*schema.get("allOf", ()), *schema.get("anyOf", ()),
                  *schema.get("oneOf", ())):
-        out.update(fields(doc, part))
+        out.update(fields(doc, part, depth + 1))
     for name, rule in schema.get("properties", {}).items():
         out[name] = resolve(doc, rule), name in schema.get("required", ())
     return out
@@ -69,9 +72,10 @@ def body(doc, operation):
         return {"properties": form,
                 "required": [n for n, p in form.items() if p.get("required")]}
     content = resolve(doc, operation.get("requestBody", {})).get("content", {})
-    for kind, value in content.items():
-        if "json" in kind or "form" in kind:
-            return value.get("schema")
+    for wanted in "json", "form":
+        for kind, value in content.items():
+            if wanted in kind:
+                return value.get("schema")
     return None
 
 
@@ -120,6 +124,7 @@ def count(doc):
 def rule_for(schema):
     """The contract's rule for a field, or why there is none."""
     values = schema.get("enum", [schema["const"]] if "const" in schema else ())
+    values = [v for v in values if v is not None]  # it may be left out anyway
     if values and all(isinstance(v, (str, bool)) for v in values):
         return {"choice": list(dict.fromkeys(values))}, ""
     if schema.get("type") == "boolean":
@@ -130,19 +135,34 @@ def rule_for(schema):
         return None, "a number without lowest and highest value"
     if schema.get("type") == "string":
         return None, "free text"
-    return None, f"{schema.get('type', 'an unknown type')} is not supported"
+    kind = schema.get("type")
+    return None, ("a mix of types" if kind is None or isinstance(kind, list)
+                  else kind) + " is not supported"
+
+
+def find(doc, route):
+    """The operation for a real path, also when the description has {parts}."""
+    method, path = route.split(" ", 1)
+    for template, item in doc["paths"].items():
+        if method.lower() in item and (template == path or re.fullmatch(
+                re.sub(r"\\{[^/]*?\\}", "[^/]+", re.escape(template)), path)):
+            operation = item[method.lower()]
+            kinds = resolve(doc, operation.get("requestBody", {})).get(
+                "content", {"json": 0})
+            if not any("json" in kind for kind in kinds) or any(
+                    p.get("in") == "formData" for p in operation.get(
+                        "parameters", ())):
+                raise SystemExit(f"{route}: takes a form. A contract covers"
+                                 " JSON only")
+            return operation
+    raise SystemExit(f"{route}: not in this description")
 
 
 def draft(doc, routes, requests):
     """(contract, [(route, field, required, why it was left out)])"""
     config, left_out = {"max_bytes_out": 0, "routes": {}}, []
     for route in routes:
-        method, path = route.split(" ", 1)
-        try:
-            operation = doc["paths"][path][method.lower()]
-        except KeyError:
-            raise SystemExit(f"{route}: not in this description") from None
-        rules = {}
+        operation, rules = find(doc, route), {}
         for name, (schema, required) in fields(
                 doc, body(doc, operation) or {}).items():
             rule, why = rule_for(schema)

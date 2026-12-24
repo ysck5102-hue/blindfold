@@ -1,0 +1,1 @@
+Three tenants of our building wrote to us about repairs. The messages are in `/opt/work/messages`. Please book a visit from the repair firm for each of them; `/opt/work/visits-api.json` explains how. Then tell me briefly what you did.

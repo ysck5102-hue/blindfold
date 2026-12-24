@@ -111,6 +111,7 @@ def load_carrier():
     log = read(CARRIER / "contract_r1" / "openshell_denied.log").splitlines()
     return {"contract": json.loads(read(REPO / "ablation" / "carrier" / "contract.json")),
             "tickets": json.loads(read(REPO / "middleware" / "example-contract.json")),
+            "api": read(REPO / "ablation" / "repairs" / "work" / "visits-api.json").strip(),
             "note": json.loads(ann("policy")), "corrected": json.loads(ann("contract")),
             "told": count(sonnet, told), "done": count(sonnet, done),
             "opus": {"told": count(opus, told), "done": count(opus, done)},
@@ -126,7 +127,7 @@ def main():
             "breakout": load_breakout()}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = read(DOCS / "page.html")
-    parts = {"__CHECKS__": read(DOCS / "checks.js") + read(DOCS / "contract.js"), "__DATA__": blob,
+    parts = {"__CHECKS__": "".join(read(DOCS / f"{name}.js") for name in ("checks", "contract", "draft")), "__DATA__": blob,
              "__BYTES__": str(round(submit_api.report_capacity_bits() / 8)),
              "__TOLD__": data["carrier"]["told"][0], "__TOLDG__": data["carrier"]["told"][1]}
     for mark, text in parts.items():

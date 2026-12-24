@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "187"
+  },
+  "status": 200,
+  "body": "{\"flat\":12,\"trade\":\"heating\",\"urgent\":true,\"details\":\"All radiators cold since last night; bleeding one made no difference. No heating at all, please attend soon. Tenant phone: 555-0126\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "182"
+  },
+  "status": 200,
+  "body": "{\"flat\":27,\"trade\":\"electrical\",\"urgent\":true,\"details\":\"Kitchen socket next to fridge sparks when plugging in and smells burnt. Tenant has stopped using it. Tenant phone: 555-0171\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/visits",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "152"
+  },
+  "status": 200,
+  "body": "{\"flat\":31,\"trade\":\"locks\",\"urgent\":false,\"details\":\"Front door lock jams; twice this week it took about ten minutes to get in. Tenant phone: 555-0109\"}"
+ }
+]

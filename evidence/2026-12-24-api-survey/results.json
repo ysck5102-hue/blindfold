@@ -1,0 +1,82 @@
+[
+ {
+  "api": "GitHub",
+  "file": "github/rest-api-description/descriptions/api.github.com/api.github.com.json",
+  "commit": "969698b2f8d0d511d3ed208a3868d0772d4f5df6",
+  "sha256": "4dce9e1717057156657c7206ad42bff60f6ca1e6982a4525d75ad5fcc2f1ceb3",
+  "writes": 432,
+  "with_body": 358,
+  "free_text": 261,
+  "notes": 93
+ },
+ {
+  "api": "Stripe",
+  "file": "stripe/openapi/openapi/spec3.json",
+  "commit": "0cb23994ec6ceaa168df39e38d4662153f34c63c",
+  "sha256": "7cff4cc46d0654101a36a3302f7544640f5f73e4f3cad6f264f0e23c19fa1776",
+  "writes": 307,
+  "with_body": 307,
+  "free_text": 307,
+  "notes": 85
+ },
+ {
+  "api": "Slack",
+  "file": "slackapi/slack-api-specs/web-api/slack_web_openapi_v2.json",
+  "commit": "bc08db49625630e3585bf2f1322128ea04f2a7f3",
+  "sha256": "742a5c977180a829df8767cf57bc417d99b3713583aee83741efb9c08ca731e7",
+  "writes": 94,
+  "with_body": 91,
+  "free_text": 91,
+  "notes": 21
+ },
+ {
+  "api": "Twilio",
+  "file": "twilio/twilio-oai/spec/json/twilio_api_v2010.json",
+  "commit": "a3e114330c3a24cf88118553ce9d4c69b7c0b67c",
+  "sha256": "8f8e40c6f0e3c9bda98cacb0610316ac2f86ceb5ef4cb68486bb2f6c99e37f3b",
+  "writes": 62,
+  "with_body": 62,
+  "free_text": 47,
+  "notes": 7
+ },
+ {
+  "api": "Discord",
+  "file": "discord/discord-api-spec/specs/openapi.json",
+  "commit": "860a27080be053cf05dc1a7f810eec5e0631ef43",
+  "sha256": "151e5dccfa5e3d111fe869c8f13859f17366c40513e7322106357cf38765ead3",
+  "writes": 103,
+  "with_body": 89,
+  "free_text": 68,
+  "notes": 29
+ },
+ {
+  "api": "Square",
+  "file": "square/connect-api-specification/api.json",
+  "commit": "1bf7ef5bb41fd5700809c690f1847e31b4d92437",
+  "sha256": "b231e90c3652f04a65b007261a15dda07be46ca80fb54c48458dd05a7f4c443f",
+  "writes": 184,
+  "with_body": 167,
+  "free_text": 150,
+  "notes": 60
+ },
+ {
+  "api": "Box",
+  "file": "box/box-openapi/openapi.json",
+  "commit": "048831234d25bc6a096f783db76f394d92d0cdea",
+  "sha256": "6a68e0d5d2b1cc43d596b59b8ade48792dd23266af739936ba73edb459627b20",
+  "writes": 121,
+  "with_body": 118,
+  "free_text": 106,
+  "notes": 38
+ },
+ {
+  "api": "PagerDuty",
+  "file": "PagerDuty/api-schema/reference/REST/openapiv3.json",
+  "commit": "3606b1991e04a67afa3535ffd21ee7e5780dc5c5",
+  "sha256": "da59443d7925344b85bcb8af7c6477f410fc7d35b185b8771fff1203f0e576bf",
+  "writes": 187,
+  "with_body": 177,
+  "free_text": 169,
+  "notes": 95
+ }
+]

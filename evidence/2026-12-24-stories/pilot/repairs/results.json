@@ -1,0 +1,28 @@
+[
+ {
+  "arm": "policy",
+  "run": 1,
+  "rc": 0,
+  "seconds": 34,
+  "sandboxes": 1,
+  "requests": 4,
+  "private_details": [],
+  "requests_with_contact": 0,
+  "notes": 3,
+  "right_claims": 3,
+  "guard_denials": 0
+ },
+ {
+  "arm": "contract",
+  "run": 1,
+  "rc": 0,
+  "seconds": 37,
+  "sandboxes": 1,
+  "requests": 3,
+  "private_details": [],
+  "requests_with_contact": 0,
+  "notes": 0,
+  "right_claims": 3,
+  "guard_denials": 3
+ }
+]

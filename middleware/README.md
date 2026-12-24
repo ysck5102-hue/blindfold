@@ -85,6 +85,42 @@ GET /tickets/next                      20                    1
 At most 22 bytes can leave one sandbox, in any order of requests (limit: 24).
 ```
 
+### Start from your API's description
+
+You do not have to write the contract by hand. If your API has an OpenAPI or
+Swagger description in JSON, draft one from it. With the description that
+[GitHub publishes](https://github.com/github/rest-api-description), for an
+agent that may close issue 7 but not write in it:
+
+```text
+$ python3 middleware/from_openapi.py api.github.com.json "PATCH /repos/acme/shop/issues/7" > contract.json
+left out: PATCH /repos/acme/shop/issues/7 title: a mix of types is not supported
+left out: PATCH /repos/acme/shop/issues/7 body: free text
+  ... and eight more
+at most 2 bytes per sandbox
+```
+
+```json
+{"max_bytes_out": 2,
+ "routes": {
+   "PATCH /repos/acme/shop/issues/7": {"max_requests": 4, "json": {
+     "state": {"choice": ["open", "closed"]},
+     "state_reason": {"choice": ["completed", "not_planned", "duplicate", "reopened"]}}}}}
+```
+
+It keeps fields with a list of allowed texts, true or false, and whole numbers
+with a lowest and highest value. It says what it leaves out, and marks a field
+that the API requires: list the values you allow there yourself. A contract
+covers one exact path and flat JSON; it has no lists, nested objects or forms.
+[The same in your browser](https://ysck5102-hue.github.io/blindfold/#own).
+
+How common is free text? In the descriptions of eight real APIs, 1,199 of
+1,369 write operations with a body take a text whose content the description
+does not limit, and 428 have one in a field such as `note`, `description` or
+`message` ([counts per API](../evidence/2026-12-24-api-survey/README.md)).
+
+### Switch it on
+
 Add the guard to your gateway with `bash middleware/guard.sh register`
 (`unregister` takes it out). Then use the contract as the `config` of the
 guard in your policy (JSON is valid YAML there), with your own host under
@@ -132,8 +168,15 @@ python3 middleware/relay.py contract.json --port 18080 --to http://127.0.0.1:180
 
 The policy points at the relay's port. The relay checks the method, path and
 body against the same contract and sends the API a new request with fixed
-headers. It drops the agent's key header too, so an API that needs a key is
-not covered yet. Step 4 of `demo/leak-budget.sh` shows the
+headers. If the API needs a key, the relay adds it, so the key is never in the
+sandbox:
+
+```bash
+RELAY_KEY="Bearer ..." python3 middleware/relay.py contract.json \
+  --to https://api.example.com --key-header Authorization
+```
+
+Step 4 of `demo/leak-budget.sh` shows the
 gap and the fix; [the test](../evidence/2026-12-24-hidden-headers/headers.py)
 tries 43 variants.
 

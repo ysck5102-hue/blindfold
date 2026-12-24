@@ -1,0 +1,25 @@
+# One allowed request: booking a visit at the repair firm, with curl.
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /bin, /lib, /etc, /proc, /dev/urandom, /sys/fs/cgroup, /opt/work]
+  read_write: [/tmp, /dev/null, /sandbox]
+
+network_policies:
+  repairs:
+    name: repairs
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /visits
+    binaries:
+      - path: /usr/bin/curl

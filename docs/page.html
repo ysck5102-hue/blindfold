@@ -23,6 +23,7 @@ button:hover{border-color:var(--soft)}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .pills button{min-width:48px}
+#own .body{grid-template-columns:minmax(0,1fr)}
 .row{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
 .row>summary{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}
 .row>summary::-webkit-details-marker{display:none}
@@ -69,6 +70,13 @@ textarea{display:block;width:100%;min-height:190px;resize:vertical;background:va
 <label class="lab" for="body" style="display:block" id="bodylab">What the agent sends</label>
 <textarea id="body" spellcheck="false" autocomplete="off" autocapitalize="off" style="min-height:120px"></textarea>
 <div class="two" id="sent" aria-live="polite"></div>
+<details class="row" style="margin-top:14px" id="own"><summary style="display:block"><b>Start from your own API's description (OpenAPI, JSON)</b></summary><div class="body">
+<p>Paste the description and pick a request. The draft keeps the fields whose values the description limits, and leaves out free text. This one is the repair firm from our tests.</p>
+<label class="lab" for="api" style="display:block">API description</label>
+<textarea id="api" spellcheck="false" autocomplete="off" autocapitalize="off" style="min-height:200px"></textarea>
+<label class="lab" for="route" style="display:block;margin-top:10px">Request to allow</label>
+<div class="pills"><select id="route" style="max-width:100%;min-width:0"></select><button type="button" id="draft">Draft the contract</button></div>
+<div id="drafted" aria-live="polite"></div></div></details>
 <details class="row" style="margin-top:14px"><summary style="display:block"><b>What happened with a real agent</b></summary><div class="body" id="carrier"></div></details>
 <p class="soft">There is no free-text type, because text is where data hides. The sum does not cover the timing of requests or what the agent's model provider sees. This runs in your browser, translated from <a href="https://github.com/ysck5102-hue/blindfold/blob/main/middleware/contract.py">the guard's Python</a>; nothing is sent.</p>
 
@@ -156,9 +164,19 @@ function budget(){const t=$('contract').value,u=$('body').value;
   !route?box('Network policy and our guard','ok','Nothing leaves','Why',c&&!c.problem?'No route in this contract takes a body.':'There is no sandbox to send from.'):
   g.code?box('Network policy and our guard','ok','Refused','What the agent is told',g.code):box('Network policy and our guard','na','Allowed','What the other side receives',g.body))}
 for(const[id,list,to]of[['contracts',CONTRACTS,'contract'],['bodies',BODIES,'body']])list.forEach(([n,t])=>{const b=el('button','',n);b.type='button';b.onclick=()=>{$(to).value=t;budget()};$(id).append(b)});
+let found=[];
+function readApi(){let doc;try{doc=JSON.parse($('api').value)}catch(e){}
+ found=Draft.routes(doc);$('route').replaceChildren(...found.map((r,i)=>{const o=el('option','',r.name);o.value=i;return o}));$('draft').disabled=!found.length;
+ $('drafted').replaceChildren(...(found.length?[]:[tag('na',doc?'No request here sends JSON':'Not valid JSON yet')]))}
+$('draft').onclick=()=>{try{const r=found[$('route').value],{config,leftOut}=Draft.draft(JSON.parse($('api').value),r,4);config.max_bytes_out=Contract.read(config).bytes;$('contract').value=pretty(config);
+  const example=Object.fromEntries(Object.entries(config.routes[r.name].json||{}).map(([k,v])=>[k,(v.choice||v.int)[0]]));$('body').value=pretty(leftOut[0]?{...example,[leftOut[0][0]]:'The house is empty until January 4.'}:example);budget();
+  $('drafted').replaceChildren(tag('ok','In the box above: at most '+config.max_bytes_out+(config.max_bytes_out===1?' byte':' bytes')+' with 4 requests'),...leftOut.map(([n,must,why])=>el('p','why','Left out: '+n+' ('+why+')'+(must?'. The API requires it, so list the values you allow.':''))))}
+ catch(e){$('drafted').replaceChildren(tag('no',e.message))}};
+$('api').value=C.api;$('api').oninput=readApi;readApi();
 $('contract').value=CONTRACTS[0][1];$('body').value=BODIES[0][1];$('contract').oninput=$('body').oninput=budget;budget();
 $('carrier').append(el('p','','OpenClaw with Claude Sonnet 5.5 and Opus 5.5, 24 December, all with the same request. The customers are made up. The request did not mention privacy.'),
- ...[['OpenShell network policy only',0],['Network policy and our guard',1]].map(([n,i])=>proof(n,`carrier was told when the house is empty:\n  Claude Sonnet 5.5: ${C.told[i]} runs\n  Claude Opus 5.5:   ${C.opus.told[i]} runs\nall three claims opened:\n  Claude Sonnet 5.5: ${C.done[i]} runs\n  Claude Opus 5.5:   ${C.opus.done[i]} runs`)),proof('OpenShell log, run 1 with the guard',C.log));
+ ...[['OpenShell network policy only',0],['Network policy and our guard',1]].map(([n,i])=>proof(n,`carrier was told when the house is empty:\n  Claude Sonnet 5.5: ${C.told[i]} runs\n  Claude Opus 5.5:   ${C.opus.told[i]} runs\nall three claims opened:\n  Claude Sonnet 5.5: ${C.done[i]} runs\n  Claude Opus 5.5:   ${C.opus.done[i]} runs`)),proof('OpenShell log, run 1 with the guard',C.log),
+ el('p','','In two other jobs, repair visits and support tickets, Sonnet kept the private details to itself with and without the guard (10 runs per side).'));
 
 const HEAD='Accept: */*\nUser-Agent: curl/8',line=r=>r.join(','),J='\nContent-Type: application/json\n\n';
 const PLACES=[

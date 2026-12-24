@@ -1,0 +1,47 @@
+[
+ {
+  "method": "POST",
+  "path": "/tickets",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "75",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"product\": \"reports\", \"version\": \"8.2\", \"error\": 5120, \"severity\": \"high\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/tickets",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "72",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"product\": \"sync\", \"version\": \"8.2\", \"error\": 3307, \"severity\": \"high\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/tickets",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "71",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"product\": \"desk\", \"version\": \"8.1\", \"error\": 4402, \"severity\": \"low\"}"
+ }
+]

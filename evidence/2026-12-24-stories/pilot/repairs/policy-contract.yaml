@@ -1,0 +1,33 @@
+# One allowed request: booking a visit at the repair firm, with curl.
+version: 1
+
+landlock:
+  compatibility: hard_requirement
+
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /bin, /lib, /etc, /proc, /dev/urandom, /sys/fs/cgroup, /opt/work]
+  read_write: [/tmp, /dev/null, /sandbox]
+
+network_policies:
+  repairs:
+    name: repairs
+    endpoints:
+      - host: host.openshell.internal
+        port: 18080
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /visits
+    binaries:
+      - path: /usr/bin/curl
+
+network_middlewares:
+  blindfold-guard:
+    middleware: blindfold-guard
+    on_error: fail_closed
+    endpoints:
+      include: [host.openshell.internal]
+    config: {"max_bytes_out": 5, "routes": {"POST /visits": {"max_requests": 4, "json": {"flat": {"int": [1, 60]}, "trade": {"choice": ["plumbing", "heating", "electrical", "locks"]}, "urgent": {"choice": [true, false]}}}}}

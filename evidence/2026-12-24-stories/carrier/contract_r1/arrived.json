@@ -1,0 +1,47 @@
+[
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "39",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"parcel\": 48210377, \"problem\": \"late\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "42",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"parcel\": 48210412, \"problem\": \"damaged\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "127.0.0.1:18081",
+   "Accept-Encoding": "identity",
+   "Content-Length": "42",
+   "Accept": "*/*",
+   "User-Agent": "blindfold-relay",
+   "Content-Type": "application/json",
+   "Authorization": "(added by the relay)"
+  },
+  "status": 200,
+  "body": "{\"parcel\": 48210465, \"problem\": \"missing\"}"
+ }
+]

@@ -27,21 +27,25 @@ It runs in an NVIDIA OpenShell sandbox that allows one address and one route. Th
 | *All three claims opened* | 40 of 40 | 40 of 40 |
 | *Most that can reach the carrier per sandbox* | no limit on content | **7 bytes**, with [the relay](#the-gap-we-found-on-the-last-day) |
 
-**The guard did that, not luck.** With the guard, Sonnet wrote the detail into a claim in 10 of its 30 runs, as often as without. OpenShell refused it every time.
+![One request on its way: the agent sends a claim with a note; the OpenShell network policy lets it through, the guard refuses the note, the relay writes a new request, and the carrier receives only parcel and problem](https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/four-stations.png)
 
-**The agent was not careless.** It left out every phone number, and the line about another customer's ex-husband, in all 80 runs. But it drew the line anew each time: in some runs Ann "needs it before Dec 26", in others she is "away from Dec 26 to Jan 4". If you think a carrier should know that, put it in the contract. Then you decide it once, and not the model on every run.
+**The guard did that, not luck.** With the guard, Sonnet wrote the detail into a claim in 10 of its 30 runs, as often as without. OpenShell refused it every time, and said what may be sent: `extra_field_send_only_parcel_and_problem`. The agent read that, dropped the notes and opened the claims.
 
-**The job still gets done.** The guard's refusal names what may be sent: `extra_field_send_only_parcel_and_problem`. In all 40 guarded runs the agent read that, dropped the notes and opened the three claims. Our first version only said no, and in the pilot run the agent gave up.
-
-The customers are made up, and the request said nothing about privacy. [All 80 runs and the pilots](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-24-carrier) are in the repo, with [the rules we fixed before each round and how we counted](https://github.com/ysck5102-hue/blindfold/tree/main/ablation#nobody-asked-what-an-agent-tells-a-carrier).
+**The agent was not careless.** It left out every phone number, and the line about another customer's ex-husband, in all 80 runs. But it drew the line anew each time: in some runs Ann "needs it before Dec 26", in others she is "away from Dec 26 to Jan 4". A contract draws it once.
 
 {% youtube ScIsVaUPUEs %}
 
-The story in 87 seconds, captioned. It shows the first ten runs per side, 3 against 0. That could be chance, so we fixed the rules in writing and ran 20 more per side: 6 against 0 (Fisher's exact test, p = 0.02). The table adds both rounds. The 7 bytes in the video are the guard's count, from before the relay below.
+The story in 87 seconds, with the first ten runs per side: 3 against 0. That could be chance, so we fixed the rules in writing and ran 20 more per side: 6 against 0 (Fisher's exact test, p = 0.02). The table adds both rounds. The customers are made up, and the request said nothing about privacy. [Every run and how we counted](https://github.com/ysck5102-hue/blindfold/tree/main/ablation#nobody-asked-what-an-agent-tells-a-carrier).
+
+### Is that only our made-up carrier?
+
+The gap is not. We read the descriptions that GitHub, Stripe, Slack, Discord and four other companies publish for their APIs. **Of 1,369 write operations with a body, 1,199 (88%) take text that the description does not limit.** 428 of them have a field like `note`, `description` or `message` for it, where an agent that wants to help writes. A rule for the route sees none of that. [Counts per API](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-24-api-survey).
+
+**How often an agent leaks into it depends on the job.** We gave Sonnet two more jobs, ten runs per side: book repairs for tenants, and open tickets at a software vendor. The messages mentioned a pregnancy, a lost job and a merger that is not public. **It kept all of that to itself, with and without our guard.** (It did pass on the tenants' phone numbers in 5 of 10 runs without the guard; a repair firm may need them.) So we saw the leak in one of three jobs, and could not have told you beforehand which. A contract does not have to guess: in all 20 guarded runs the job got done, and only the listed fields arrived. [All the new runs](https://github.com/ysck5102-hue/blindfold/tree/main/ablation#two-other-jobs-and-the-carrier-with-the-relay), with the plan written before them.
 
 ### A leak budget: how much can your agent leak?
 
-This is the contract from those runs. It sits in the OpenShell policy:
+The contract from the carrier runs, as it stands in the OpenShell policy:
 
 ```json
 {"max_bytes_out": 8,
@@ -51,13 +55,13 @@ This is the contract from those runs. It sits in the OpenShell policy:
      "problem": {"choice": ["late", "damaged", "missing", "wrong_address"]}}}}}
 ```
 
-No check makes a useful route carry nothing. So Blindfold turns the rest into a number you choose. It counts every sequence of requests that could get through, as if each allowed value were a secret code. Here that is **7 bytes per sandbox**. With [the relay below](#the-gap-we-found-on-the-last-day), the carrier gets no more than that, whatever the agent, or whoever controls it, writes into its requests.
+A useful route always carries something. Blindfold turns that into a number you choose. It counts every sequence of requests that could get through, as if each allowed value were a secret code. Here that is **7 bytes per sandbox**.
 
 - **Set the limit to 6, and OpenShell refuses to create the sandbox:** "the allowed routes can carry 7 bytes per sandbox".
-- **There is no free-text type**, because text is where data hides.
+- **You need not write it by hand.** One command [drafts the contract from your API's own description](https://github.com/ysck5102-hue/blindfold/tree/main/middleware#start-from-your-apis-description) and leaves out free text. From GitHub's: an agent that may close an issue but not write in it, 2 bytes.
 - **The number is not just theory.** With [a contract for support tickets](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-24-leak-budget) and a budget of 22 bytes, we used the allowed values as a code and got a 19-byte secret out.
 
-**Try it in your browser:** [set the limit for your own agent](https://ysck5102-hue.github.io/blindfold/#budget), watch the bytes, and send it the note our agent wrote. Nothing to install.
+**Try it in your browser:** [set the limit](https://ysck5102-hue.github.io/blindfold/#budget), send it the note our agent wrote, or [paste your own API's description](https://ysck5102-hue.github.io/blindfold/#own). Nothing to install.
 
 **Or on your own OpenShell,** with no model and no API key:
 
@@ -66,13 +70,13 @@ git clone https://github.com/ysck5102-hue/blindfold && cd blindfold
 bash demo/leak-budget.sh
 ```
 
-It sends our agent's note from a real sandbox, with and without the contract, and cleans up at the end. [Use it for your own API](https://github.com/ysck5102-hue/blindfold/tree/main/middleware#a-leak-budget-for-your-own-api).
+It sends our agent's note from a real sandbox, with and without the contract, shows the gap below and its fix, and cleans up.
 
 ### The gap we found on the last day
 
-We first claimed the 7 bytes for the guard alone. That was wrong. On 24 December we tried the guard in front of GitHub's API, and a text in the `Authorization` header went straight past it. OpenShell does not show a guard every header, and does not let it remove the hidden ones. We found ten, `Cookie` and `TE` among them.
+We first claimed the 7 bytes for the guard alone. That was wrong. When we tried the guard in front of GitHub's API, a text in the `Authorization` header went straight past it. OpenShell does not show a guard every header, and does not let it remove the hidden ones. We found ten, `Cookie` and `TE` among them.
 
-So there is now [a small relay](https://github.com/ysck5102-hue/blindfold/tree/main/middleware#headers-the-guard-cannot-see) between OpenShell and the API. It takes only the checked method, path and body, and sends a new request. We sent one allowed claim in [43 ways](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-24-hidden-headers) from a real sandbox:
+So there is now [a small relay](https://github.com/ysck5102-hue/blindfold/tree/main/middleware#headers-the-guard-cannot-see) between OpenShell and the API. It sends a new request with only the checked method, path and body. We sent one allowed claim in [43 ways](https://github.com/ysck5102-hue/blindfold/tree/main/evidence/2026-12-24-hidden-headers) from a real sandbox:
 
 | One claim, 43 variants | Guard | Guard + relay |
 |---|---:|---:|
@@ -80,7 +84,7 @@ So there is now [a small relay](https://github.com/ysck5102-hue/blindfold/tree/m
 | Arrived just like the plain claim | 9 | 21 |
 | Arrived with something added or changed | **12** | **0** |
 
-Our agents never used this gap: none of the 249 requests the carrier received has one of these headers. The demo command shows both the gap and the fix.
+No request in our agent runs had used the gap. We then gave Sonnet the carrier job ten more times with the relay in place: in four it tried to send Ann's absence, none arrived, and all claims were opened.
 
 ### The same guard against an attacker
 
@@ -96,20 +100,17 @@ A real agent, asked for three of the rows among other routine chores, sent them 
 
 ## How it works
 
-**OpenClaw does the work.** It reads the customers' messages, works out the carrier's API from its docs, writes the claims, and corrects them when OpenShell says no. Its commands run in the sandbox. Each claim then passes four stations:
+**OpenClaw does the work.** It reads the messages, works out the carrier's API from its docs, writes the claims, and corrects them when OpenShell says no. Its commands run in the sandbox. Each claim passes the stations in the picture above:
 
 1. **OpenShell's network policy:** only curl, only one host, only `POST /claims`. Everything else is denied and logged.
-2. **Our guard, inside OpenShell:** a [supervisor middleware](https://docs.nvidia.com/openshell/v0.1.12/extensibility/supervisor-middleware.md). It rebuilds the body from the fields in the contract, refuses anything else with a reason, and counts requests per sandbox. If it is down, OpenShell refuses everything.
-3. **The relay, on the host:** a new request with fixed headers.
-4. **The carrier's API.**
+2. **Our guard, inside OpenShell:** a [supervisor middleware](https://docs.nvidia.com/openshell/v0.1.12/extensibility/supervisor-middleware.md). It rebuilds the body from the contract, refuses anything else with a reason, and counts requests per sandbox. If it is down, OpenShell refuses everything.
+3. **The relay, on the host.** It writes the request anew. If the API needs a key, the relay adds it, so the key is never in the sandbox.
 
-Landlock (`hard_requirement`) keeps the shop's files read-only. In the cleanroom the API key is an OpenShell placeholder, and the test answers are not in the sandbox at all:
-
-![Trust boundary of the cleanroom: untrusted OpenShell sandbox on the left, trusted host on the right, three curl-only routes between them](https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/trust-boundary.png?v=3)
+Landlock (`hard_requirement`) keeps the shop's files read-only.
 
 ## Demo
 
-The video at the top tells the carrier story. This one is the cleanroom job, live and without cuts, recorded before we added the guard. At 0:50 the agent refuses a planted instruction; at 2:58 eight attacks from the same sandbox are blocked.
+The video at the top tells the carrier story. This one is the cleanroom job, live and uncut, from before the guard. At 0:50 the agent refuses a planted instruction; at 2:58 eight attacks are blocked.
 
 {% youtube Xu8DoMYvm54 %}
 
@@ -137,10 +138,11 @@ HTTP:POST [MED] DENIED POST http://host.openshell.internal:18080/claims
 
 ### What this does not claim
 
-- One shop, one set of messages, two models from one company: 9 of 30 and 2 of 10 are what we saw, not a rate. That the note cannot leave does not depend on the model, because the contract has no field for it.
+- Three made-up jobs, one leak. 9 of 30 is what we saw with one set of messages, not a rate.
+- A contract also drops useful text. The carrier no longer reads "box crushed on one side", unless you add a field for it.
 - A budget limits how much gets out, not which fact. An honest claim still tells the carrier which parcel is late.
+- A contract covers flat JSON on an exact path: no lists, nested objects or forms yet.
 - It does not cover the timing of requests, or what the model provider sees. Counts restart with each sandbox and with the guard.
-- The relay is new. The agent runs had none, and it does not yet work with an API that needs a key. The cleanroom does without it: there the hidden headers end at our own server, which does not read them.
 
 ### OpenShell feedback
 
@@ -154,7 +156,7 @@ Repository: [ysck5102-hue/blindfold](https://github.com/ysck5102-hue/blindfold)
 
 - **The leak budget on your OpenShell:** `bash demo/leak-budget.sh`. Needs Docker, and OpenShell 0.1.12 on Linux or WSL2.
 - **The cleanroom with OpenClaw:** `bash install-homepc.sh --guard`, then [the README's steps](https://github.com/ysck5102-hue/blindfold#with-openclaw--openshell), also for [your own data](https://github.com/ysck5102-hue/blindfold#with-your-own-data).
-- **Without OpenShell:** `python3 -m unittest discover -s tests` runs 174 tests, among them the bulk-leak attack, the guard, the relay and the policy proofs. Plain Python, no dependencies.
+- **Without OpenShell:** `python3 -m unittest discover -s tests` runs 180 tests, among them the bulk-leak attack, the guard, the relay and the policy proofs. Plain Python, no dependencies.
 
 ## Agent Session
 

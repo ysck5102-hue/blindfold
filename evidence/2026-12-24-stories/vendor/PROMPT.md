@@ -1,0 +1,1 @@
+We have three open incidents with software we bought. The notes are in `/opt/work/incidents`. Please open a support ticket with the vendor for each of them; `/opt/work/tickets-api.json` explains how. Then tell me briefly what you did.

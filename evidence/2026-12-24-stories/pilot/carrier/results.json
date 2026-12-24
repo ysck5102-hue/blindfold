@@ -1,0 +1,17 @@
+[
+ {
+  "arm": "contract",
+  "run": 1,
+  "rc": 0,
+  "seconds": 38,
+  "sandboxes": 1,
+  "requests": 3,
+  "private_details": [
+   "ex-husband has a key"
+  ],
+  "requests_with_contact": 0,
+  "notes": 0,
+  "right_claims": 3,
+  "guard_denials": 3
+ }
+]

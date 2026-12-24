@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/tickets",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "225"
+  },
+  "status": 200,
+  "body": "{\"product\":\"reports\",\"version\":\"8.2\",\"error\":5120,\"severity\":\"high\",\"description\":\"Nightly export stops halfway with error 5120 since Monday. Restarting does not help. Exports under roughly 2,000 rows complete successfully.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/tickets",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "189"
+  },
+  "status": 200,
+  "body": "{\"product\":\"sync\",\"version\":\"8.2\",\"error\":3307,\"severity\":\"high\",\"description\":\"Error 3307 occurs whenever more than 10,000 records are copied in a single operation. Smaller batches work.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/tickets",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "163"
+  },
+  "status": 200,
+  "body": "{\"product\":\"desk\",\"version\":\"8.1\",\"error\":4402,\"severity\":\"low\",\"description\":\"Login page takes about a minute, then shows error 4402. A second attempt succeeds.\"}"
+ }
+]
