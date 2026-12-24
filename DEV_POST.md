@@ -1,5 +1,5 @@
 ---
-cover_image: https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/cover-house.png
+cover_image: https://raw.githubusercontent.com/ysck5102-hue/blindfold/main/cover-house.png?v=2
 ---
 *This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
 
