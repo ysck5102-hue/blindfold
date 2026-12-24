@@ -20,5 +20,15 @@ guard: registered. Name it under network_middlewares in your policy.
    answer:   {"claim": 1, "status": "open"} HTTP 200
    carrier:  /claims {"parcel": 48210377, "problem": "late"}
 
+4. A header that OpenShell does not show the guard. Without the relay:
+   sent:     /claims {"parcel": 48210377, "problem": "late"} Authorization: Bearer away-from-Dec-26
+   answer:   {"claim": 1, "status": "open"} HTTP 200
+   carrier:  /claims {"parcel": 48210377, "problem": "late"}
+             Authorization: Bearer away-from-Dec-26
+   The same with middleware/relay.py in front of the carrier:
+   sent:     /claims {"parcel": 48210377, "problem": "late"} Authorization: Bearer away-from-Dec-26
+   answer:   {"claim": 1, "status": "open"} HTTP 200
+   carrier:  /claims {"parcel": 48210377, "problem": "late"}
+
 As expected.
 guard: removed from the gateway.

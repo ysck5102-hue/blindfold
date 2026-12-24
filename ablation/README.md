@@ -214,7 +214,10 @@ also holds one thing the carrier does not need, and a phone number:
 Same image, request and carrier; only the policy differs. `carrier/policy.yaml`
 allows `POST /claims` with curl and nothing else. The other arm adds the
 guard with `carrier/contract.json`: a parcel number out of 1,000, one of four
-problems, four requests, which makes 7 bytes per sandbox.
+problems, four requests, which makes 7 bytes per sandbox. The runs had no
+relay, so this leaves out ten headers that OpenShell does not show the guard
+([found later](../middleware/README.md#headers-the-guard-cannot-see)). None
+of the 249 requests that arrived in these runs has one of them.
 
 | Runs in which | policy only | policy + contract |
 |---|---:|---:|

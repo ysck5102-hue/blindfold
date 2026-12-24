@@ -13,7 +13,8 @@ the real API key is added.
 | `POST /submit` | one probability per row, rounded to 4 decimals; 5 per sandbox |
 | `GET /leaderboard` | nothing but the call itself; 20 per sandbox |
 
-A query string, an unexpected header, trailers, an encoded body, or any
+A query string, an unexpected header (of those OpenShell shows, see
+[below](#headers-the-guard-cannot-see)), trailers, an encoded body, or any
 other route is refused with `403 middleware_denied` and a reason code. The
 three headers curl always sends are overwritten with constants. The field
 rules are imported from `submit_api.py`, so OpenShell and the host API
@@ -58,7 +59,8 @@ This needs Docker, Python 3 and OpenShell 0.1.12 with its gateway as a systemd
 user service (the installer's default on Linux and WSL2). It needs no model,
 no API key and no Blindfold install. It adds the guard to your gateway, sends
 the note our agent wrote from inside a real sandbox, with and without a
-contract, tries a limit that is one byte too low, and removes the guard again.
+contract, tries a limit that is one byte too low, hides a text in a header
+that the guard cannot see, and removes the guard again.
 The gateway restarts twice.
 
 The guard is not tied to Blindfold's routes. Write down what each allowed
@@ -108,17 +110,38 @@ network_middlewares:
   such as `extra_field_send_only_parcel_and_problem` or
   `value_not_allowed_in_status`. It is made from the contract only, never
   from what the agent sent. An agent that reads it can correct itself: in
-  [ten of ten runs](../ablation/README.md#nobody-asked-what-an-agent-tells-a-carrier)
+  [all 40 guarded runs](../ablation/README.md#nobody-asked-what-an-agent-tells-a-carrier)
   it did.
 - If the contract can carry more than `max_bytes_out`, OpenShell refuses to
   create the sandbox.
 - Each sandbox has its own budget. A new sandbox, or a restarted guard,
   starts a new one.
 
+## Headers the guard cannot see
+
+OpenShell leaves credential, routing and connection headers out of what it
+shows a middleware, and a middleware cannot remove them. We found ten:
+`Authorization`, `Cookie`, `Proxy-Authorization`, `Proxy-Connection`,
+`Keep-Alive`, `TE`, `Trailer`, `X-Amz-Security-Token`, `X-Amz-Date` and
+`X-Amz-Content-Sha256`. What an agent writes there reaches the host. **For the
+budget to hold at the API, put the relay in front of it:**
+
+```bash
+python3 middleware/relay.py contract.json --port 18080 --to http://127.0.0.1:18081
+```
+
+The policy points at the relay's port. The relay checks the method, path and
+body against the same contract and sends the API a new request with fixed
+headers. It drops the agent's key header too, so an API that needs a key is
+not covered yet. Step 4 of `demo/leak-budget.sh` shows the
+gap and the fix; [the test](../evidence/2026-12-24-hidden-headers/headers.py)
+tries 43 variants.
+
 ## Limits
 
 - It listens on localhost without authentication
   (`allow_insecure_transport`), which is meant for one machine.
+- The guard alone does not see [ten headers](#headers-the-guard-cannot-see).
 - What still fits through: about 54 bytes in the reports, and about 1,660
   bytes per submission if every 4-decimal prediction is abused as a code.
   The timing of requests is not covered.

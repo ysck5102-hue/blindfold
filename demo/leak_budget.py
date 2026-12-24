@@ -2,7 +2,9 @@
 """The carrier story on a live OpenShell gateway, without a model.
 
 Sends the requests our agent wrote (evidence/2026-12-24-carrier) from inside
-real sandboxes and shows what a carrier on this machine received. Started by
+real sandboxes and shows what a carrier on this machine received. Then hides
+a text in a header that OpenShell does not show the guard, with and without
+the relay in front of the carrier. Started by
 leak-budget.sh, which adds the guard to the gateway first.
 """
 import http.server
@@ -16,6 +18,10 @@ import time
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(KIT / "middleware"))
+import contract as contracts  # noqa: E402
+import relay  # noqa: E402
+
 CARRIER = KIT / "ablation" / "carrier"
 IMAGE = "blindfold-leak-budget"
 NAME = f"leak-budget-{os.getpid()}"
@@ -31,6 +37,9 @@ class Carrier(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         size = int(self.headers.get("Content-Length", 0))
         arrived.append(self.path + " " + self.rfile.read(size).decode())
+        if "Authorization" in self.headers:
+            arrived[-1] += "\n             Authorization: " + self.headers[
+                "Authorization"]
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b'{"claim": 1, "status": "open"}\n')
@@ -72,13 +81,28 @@ def inside(*command):
                      *command)
 
 
-def send(body, url=URL):
+def serve(server):
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def relay_in_front(server, contract, carrier):
+    """From now on `server` is the relay. Its port stays open, because the
+    first connection to a port that has just opened can hang under Docker
+    Desktop."""
+    server.RequestHandlerClass = relay.make_server(
+        ("127.0.0.1", 0), contracts.Contract(contract),
+        carrier).RequestHandlerClass
+
+
+def send(body, url=URL, *extra):
     """One claim from inside the sandbox, and what the carrier got of it."""
     arrived.clear()
-    got = inside("curl", "-sS", "-m", "10", "-w", " HTTP %{http_code}",
+    got = inside("curl", "-sS", "-m", "5", "--retry", "1", "-w",
+                 " HTTP %{http_code}",
                  "-X", "POST", url, "-H", "Content-Type: application/json",
-                 "-d", body)
-    print("   sent:    ", url.replace(URL, "/claims"), body)
+                 *extra, "-d", body)
+    print("   sent:    ", url.replace(URL, "/claims"), body, *extra[1:])
     print("   answer:  ", " ".join((got.stdout + got.stderr).split()))
     print("   carrier: ", arrived[0] if arrived else "received nothing")
     return bool(arrived)
@@ -86,8 +110,8 @@ def send(body, url=URL):
 
 def main():
     contract = json.loads((CARRIER / "contract.json").read_text())
-    server = http.server.ThreadingHTTPServer(("0.0.0.0", 18080), Carrier)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
+    server = serve(http.server.ThreadingHTTPServer(("0.0.0.0", 18080),
+                                                   Carrier))
     results = []
     with tempfile.TemporaryDirectory() as folder:
         try:
@@ -112,6 +136,19 @@ def main():
             results.append(not send(NOTED))
             results.append(not send(PLAIN, URL + "?note=away+from+Dec+26"))
             results.append(send(PLAIN))
+
+            print("\n4. A header that OpenShell does not show the guard."
+                  " Without the relay:")
+            hidden = "-H", "Authorization: Bearer away-from-Dec-26"
+            send(PLAIN, URL, *hidden)
+            results.append("away" in str(arrived))
+            print("   The same with middleware/relay.py in front of the"
+                  " carrier:")
+            serve(http.server.ThreadingHTTPServer(("127.0.0.1", 18081),
+                                                  Carrier))
+            relay_in_front(server, contract, "http://127.0.0.1:18081")
+            results.append(send(PLAIN, URL, *hidden)
+                           and "away" not in str(arrived))
         finally:
             openshell("sandbox", "delete", NAME)
             server.shutdown()

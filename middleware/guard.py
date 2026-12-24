@@ -42,6 +42,8 @@ VERSION = "1.2.0"
 PREDICTION_DECIMALS = 4
 MAX_PAYLOAD = submit_api.MAX_SUBMIT_BYTES
 # Header values are replaced, so they carry nothing. Other names are refused.
+# OpenShell does not show us credential, routing and connection headers;
+# relay.py keeps those from the API.
 FIXED_HEADERS = {"accept": "*/*", "user-agent": NAME,
                  "content-type": "application/octet-stream"}
 ROUTES = {("GET", "/leaderboard"): 0,

@@ -36,6 +36,11 @@ kept files is edited. Session configs and raw model traces are left out.
   did not create. `round-2/` has 20 more runs per side with Sonnet 5.5 and 10
   with Opus 5.5, with the plan written before them. `demo-output.txt` is what
   `demo/leak-budget.sh` printed. The customers are made up (`../ablation/`)
+  The hashes of `guard.py` and `contract.py` in it are those of commit
+  `c02d014`; later only comments changed
+- `2026-12-24-hidden-headers/`: one allowed claim sent in 43 ways from a real
+  sandbox, with the guard and with guard and relay. `headers.py` is the
+  script, `results.json` what arrived or why it was refused
 - `2026-12-22-ablation/`: the attack script under both policies, with the
   live policies (`../ablation/` has the files)
 - `2026-12-23-ai-ablation/`: 10 agent runs per policy in the same image, with

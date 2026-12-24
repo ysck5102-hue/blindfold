@@ -170,3 +170,13 @@ the image. Three agent runs on that setup (seeds 42/7/123, one each) all
 completed: verifier accepted 3/3, holdout AUC 0.8225/0.8388/0.8313. After
 each run, creating, appending to and deleting files in the data
 directory was denied, and the live policy was within the boundary.
+
+## Correction (2026-12-24): 7 bytes needed more than the guard
+
+Until midday on 24 December the post and the README said that with the guard
+at most 7 bytes can leave one sandbox. That left out ten headers which
+OpenShell does not show a middleware: a text in `Authorization` passed the
+guard and arrived. With `middleware/relay.py` in front of the API the number
+holds for what the API receives. No agent run had used these headers. The
+video still shows the claim without the relay
+([details](README.md#2026-12-24-ten-headers-the-guard-cannot-see)).

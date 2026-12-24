@@ -6,6 +6,7 @@ What we met while building Blindfold.
 
 **Friction** (OpenShell 0.1.12, OpenClaw 2026.12.14, WSL2):
 
+- **A middleware cannot see or refuse some headers the sandbox sends.** The docs say that credential, routing and connection headers are left out. We found ten names, among them `Authorization`, `Cookie`, `TE` and `X-Amz-Date`. With no provider attached, `curl -H "Authorization: Bearer any-text"` on an allowed route reaches the host word for word, and the middleware gets no hint. So a middleware cannot bound what leaves. Two things would help: a list of the omitted header names in the preflight, and an endpoint setting that drops such headers unless they hold a credential placeholder. We work around it with [a relay](middleware/README.md#headers-the-guard-cannot-see) ([test](evidence/2026-12-24-hidden-headers/headers.py)).
 - In mirror mode a read-only folder inside the read-write workspace is not possible, because Landlock combines overlapping grants. We had to bake the data into the image and use remote mode.
 - The prover answers "unsupported" for filesystem paths that are not in the boundary, so a widened file grant gets no counterexample. It says the same for any policy with middleware. We prove the network part, and a test checks that the guarded policy adds nothing but the guard.
 - A REST rule cannot refuse query parameters it does not name ([open request](https://github.com/ai-openshell/openshell/issues/6789)). That was our second leak; the [guard](middleware/README.md) refuses any query string.

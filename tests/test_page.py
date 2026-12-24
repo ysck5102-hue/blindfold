@@ -1,6 +1,7 @@
 """The replay page must match the records it claims to show."""
 import csv
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -78,6 +79,17 @@ class PageTest(unittest.TestCase):
                 expected.append("policy_denied" if code == "route_not_allowed" else code)
         self.assertEqual(got, expected)
         self.assertGreater(sum(isinstance(x, list) for x in got), 2)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_browser_guard_misses_the_headers_the_real_one_missed(self):
+        tries = json.loads((REPO / "evidence/2026-12-24-hidden-headers/results.json").read_text())["guard"]
+        names = [n for n in tries if n.isascii() and re.fullmatch(r"[A-Z][\w-]+", n) and n not in ("Host", "Upgrade", "Connection")]
+        script = ("const c = require(process.argv[1]); console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0))"
+                  ".map(n => c.guarded(c.request('GET /leaderboard\\n' + n + ': ZZDATAZZ')).out?.headers[0][1] === 'ZZDATAZZ')))")
+        got = json.loads(subprocess.run(["node", "-e", script, str(REPO / "docs" / "checks.js")], input=json.dumps(names),
+                                        capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(got, [isinstance(tries[n], list) and "ZZDATAZZ" in str(tries[n]) for n in names])
+        self.assertEqual(sum(got), 10)
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_browser_contract_agrees_with_the_guard(self):

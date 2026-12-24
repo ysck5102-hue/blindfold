@@ -12,8 +12,8 @@ export PATH="$HOME/.local/bin:$PATH"
 for c in docker python3 openshell; do
   command -v "$c" >/dev/null || { echo "missing: $c" >&2; exit 1; }
 done
-if ss -ltn | grep -q ':18080 '; then
-  echo "port 18080 is in use; the demo's carrier needs it" >&2; exit 1
+if ss -ltn | grep -qE ':1808[01] '; then
+  echo "ports 18080 and 18081 must be free for the demo's carrier" >&2; exit 1
 fi
 if openshell gateway info 2>&1 | grep -q "blindfold-guard"; then
   echo "The guard is on already, so it stays on."

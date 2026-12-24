@@ -16,7 +16,8 @@ allowed request may carry, so the most that can leave is a number:
 There is no free-text type: text is where data hides. The budget counts
 every sequence of requests one sandbox can get through, with every allowed
 value of every field used as a code. It does not cover the timing of
-requests or what the agent's model provider sees.
+requests, what the agent's model provider sees, or the headers OpenShell
+does not show the guard: relay.py keeps those from the API.
 
     python3 middleware/contract.py contract.json    prints the budget
 

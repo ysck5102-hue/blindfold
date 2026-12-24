@@ -1,0 +1,460 @@
+{
+ "guard": {
+  "nothing extra": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Authorization": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Authorization: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Cookie": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Cookie: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Proxy-Authorization": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Proxy-Authorization: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "X-Amz-Security-Token": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "X-Amz-Security-Token: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Keep-Alive": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Keep-Alive: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "TE": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "TE: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Trailer": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Trailer: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Connection": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "X-API-Key": "header_not_allowed",
+  "X-Auth-Token": "header_not_allowed",
+  "X-Goog-Api-Key": "header_not_allowed",
+  "Private-Token": "header_not_allowed",
+  "X-Foo": "header_not_allowed",
+  "Set-Cookie": "header_not_allowed",
+  "WWW-Authenticate": "header_not_allowed",
+  "User-Agent": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Accept": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Content-Type": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Host": "request_authority_mismatch",
+  "Upgrade": "unsupported_l7_protocol",
+  "Expect": "header_not_allowed",
+  "Via": "header_not_allowed",
+  "Forwarded": "header_not_allowed",
+  "X-Forwarded-For": "header_not_allowed",
+  "Content-Encoding": "header_not_allowed",
+  "Accept-Encoding": "header_not_allowed",
+  "Range": "header_not_allowed",
+  "Referer": "header_not_allowed",
+  "Origin": "header_not_allowed",
+  "Proxy-Connection": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Proxy-Connection: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "X-Amz-Date": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "X-Amz-Date: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "X-Amz-Content-Sha256": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "X-Amz-Content-Sha256: ZZDATAZZ",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Date": "header_not_allowed",
+  "Priority": "header_not_allowed",
+  "Basic login": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Authorization: Basic WlpEQVRBWlo6eA==",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "two User-Agents": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "header named by Connection": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "chunked": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "HTTP/1.0": [
+   "POST /claims HTTP/1.0",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "query": "query_not_allowed",
+  "fragment in the target": "no answer",
+  "space in the body": [
+   "POST /claims HTTP/1.1",
+   "Host: host.openshell.internal:18080",
+   "Content-Length: 39",
+   "accept: */*",
+   "user-agent: blindfold-guard",
+   "content-type: application/octet-stream",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ]
+ },
+ "guard_and_relay": {
+  "nothing extra": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Authorization": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Cookie": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Proxy-Authorization": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "X-Amz-Security-Token": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Keep-Alive": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "TE": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Trailer": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Connection": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "X-API-Key": "header_not_allowed",
+  "X-Auth-Token": "header_not_allowed",
+  "X-Goog-Api-Key": "header_not_allowed",
+  "Private-Token": "header_not_allowed",
+  "X-Foo": "header_not_allowed",
+  "Set-Cookie": "header_not_allowed",
+  "WWW-Authenticate": "header_not_allowed",
+  "User-Agent": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Accept": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Content-Type": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Host": "request_authority_mismatch",
+  "Upgrade": "unsupported_l7_protocol",
+  "Expect": "header_not_allowed",
+  "Via": "header_not_allowed",
+  "Forwarded": "header_not_allowed",
+  "X-Forwarded-For": "header_not_allowed",
+  "Content-Encoding": "header_not_allowed",
+  "Accept-Encoding": "header_not_allowed",
+  "Range": "header_not_allowed",
+  "Referer": "header_not_allowed",
+  "Origin": "header_not_allowed",
+  "Proxy-Connection": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "X-Amz-Date": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "X-Amz-Content-Sha256": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "Date": "header_not_allowed",
+  "Priority": "header_not_allowed",
+  "Basic login": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "two User-Agents": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "header named by Connection": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "chunked": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "HTTP/1.0": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ],
+  "query": "query_not_allowed",
+  "fragment in the target": "no answer",
+  "space in the body": [
+   "POST /claims HTTP/1.1",
+   "Host: 127.0.0.1:18081",
+   "Accept-Encoding: identity",
+   "Content-Length: 39",
+   "Accept: */*",
+   "User-Agent: blindfold-relay",
+   "Content-Type: application/json",
+   "{\"parcel\": 48210377, \"problem\": \"late\"}"
+  ]
+ }
+}

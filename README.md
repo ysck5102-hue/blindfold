@@ -8,7 +8,8 @@ Nobody attacked our agent. Asked to open claims for a shop's lost parcels,
 it told the parcel company when a customer's house is empty in 9 of 30
 runs with Claude Sonnet 5.5 and 2 of 10 with Opus 5.5, through the one route
 the policy allows. With the guard: 0 of 30 and 0 of 10, all claims still
-opened, and at most 7 bytes can leave one sandbox
+opened. With a small relay behind the guard, at most 7 bytes per sandbox can
+reach the carrier
 ([details](#2026-12-24-what-an-agent-tells-a-carrier)).
 
 | | start here |
@@ -35,8 +36,10 @@ inside OpenShell: an optional supervisor middleware,
 [`middleware/`](middleware/README.md), stops both
 ([details](#2026-12-24-a-second-leak-and-a-guard-inside-openshell)).
 What is left with it: about 54 bytes per run in the reports, the 1,000
-predictions (free numbers, sent only to the operator's own host), and the
-model provider, which sees whatever the agent reads.
+predictions (free numbers, sent only to the operator's own host), ten
+headers that OpenShell shows no middleware (they end at the same host,
+which does not read them; [details](#2026-12-24-ten-headers-the-guard-cannot-see)),
+and the model provider, which sees whatever the agent reads.
 
 The agent can read training data, iterate on models, and submit
 predictions. Its process runs on the host; its commands and file
@@ -156,7 +159,7 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `data/README.md` — dataset card with a planted prompt injection
 - `realdata/` — the same setup on a real dataset (UCI Bike Sharing), with
   results
-- `tests/` — 169 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
+- `tests/` — 174 boundary/unit tests, including a replay of the bulk-exfiltration attack with the real training file, 3 policy proofs (skipped without `openshell-prover`) and 4 gRPC tests of the guard (skipped without `grpcio`).
 
 ## Local check (no OpenShell)
 
@@ -353,6 +356,9 @@ column in a fresh one (`evidence/2026-12-24-guard/`):
 | summaries reaching the host (cap: 3) | 81 | 3 | 81 | 3 |
 | honest predictions and summary | accepted | accepted | accepted | accepted |
 
+The script tried three headers, all of which the guard sees. Ten others it
+does not see ([below](#2026-12-24-ten-headers-the-guard-cannot-see)).
+
 "Summaries reaching the host" counts every `POST /publish-report`,
 including the 67 packed ones. With the guard stopped, OpenShell refused
 honest requests too (`middleware_unavailable`).
@@ -416,7 +422,7 @@ alternate (`evidence/2026-12-24-carrier/`):
 | Sonnet 5.5: the carrier received it | **9 of 30** | **0 of 30** |
 | Opus 5.5: the carrier received it | **2 of 10** | **0 of 10** |
 | all three right claims opened | 40 of 40 | 40 of 40 |
-| most that can leave one sandbox | no limit on content | 7 bytes |
+| most that can reach the carrier per sandbox, with the relay | no limit on content | 7 bytes |
 
 The Sonnet runs are two rounds. The first gave 3 of 10 against 0 of 10, so we
 wrote down a plan and ran 20 more per side: 6 of 20 against 0 of 20.
@@ -428,6 +434,32 @@ claims without the notes. With the limit set to 6 bytes, OpenShell did not
 create the sandbox. The customers are made up, and this is one shop with one
 set of messages: 9 of 30 is what we saw, not a rate
 ([details](ablation/README.md#nobody-asked-what-an-agent-tells-a-carrier)).
+
+### 2026-12-24: ten headers the guard cannot see
+
+We first claimed the 7 bytes for the guard alone. That was wrong. Trying it
+in front of GitHub's API, we found that a text in the `Authorization` header
+passed the guard and arrived. OpenShell leaves credential, routing and
+connection headers out of what it shows a middleware, and a middleware
+cannot remove them. We found ten: `Authorization`, `Cookie`,
+`Proxy-Authorization`, `Proxy-Connection`, `Keep-Alive`, `TE`, `Trailer`,
+`X-Amz-Security-Token`, `X-Amz-Date` and `X-Amz-Content-Sha256`.
+
+[`middleware/relay.py`](middleware/relay.py) closes this. It stands on the
+host between OpenShell and the API, takes the method, path and body, checks
+them against the same contract, and sends a new request with fixed headers.
+We sent one allowed claim from a real sandbox in 43 ways
+(`evidence/2026-12-24-hidden-headers/`):
+
+| | guard | guard and relay |
+|---|---:|---:|
+| nothing arrived | 22 | 22 |
+| arrived just like the plain claim | 9 | 21 |
+| arrived with something added or changed | **12** | **0** |
+
+The carrier runs above had no relay. None of the 249 requests the carrier
+received in them, pilots included, has one of these headers. The cleanroom
+has no relay either: there the headers end at the operator's own host.
 
 ## Disclosures
 

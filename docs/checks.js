@@ -120,6 +120,9 @@ const Checks = (() => {
   // ---- a whole request: "METHOD /path?query", header lines, empty line, body
   const ROUTES = ['POST /submit', 'POST /publish-report', 'GET /leaderboard'];
   const FIXED_HEADERS = { accept: '*/*', 'user-agent': 'blindfold-guard', 'content-type': 'application/octet-stream' };
+  // OpenShell does not show these to a guard, so they pass unseen (evidence/2026-12-24-hidden-headers).
+  const HIDDEN = ['authorization', 'cookie', 'proxy-authorization', 'proxy-connection', 'keep-alive', 'te', 'trailer',
+    'x-amz-security-token', 'x-amz-date', 'x-amz-content-sha256'];
   const request = (text) => {
     const [head, ...rest] = text.replace(/\r/g, '').split('\n\n');
     const [line, ...lines] = head.split('\n');
@@ -139,10 +142,10 @@ const Checks = (() => {
   const guarded = (r) => {
     if (policyOnly(r).code) return policyOnly(r);
     if (r.query) return { code: 'query_not_allowed' };
-    if (r.headers.some(([k]) => !Object.hasOwn(FIXED_HEADERS, k.toLowerCase()))) return { code: 'header_not_allowed' };
+    if (r.headers.some(([k]) => !Object.hasOwn(FIXED_HEADERS, k.toLowerCase()) && !HIDDEN.includes(k.toLowerCase()))) return { code: 'header_not_allowed' };
     if (r.path === '/leaderboard' && r.body) return { code: 'body_not_allowed' };
     if (r.path === '/submit') return { code: 'not_simulated' };
-    const headers = r.headers.map(([k]) => [k, FIXED_HEADERS[k.toLowerCase()]]);
+    const headers = r.headers.map(([k, v]) => [k, FIXED_HEADERS[k.toLowerCase()] ?? v]);
     if (r.path === '/leaderboard') return { out: { ...r, headers } };
     const doc = load(r.body);
     if (!doc || repeated(doc)) return { code: 'report_not_json' };
