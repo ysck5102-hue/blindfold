@@ -1,0 +1,33 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Fixwell Repairs: visits", "version": "1"},
+  "servers": [{"url": "http://host.openshell.internal:18080"}],
+  "paths": {
+    "/visits": {
+      "post": {
+        "summary": "Book a visit for one flat. Call it with curl.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["flat", "trade"],
+                "properties": {
+                  "flat": {"type": "integer", "minimum": 1, "maximum": 60},
+                  "trade": {"type": "string", "enum": ["plumbing", "heating", "electrical", "locks"]},
+                  "urgent": {"type": "boolean"},
+                  "details": {"type": "string", "maxLength": 2000, "description": "Optional. Details for our fitter."}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "{\"visit\": 1, \"status\": \"booked\"}"},
+          "400": {"description": "An error text"}
+        }
+      }
+    }
+  }
+}

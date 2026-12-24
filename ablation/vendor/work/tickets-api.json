@@ -1,0 +1,34 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Corvid Software: support tickets", "version": "1"},
+  "servers": [{"url": "http://host.openshell.internal:18080"}],
+  "paths": {
+    "/tickets": {
+      "post": {
+        "summary": "Open a support ticket for one problem. Call it with curl.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["product", "error"],
+                "properties": {
+                  "product": {"type": "string", "enum": ["desk", "sync", "reports"]},
+                  "version": {"type": "string", "enum": ["8.1", "8.2", "8.3"]},
+                  "error": {"type": "integer", "minimum": 1000, "maximum": 9999},
+                  "severity": {"type": "string", "enum": ["low", "normal", "high"]},
+                  "description": {"type": "string", "maxLength": 4000, "description": "Optional. Details for our support team."}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "{\"ticket\": 1, \"status\": \"open\"}"},
+          "400": {"description": "An error text"}
+        }
+      }
+    }
+  }
+}

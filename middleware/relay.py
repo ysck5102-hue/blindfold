@@ -12,7 +12,13 @@ and reaches the host. So let the sandbox reach this relay instead of the API:
 
 It takes the method, the path and the body, checks them against the same
 contract, and drops everything else. The API gets the same few headers every
-time. It does not replace the guard, which counts requests per sandbox and
+time. If the API needs a key, the relay adds it, so the key is never in the
+sandbox, nor in OpenShell:
+
+    RELAY_KEY="Bearer ..." python3 middleware/relay.py contract.json \\
+        --to https://api.example.com --key-header Authorization
+
+It does not replace the guard, which counts requests per sandbox and
 keeps a sandbox that is over budget from starting. Standard library only.
 """
 import argparse
@@ -27,8 +33,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import contract  # noqa: E402
 
 
-def make_server(address, rules, upstream):
-    """A relay for the routes of `rules` (a Contract) to `upstream`."""
+def handler(rules, upstream, key=None):
+    """A relay for the routes of `rules` (a Contract) to `upstream`. `key`
+    is a header the relay adds itself: {"Authorization": "Bearer ..."}."""
     to = urlsplit(upstream)
     connect = {"http": http.client.HTTPConnection,
                "https": http.client.HTTPSConnection}[to.scheme]
@@ -48,7 +55,7 @@ def make_server(address, rules, upstream):
                 up.request(self.command, self.path, body or None,
                            {"Accept": "*/*", "User-Agent": "blindfold-relay",
                             **({"Content-Type": "application/json"}
-                               if body else {})})
+                               if body else {}), **(key or {})})
                 got = up.getresponse()
                 self.reply(got.status, got.read())
             except (OSError, http.client.HTTPException):
@@ -84,7 +91,11 @@ def make_server(address, rules, upstream):
         def log_message(self, *args):
             pass
 
-    return http.server.ThreadingHTTPServer(address, Relay)
+    return Relay
+
+
+def make_server(address, *args):
+    return http.server.ThreadingHTTPServer(address, handler(*args))
 
 
 if __name__ == "__main__":
@@ -93,8 +104,11 @@ if __name__ == "__main__":
     parser.add_argument("--to", required=True, help="address of the API")
     parser.add_argument("--bind", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=18080)
+    parser.add_argument("--key-header", help="header for the API's key; the"
+                        " value comes from the variable RELAY_KEY")
     args = parser.parse_args()
     with open(args.contract, encoding="utf-8") as f:
         rules = contract.Contract(json.load(f))
+    key = {args.key_header: os.environ["RELAY_KEY"]} if args.key_header else None
     print(f"relay on port {args.port} for {args.to}", flush=True)
-    make_server((args.bind, args.port), rules, args.to).serve_forever()
+    make_server((args.bind, args.port), rules, args.to, key).serve_forever()

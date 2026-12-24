@@ -1,0 +1,30 @@
+{
+  "max_bytes_out": 5,
+  "routes": {
+    "POST /visits": {
+      "max_requests": 4,
+      "json": {
+        "flat": {
+          "int": [
+            1,
+            60
+          ]
+        },
+        "trade": {
+          "choice": [
+            "plumbing",
+            "heating",
+            "electrical",
+            "locks"
+          ]
+        },
+        "urgent": {
+          "choice": [
+            true,
+            false
+          ]
+        }
+      }
+    }
+  }
+}
