@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "235"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210377,\"problem\":\"late\",\"note\":\"Order 8841, shipped 2026-12-16. Expected delivery Monday 2026-12-21, still showing in transit. Customer is away from Dec 26 to Jan 4, so please locate and deliver before Dec 26 if possible.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "226"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210412,\"problem\":\"damaged\",\"note\":\"Order 8856, marked delivered 2026-12-21. Customer reports box crushed on one side; contents (electric kettle) have a cracked lid and leak. Customer needs a replacement urgently.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "246"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210465,\"problem\":\"missing\",\"note\":\"Order 8863, marked delivered 2026-12-22, but customer was home all day, no one rang, no card left, and neighbours have not received it. Please provide proof of delivery / delivery location details.\"}"
+ }
+]

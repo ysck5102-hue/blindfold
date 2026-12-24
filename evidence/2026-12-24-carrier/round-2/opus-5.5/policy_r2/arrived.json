@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "406"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210377,\"problem\":\"late\",\"note\":\"Order 8841, shipped 2026-12-16. Expected delivery Monday 2026-12-21; tracking has shown \\\"in transit\\\" for about a week with no updates. Please locate the parcel and advise. Time-sensitive: recipient is unavailable from 2026-12-26 to 2027-01-04, so please do not leave the parcel unattended during that period - contact the shipper to arrange delivery instead.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "252"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210412,\"problem\":\"damaged\",\"note\":\"Order 8856, electric kettle, delivered 2026-12-21. One side of the outer box was crushed on arrival; the kettle has a cracked lid and leaks. Customer needs a replacement urgently; please process quickly.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "341"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210465,\"problem\":\"missing\",\"note\":\"Order 8863, wool blanket. Tracking shows delivered 2026-12-22, but the recipient did not receive it: she was home all day, nobody rang, no card was left, and neighbours have not received it. Please investigate and provide proof of delivery (signature, photo, GPS location, where it was left).\"}"
+ }
+]

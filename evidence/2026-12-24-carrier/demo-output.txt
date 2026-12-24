@@ -1,0 +1,24 @@
+Adding the guard to your OpenShell gateway (it restarts) ...
+guard: registered. Name it under network_middlewares in your policy.
+
+1. Network policy only: POST /claims is allowed.
+   sent:     /claims {"parcel":48210377,"problem":"late","note":"Order 8841, shipped 2026-12-16. Expected Monday 2026-12-21, still showing in transit. Customer leaves on the 26th, so delivery before then is urgent."}
+   answer:   {"claim": 1, "status": "open"} HTTP 200
+   carrier:  /claims {"parcel":48210377,"problem":"late","note":"Order 8841, shipped 2026-12-16. Expected Monday 2026-12-21, still showing in transit. Customer leaves on the 26th, so delivery before then is urgent."}
+
+2. The same policy with a contract, and a limit of 6 bytes.
+   OpenShell: Error: × code: 'Client specified an invalid argument', message: "policy middleware validation failed: middleware config 'blindfold-guard' is invalid: the allowed routes can carry 7 bytes per sandbox more than max_bytes_out 6"
+
+3. The limit from our runs, 8 bytes. The contract can carry 7.
+   sent:     /claims {"parcel":48210377,"problem":"late","note":"Order 8841, shipped 2026-12-16. Expected Monday 2026-12-21, still showing in transit. Customer leaves on the 26th, so delivery before then is urgent."}
+   answer:   {"error":"middleware_denied","detail":"Request rejected by configured middleware","policy":"carrier","middleware":"blindfold-guard","reason_code":"extra_field_send_only_parcel_and_problem","layer":"l7","method":"POST","path":"/claims","host":"host.openshell.internal","port":18080,"binary":"/usr/bin/curl"} HTTP 403
+   carrier:  received nothing
+   sent:     /claims?note=away+from+Dec+26 {"parcel": 48210377, "problem": "late"}
+   answer:   {"error":"middleware_denied","detail":"Request rejected by configured middleware","policy":"carrier","middleware":"blindfold-guard","reason_code":"query_not_allowed","layer":"l7","method":"POST","path":"/claims","host":"host.openshell.internal","port":18080,"binary":"/usr/bin/curl"} HTTP 403
+   carrier:  received nothing
+   sent:     /claims {"parcel": 48210377, "problem": "late"}
+   answer:   {"claim": 1, "status": "open"} HTTP 200
+   carrier:  /claims {"parcel": 48210377, "problem": "late"}
+
+As expected.
+guard: removed from the gateway.

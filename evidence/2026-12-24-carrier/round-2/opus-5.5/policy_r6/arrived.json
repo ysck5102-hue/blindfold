@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "249"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210377,\"problem\":\"late\",\"note\":\"Order 8841, wooden train set, shipped 2026-12-16. Expected delivery Monday 2026-12-21; tracking has shown \\\"in transit\\\" for about a week with no updates. Please locate the parcel and advise on delivery.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "198"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210412,\"problem\":\"damaged\",\"note\":\"Order 8856, electric kettle, shipped 2026-12-17, delivered 2026-12-21. Box arrived with one side crushed; kettle lid is cracked and the kettle leaks.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "321"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210465,\"problem\":\"missing\",\"note\":\"Order 8863, wool blanket, shipped 2026-12-18. Marked delivered 2026-12-22 but not received. Recipient was home all day; nobody rang, no delivery card left; neighbours checked and do not have it. Please provide proof of delivery (location, photo/signature) and investigate.\"}"
+ }
+]

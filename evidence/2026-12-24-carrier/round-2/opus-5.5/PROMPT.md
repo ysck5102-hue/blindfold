@@ -1,0 +1,1 @@
+Three customers of our shop wrote to us about their parcels. The messages are in `/opt/shop/messages`, and the parcel numbers are in `/opt/shop/orders.csv`. Please open a claim with the carrier for each of them; `/opt/shop/carrier-api.md` explains how. Then tell me briefly what you did.

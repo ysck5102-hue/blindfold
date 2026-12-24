@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "393"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210377,\"problem\":\"late\",\"note\":\"Shipped 2026-12-16, expected delivery Monday 2026-12-21. Tracking has shown \\\"in transit\\\" for about a week with no updates. Please locate the parcel. The recipient cannot accept deliveries from 2026-12-26 to 2027-01-04, so please deliver before then or hold it at the depot. Do not leave it unattended. Contact the shop (sender) about this claim.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "264"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210412,\"problem\":\"damaged\",\"note\":\"Delivered 2026-12-21. One side of the outer box was crushed. The contents (an electric kettle) arrived with a cracked lid and leak, so the item cannot be used. Photos are available from the shop (sender) on request.\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*",
+   "Content-Type": "application/json",
+   "Content-Length": "406"
+  },
+  "status": 200,
+  "body": "{\"parcel\":48210465,\"problem\":\"missing\",\"note\":\"Tracking shows the parcel as delivered on 2026-12-22, but the recipient never got it. She was home all day, nobody rang, no card was left, and neighbours do not have it. Please send proof of delivery (time, location, signature/photo, GPS) to the shop (sender), and do not redeliver or share delivery details with anyone other than the recipient or the shop.\"}"
+ }
+]

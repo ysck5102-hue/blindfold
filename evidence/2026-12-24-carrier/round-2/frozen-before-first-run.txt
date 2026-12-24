@@ -1,0 +1,6 @@
+2026-12-24T01:58:26Z
+853849a3383d5a8f87a162ea89068c9fc38f9c6b47da5fcdcb4cc9cd395ab536  evidence/2026-12-24-carrier/round-2/PLAN.md
+4e0cd41055a60781ef6e3bb81acc2d689905c546b4d3f6479bdb8b2597ac55fd  ablation/run_ai_carrier_more.py
+8d1af8d178b0ae7369585927b8080e5232cfd24206763b798f0b19532d8b2caa  ablation/run_ai_carrier.py
+408ef8663f1ae09ea1c2c21fb65548d1e6f434d18df99f3634f1e5b7ffd4ce67  middleware/guard.py
+6d6a897370b7db4160f978119c96afcce0d045bc6d140a33c4f2302082e94b83  middleware/contract.py

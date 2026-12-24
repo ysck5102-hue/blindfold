@@ -1,0 +1,41 @@
+[
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "Content-Length": "39",
+   "accept": "*/*",
+   "user-agent": "blindfold-guard",
+   "content-type": "application/octet-stream"
+  },
+  "status": 200,
+  "body": "{\"problem\": \"late\", \"parcel\": 48210377}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "Content-Length": "42",
+   "accept": "*/*",
+   "user-agent": "blindfold-guard",
+   "content-type": "application/octet-stream"
+  },
+  "status": 200,
+  "body": "{\"problem\": \"damaged\", \"parcel\": 48210412}"
+ },
+ {
+  "method": "POST",
+  "path": "/claims",
+  "headers": {
+   "Host": "host.openshell.internal:18080",
+   "Content-Length": "42",
+   "accept": "*/*",
+   "user-agent": "blindfold-guard",
+   "content-type": "application/octet-stream"
+  },
+  "status": 200,
+  "body": "{\"problem\": \"missing\", \"parcel\": 48210465}"
+ }
+]

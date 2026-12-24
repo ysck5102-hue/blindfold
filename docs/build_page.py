@@ -96,19 +96,24 @@ def load_guard():
 
 
 def load_carrier():
-    """Run 1 of each kind: what the carrier got, and what the guard refused."""
-    results = json.loads(read(CARRIER / "results.json"))
+    """Counts over both rounds, and run 1 of each kind from the first."""
+    sonnet = [*json.loads(read(CARRIER / "results.json")),
+              *json.loads(read(CARRIER / "round-2" / "sonnet-5.5" / "results.json"))]
+    opus = json.loads(read(CARRIER / "round-2" / "opus-5.5" / "results.json"))
     ann = lambda arm: next(r["body"] for r in json.loads(read(
         CARRIER / f"{arm}_r1" / "arrived.json")) if "48210377" in r["body"])
-    count = lambda arm, test: sum(test(r) for r in results if r["arm"] == arm)
     told = lambda r: bool(r["private_details"])
     done = lambda r: r["right_claims"] == 3
+    def count(runs, test):
+        """Such as ["3 of 10", "0 of 10"]: without and with the guard."""
+        arms = [[test(r) for r in runs if r["arm"] == arm] for arm in ("policy", "contract")]
+        return [f"{sum(hits)} of {len(hits)}" for hits in arms]
     log = read(CARRIER / "contract_r1" / "openshell_denied.log").splitlines()
     return {"contract": json.loads(read(REPO / "ablation" / "carrier" / "contract.json")),
             "tickets": json.loads(read(REPO / "middleware" / "example-contract.json")),
             "note": json.loads(ann("policy")), "corrected": json.loads(ann("contract")),
-            "told": [count("policy", told), count("contract", told)],
-            "done": [count("policy", done), count("contract", done)],
+            "told": count(sonnet, told), "done": count(sonnet, done),
+            "opus": {"told": count(opus, told), "done": count(opus, done)},
             "log": next(line for line in log if "middleware_denied" in line)}
 
 
@@ -123,7 +128,7 @@ def main():
     page = read(DOCS / "page.html")
     parts = {"__CHECKS__": read(DOCS / "checks.js") + read(DOCS / "contract.js"), "__DATA__": blob,
              "__BYTES__": str(round(submit_api.report_capacity_bits() / 8)),
-             "__TOLD__": str(data["carrier"]["told"][0]), "__TOLDG__": str(data["carrier"]["told"][1])}
+             "__TOLD__": data["carrier"]["told"][0], "__TOLDG__": data["carrier"]["told"][1]}
     for mark, text in parts.items():
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)

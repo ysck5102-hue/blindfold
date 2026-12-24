@@ -48,6 +48,19 @@ change `expected_rows` in it.
 
 ## A leak budget for your own API
 
+See it work first:
+
+```bash
+bash demo/leak-budget.sh
+```
+
+This needs Docker, Python 3 and OpenShell 0.1.12 with its gateway as a systemd
+user service (the installer's default on Linux and WSL2). It needs no model,
+no API key and no Blindfold install. It adds the guard to your gateway, sends
+the note our agent wrote from inside a real sandbox, with and without a
+contract, tries a limit that is one byte too low, and removes the guard again.
+The gateway restarts twice.
+
 The guard is not tied to Blindfold's routes. Write down what each allowed
 route may carry:
 
@@ -70,8 +83,10 @@ GET /tickets/next                      20                    1
 At most 22 bytes can leave one sandbox, in any order of requests (limit: 24).
 ```
 
-Then use it as the `config` of the guard in your policy (JSON is valid YAML
-there), with your own host under `endpoints`, and allow the same routes under
+Add the guard to your gateway with `bash middleware/guard.sh register`
+(`unregister` takes it out). Then use the contract as the `config` of the
+guard in your policy (JSON is valid YAML there), with your own host under
+`endpoints`, and allow the same routes under
 `network_policies`:
 
 ```yaml

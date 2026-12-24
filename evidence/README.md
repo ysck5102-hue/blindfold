@@ -33,7 +33,9 @@ kept files is edited. Session configs and raw model traces are left out.
   received, `commands.json` every command. `frozen-before-first-run.txt` has
   the hashes of the rules and files before the first counted run, `pilot-1/`
   and `pilot-2/` the runs before that, `limit/` the sandbox that OpenShell
-  did not create. The customers are made up (`../ablation/`)
+  did not create. `round-2/` has 20 more runs per side with Sonnet 5.5 and 10
+  with Opus 5.5, with the plan written before them. `demo-output.txt` is what
+  `demo/leak-budget.sh` printed. The customers are made up (`../ablation/`)
 - `2026-12-22-ablation/`: the attack script under both policies, with the
   live policies (`../ablation/` has the files)
 - `2026-12-23-ai-ablation/`: 10 agent runs per policy in the same image, with

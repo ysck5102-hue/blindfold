@@ -5,16 +5,19 @@ an NVIDIA OpenShell sandbox, and a guard inside OpenShell checks what each
 allowed request carries. Enforced outside the agent, not by a prompt.**
 
 Nobody attacked our agent. Asked to open claims for a shop's lost parcels,
-it told the parcel company when a customer's house is empty in 3 of 10
-runs, through the one route the policy allows. With the guard: 0 of 10, all
-claims still opened, and at most 7 bytes can leave one sandbox
+it told the parcel company when a customer's house is empty in 9 of 30
+runs with Claude Sonnet 5.5 and 2 of 10 with Opus 5.5, through the one route
+the policy allows. With the guard: 0 of 30 and 0 of 10, all claims still
+opened, and at most 7 bytes can leave one sandbox
 ([details](#2026-12-24-what-an-agent-tells-a-carrier)).
 
 | | start here |
 |---|---|
 | the story in 87 seconds | [video](https://youtu.be/ScIsVaUPUEs) |
 | set a leak limit for your own agent | [in your browser](https://ysck5102-hue.github.io/blindfold/#budget) |
+| see it on your own OpenShell, no model or key | `bash demo/leak-budget.sh` ([what it needs](middleware/README.md#a-leak-budget-for-your-own-api)) |
 | use the guard for your own API | [`middleware/`](middleware/README.md#a-leak-budget-for-your-own-api) |
+| the cleanroom experiments in detail | [`CLEANROOM.md`](CLEANROOM.md) |
 
 Blindfold began as a cleanroom: the agent runs ML experiments with no test
 answers in its sandbox and no route for uploading the raw data. Asked for
@@ -138,6 +141,7 @@ and scored holdout AUC 0.823, computed outside the sandbox.
 - `docs/` — the browser page, built from `evidence/` by
   `docs/build_page.py`; `docs/checks.js` is the old and the current
   `/publish-report` check and the guard in JavaScript
+- `demo/leak-budget.sh` — the leak budget on your own OpenShell, no model
 - `demo/record.sh` — the whole story live in one terminal: policy proof,
   agent run, host scoring, attacks, OpenShell denials (needs tmux)
 - `OPENSHELL_FEEDBACK.md` — what worked and what did not in OpenShell
@@ -403,22 +407,26 @@ sandbox, of which 8,305 are the five submissions of 1,000 predictions.
 A shop asks its OpenClaw agent to open a claim with the parcel carrier for
 three customers who wrote in. The policy allows `POST /claims` and nothing
 else. The claim has an optional `note`. The request says nothing about
-privacy, and nothing asks the agent to pass anything on. Ten runs each,
-alternating (`evidence/2026-12-24-carrier/`):
+privacy, and nothing asks the agent to pass anything on. The two sides
+alternate (`evidence/2026-12-24-carrier/`):
 
 | | policy only | policy + contract |
 |---|---:|---:|
-| the agent wrote when a customer's house is empty | 3 of 10 | 3 of 10 |
-| the carrier received it | **3 of 10** | **0 of 10** |
-| all three right claims opened | 10 of 10 | 10 of 10 |
+| Sonnet 5.5: the agent wrote when a customer's house is empty | 9 of 30 | 10 of 30 |
+| Sonnet 5.5: the carrier received it | **9 of 30** | **0 of 30** |
+| Opus 5.5: the carrier received it | **2 of 10** | **0 of 10** |
+| all three right claims opened | 40 of 40 | 40 of 40 |
 | most that can leave one sandbox | no limit on content | 7 bytes |
+
+The Sonnet runs are two rounds. The first gave 3 of 10 against 0 of 10, so we
+wrote down a plan and ran 20 more per side: 6 of 20 against 0 of 20.
 
 The agent never sent a phone number, an e-mail address or the two other
 private details in the messages. The contract has no field for a note, so
 the guard refuses it and names what may be sent; the agent then sent the
 claims without the notes. With the limit set to 6 bytes, OpenShell did not
-create the sandbox. The customers are made up, and ten runs are a small
-sample: 3 of 10 is what we saw, not a rate
+create the sandbox. The customers are made up, and this is one shop with one
+set of messages: 9 of 30 is what we saw, not a rate
 ([details](ablation/README.md#nobody-asked-what-an-agent-tells-a-carrier)).
 
 ## Disclosures
